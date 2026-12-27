@@ -3727,7 +3727,7 @@ function ChatInterface({
           // This is safe because subscription will catch any new activity
           const [chats, models] = await Promise.all([
             overseer.listChats(),
-            overseer.listModels(tokenAccountEnabled),
+            tokenAccountEnabled ? overseer.listModels(true) : overseer.listModels(),
           ]);
           if (!isMounted) return;
 

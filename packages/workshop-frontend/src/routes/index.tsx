@@ -219,7 +219,9 @@ export function HomePageContent({ prompt }: HomeSearch) {
 
   useEffect(() => {
     let cancelled = false;
-    authenticatedApi.listModels(tokenAccountEnabled)
+    // Catalog-only deployments can still be running the zero-argument backend.
+    const modelsRequest = tokenAccountEnabled ? authenticatedApi.listModels(true) : authenticatedApi.listModels();
+    modelsRequest
       .then((list) => {
         if (cancelled) return;
         setModels(list);
