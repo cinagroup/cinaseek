@@ -16,6 +16,8 @@ type EmailEntrypoint = CloudflareWorkersModule.WorkerEntrypoint &
 
 export interface Env {
   WORKSHOP_BACKEND: Fetcher;
+  PUBLIC_BASE_URL?: string;
+  REDIRECT_HOSTS?: string;
   CINATOKEN_CATALOG?: Fetcher;
   CINATOKEN_STAGING?: string;
   /** Present in production (wrangler.jsonc assets stanza); absent in dev. */
@@ -28,6 +30,15 @@ export interface Env {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+
+    // Alias hosts share the production worker. Redirect before dispatching even public catalogs.
+    if (env.PUBLIC_BASE_URL && env.REDIRECT_HOSTS?.split(",").includes(url.hostname)) {
+      const canonical = new URL(env.PUBLIC_BASE_URL);
+      url.protocol = canonical.protocol;
+      url.host = canonical.host;
+      url.port = canonical.port;
+      return Response.redirect(url.href, 308);
+    }
 
     if (url.pathname === '/token-catalog/v1/models') {
       if (env.CINATOKEN_STAGING !== undefined || env.CINATOKEN_CATALOG) {

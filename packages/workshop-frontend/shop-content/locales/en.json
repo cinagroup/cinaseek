@@ -1,0 +1,4569 @@
+{
+  "schema": 1,
+  "sourceRevision": "485d28d9cbfe7adf0cdd",
+  "classes": {
+    "01": "Chemicals",
+    "02": "Paints and pigments",
+    "03": "Toiletries and cleaning products",
+    "04": "Oils and fuels",
+    "05": "Medical supplies",
+    "06": "Metal materials",
+    "07": "Machinery",
+    "08": "Hand tools",
+    "09": "Scientific instruments",
+    "10": "Medical devices",
+    "11": "Lighting and climate control",
+    "12": "Vehicles",
+    "13": "Arms and fireworks",
+    "14": "Jewellery and timepieces",
+    "15": "Musical instruments",
+    "16": "Office supplies",
+    "17": "Rubber goods",
+    "18": "Leather goods",
+    "19": "Building materials",
+    "20": "Furniture and decor",
+    "21": "Kitchenware",
+    "22": "Ropes, nets, bags and tents",
+    "23": "Yarns and threads",
+    "24": "Textiles and bedding",
+    "25": "Clothing, footwear and hats",
+    "26": "Buttons and zips",
+    "27": "Carpets and mats",
+    "28": "Toys and sporting goods",
+    "29": "Food",
+    "30": "Processed grains",
+    "31": "Fresh produce",
+    "32": "Beer and soft drinks",
+    "33": "Alcoholic drinks",
+    "34": "Tobacco and accessories",
+    "35": "Advertising and business",
+    "36": "Finance and insurance",
+    "37": "Construction and repair",
+    "38": "Telecommunications",
+    "39": "Transport and storage",
+    "40": "Material processing",
+    "41": "Education and entertainment",
+    "42": "Technology and design",
+    "43": "Dining and lodging",
+    "44": "Health and horticulture",
+    "45": "Legal and security services"
+  },
+  "items": {
+    "products/towels": {
+      "name": "Towels",
+      "usage": "For washing your face, drying your hands or wiping away sweat after exercise.",
+      "aliases": [
+        "Hainei sports towel",
+        "microfibre",
+        "microfiber",
+        "face towel",
+        "gym towel",
+        "35 × 75 cm",
+        "105 g",
+        "textile towels"
+      ]
+    },
+    "products/quilts": {
+      "name": "Quilts and duvets",
+      "usage": "Adjust the warmth of your bedding as the seasons change.",
+      "aliases": []
+    },
+    "products/tablecloths": {
+      "name": "Tablecloths",
+      "usage": "Dress a dining or coffee table to complement your tableware.",
+      "aliases": [
+        "Non-paper tablecloths"
+      ]
+    },
+    "products/bedspreads": {
+      "name": "Bedspreads",
+      "usage": "Keep bedding neat by covering the made bed.",
+      "aliases": []
+    },
+    "products/cushions": {
+      "name": "Cushions",
+      "usage": "Support your lower back on a sofa or chair.",
+      "aliases": [
+        "Throw pillows",
+        "back cushions"
+      ]
+    },
+    "products/mattress-toppers": {
+      "name": "Mattress toppers",
+      "usage": "Adjust the firmness of the sleeping surface.",
+      "aliases": [
+        "Mattress pads"
+      ]
+    },
+    "products/household-linens": {
+      "name": "Household linens",
+      "usage": "Coordinate linens for bathrooms, dining rooms and bedrooms.",
+      "aliases": []
+    },
+    "products/decorative-fabric": {
+      "name": "Decorative fabrics",
+      "usage": "Decorate windows or walls with texture and colour.",
+      "aliases": []
+    },
+    "products/tapestries": {
+      "name": "Wall tapestries",
+      "usage": "Display a woven design on a wall.",
+      "aliases": [
+        "Textile wall hangings"
+      ]
+    },
+    "products/rugs": {
+      "name": "Rugs and carpets",
+      "usage": "Define floor areas and soften footsteps.",
+      "aliases": []
+    },
+    "products/sleeping-mats": {
+      "name": "Woven sleeping mats",
+      "usage": "Provide a breathable surface on a bed.",
+      "aliases": []
+    },
+    "products/furniture": {
+      "name": "Furniture",
+      "usage": "Furnish living, dining and storage areas.",
+      "aliases": []
+    },
+    "products/mirrors": {
+      "name": "Mirrors",
+      "usage": "Use a reflective surface for dressing or decoration.",
+      "aliases": [
+        "Glass mirrors"
+      ]
+    },
+    "products/rattan-storage": {
+      "name": "Rattan storage baskets",
+      "usage": "Organise clothing and small items in woven baskets.",
+      "aliases": [
+        "Rattan goods"
+      ]
+    },
+    "products/woven-baskets": {
+      "name": "Woven grass baskets",
+      "usage": "Decorate a desk or storage area with natural woven textures.",
+      "aliases": [
+        "Woven grass storage"
+      ]
+    },
+    "products/resin-art": {
+      "name": "Resin ornaments",
+      "usage": "Add a decorative object to a shelf or desk.",
+      "aliases": []
+    },
+    "products/artificial-flowers": {
+      "name": "Artificial flowers",
+      "usage": "Arrange long-lasting floral displays.",
+      "aliases": []
+    },
+    "products/candles": {
+      "name": "Candles",
+      "usage": "Add candlelight to a table, celebration or room.",
+      "aliases": []
+    },
+    "products/music-boxes": {
+      "name": "Music boxes",
+      "usage": "Play a tune with a tabletop ornament or keepsake.",
+      "aliases": [
+        "Musical box"
+      ]
+    },
+    "products/pianos": {
+      "name": "Pianos",
+      "usage": "Choose a piano for practice, teaching or indoor performance.",
+      "aliases": []
+    },
+    "products/tuners": {
+      "name": "Electronic tuners",
+      "usage": "Check pitch before a rehearsal or performance.",
+      "aliases": [
+        "Tuners for electronic instruments"
+      ]
+    },
+    "products/silk-art": {
+      "name": "Silk artwork",
+      "usage": "Display woven or embroidered art.",
+      "aliases": []
+    },
+    "products/amber": {
+      "name": "Yellow amber",
+      "usage": "Design jewellery or display small amber pieces.",
+      "aliases": []
+    },
+    "products/metal-statues": {
+      "name": "Base metal statues",
+      "usage": "Display a cast or formed metal figure.",
+      "aliases": []
+    },
+    "products/stone-sculptures": {
+      "name": "Stone and concrete sculptures",
+      "usage": "Plan a sculpture for a garden or public space.",
+      "aliases": [
+        "Marble sculptures",
+        "stone artwork",
+        "concrete artwork"
+      ]
+    },
+    "products/headbands": {
+      "name": "Headbands",
+      "usage": "Hold hair back or complete an outfit.",
+      "aliases": []
+    },
+    "products/hair-clips": {
+      "name": "Hair clips",
+      "usage": "Secure hair or add an accent.",
+      "aliases": [
+        "Barrettes"
+      ]
+    },
+    "products/hat-trims": {
+      "name": "Hat ornaments",
+      "usage": "Trim a hat with removable or sewn details.",
+      "aliases": []
+    },
+    "products/buttons": {
+      "name": "Buttons",
+      "usage": "Fasten garments or replace missing buttons.",
+      "aliases": [
+        "Garment buttons"
+      ]
+    },
+    "products/lace": {
+      "name": "Lace trim",
+      "usage": "Finish garment or textile edges.",
+      "aliases": []
+    },
+    "products/shoulder-pads": {
+      "name": "Shoulder pads",
+      "usage": "Shape the shoulder line of a garment.",
+      "aliases": []
+    },
+    "products/wigs": {
+      "name": "Wigs",
+      "usage": "Change hair length, colour or curl pattern.",
+      "aliases": []
+    },
+    "products/adhesive-bra-pads": {
+      "name": "Breast lift tape",
+      "usage": "Add support under off-the-shoulder or backless clothing.",
+      "aliases": [
+        "Adhesive lift patches"
+      ]
+    },
+    "products/eyewear": {
+      "name": "Eyewear",
+      "usage": "Choose frames and lenses for everyday tasks.",
+      "aliases": []
+    },
+    "products/khata": {
+      "name": "Khata ceremonial scarves",
+      "usage": "Select a scarf for a traditional greeting or ceremony.",
+      "aliases": []
+    },
+    "products/burial-garments": {
+      "name": "Burial garments",
+      "usage": "Prepare ceremonial clothing according to family wishes.",
+      "aliases": []
+    },
+    "products/coffee-makers": {
+      "name": "Electric coffee makers",
+      "usage": "Brew coffee at home or in the office.",
+      "aliases": [
+        "Espresso machine",
+        "drip coffee maker"
+      ]
+    },
+    "products/air-purifiers": {
+      "name": "Air purifiers",
+      "usage": "Circulate and filter air in bedrooms, living rooms or offices.",
+      "aliases": [
+        "Air cleaners"
+      ]
+    },
+    "products/kitchen-water-filters": {
+      "name": "Household water filters",
+      "usage": "Plan filtration at a tap or under a sink.",
+      "aliases": [
+        "Water purifiers"
+      ]
+    },
+    "products/space-heaters": {
+      "name": "Electric space heaters",
+      "usage": "Compare heating options for a room.",
+      "aliases": [
+        "Electric heaters"
+      ]
+    },
+    "products/light-bulbs": {
+      "name": "Light bulbs",
+      "usage": "Replace bulbs in pendant lights, wall lights or desk lamps.",
+      "aliases": []
+    },
+    "products/body-scales": {
+      "name": "Body composition scales",
+      "usage": "Track changes in weight and body composition at home.",
+      "aliases": [
+        "Body fat scales",
+        "bathroom scales",
+        "scales with body mass analysers"
+      ]
+    },
+    "products/cooling-packs": {
+      "name": "Personal cooling packs (non-medical)",
+      "usage": "Stay cool on commutes or during outdoor activities.",
+      "aliases": []
+    },
+    "products/fabric": {
+      "name": "Fabric by the metre",
+      "usage": "Source cloth for sewing and furnishings.",
+      "aliases": []
+    },
+    "products/nonwovens": {
+      "name": "Nonwoven fabric",
+      "usage": "Source roll material for liners or packaging.",
+      "aliases": []
+    },
+    "products/fusible-fabric": {
+      "name": "Fusible interfacing",
+      "usage": "Shape collars, pocket openings and textile crafts.",
+      "aliases": []
+    },
+    "products/felt": {
+      "name": "Felt",
+      "usage": "Cut pads, craft shapes or liners.",
+      "aliases": []
+    },
+    "products/yarn": {
+      "name": "Spun yarn",
+      "usage": "Source yarn for knitting or weaving.",
+      "aliases": []
+    },
+    "products/thread": {
+      "name": "Thread",
+      "usage": "Sew, overlock or stitch fabric by hand.",
+      "aliases": []
+    },
+    "products/knitting-yarn": {
+      "name": "Knitting yarn",
+      "usage": "Plan a hand-knitted project.",
+      "aliases": []
+    },
+    "products/needles": {
+      "name": "Needles",
+      "usage": "Sew, embroider or mend fabric by hand.",
+      "aliases": []
+    },
+    "products/darning-frames": {
+      "name": "Darning frames",
+      "usage": "Support fabric while mending.",
+      "aliases": []
+    },
+    "products/iron-on-patches": {
+      "name": "Iron-on patches",
+      "usage": "Cover worn areas or decorate clothing.",
+      "aliases": [
+        "Heat-adhesive repair patches"
+      ]
+    },
+    "products/linen-labels": {
+      "name": "Letters and numbers for linen",
+      "usage": "Label linen by owner, size or batch.",
+      "aliases": [
+        "Linen labels"
+      ]
+    },
+    "products/textile-fibres": {
+      "name": "Raw textile fibres",
+      "usage": "Source fibres for spinning, filling or nonwoven production.",
+      "aliases": []
+    },
+    "products/down": {
+      "name": "Down filling",
+      "usage": "Specify filling for bedding or clothing.",
+      "aliases": []
+    },
+    "products/rope": {
+      "name": "Rope",
+      "usage": "Tie bundles, make knots or secure packaging.",
+      "aliases": []
+    },
+    "products/netting-twine": {
+      "name": "Netting twine",
+      "usage": "Choose twine for making or repairing nets.",
+      "aliases": [
+        "Netting thread"
+      ]
+    },
+    "products/woven-bags": {
+      "name": "Woven sacks",
+      "usage": "Pack goods for storage or transport.",
+      "aliases": []
+    },
+    "products/waterproof-packaging": {
+      "name": "Waterproof packaging",
+      "usage": "Protect packed items from moisture.",
+      "aliases": []
+    },
+    "products/nonmetal-containers": {
+      "name": "Non-metal transit containers",
+      "usage": "Move materials between shelves, warehouses and delivery points.",
+      "aliases": [
+        "Non-metal storage containers"
+      ]
+    },
+    "products/metal-containers": {
+      "name": "Metal transit containers",
+      "usage": "Move goods in reusable metal bins.",
+      "aliases": [
+        "Metal storage containers"
+      ]
+    },
+    "products/flowers": {
+      "name": "Fresh flowers",
+      "usage": "Plan bouquets for a specific date.",
+      "aliases": []
+    },
+    "products/plant-cages": {
+      "name": "Metal plant cages",
+      "usage": "Support plants in pots or garden beds.",
+      "aliases": []
+    },
+    "products/seeds": {
+      "name": "Plant seeds",
+      "usage": "Choose a variety for local growing conditions.",
+      "aliases": []
+    },
+    "products/irrigation": {
+      "name": "Agricultural irrigation systems",
+      "usage": "Plan watering across growing areas.",
+      "aliases": []
+    },
+    "products/animal-shelters": {
+      "name": "Animal nesting boxes",
+      "usage": "Provide a sheltered nesting space.",
+      "aliases": []
+    },
+    "products/pet-beds": {
+      "name": "Pet beds",
+      "usage": "Choose a resting place for a pet.",
+      "aliases": [
+        "Cat beds",
+        "dog beds",
+        "beds for household pets"
+      ]
+    },
+    "products/cat-litter": {
+      "name": "Cat litter",
+      "usage": "Collect and remove waste from a litter tray.",
+      "aliases": [
+        "Kitty litter"
+      ]
+    },
+    "products/animal-food": {
+      "name": "Animal food",
+      "usage": "Choose food for an animal’s species and life stage.",
+      "aliases": []
+    },
+    "products/animal-bells": {
+      "name": "Animal bells",
+      "usage": "Locate animals by the sound of the bell.",
+      "aliases": []
+    },
+    "products/grain": {
+      "name": "Unprocessed grains",
+      "usage": "Source grain for milling, grading or processing.",
+      "aliases": []
+    },
+    "products/fruit": {
+      "name": "Fresh fruit",
+      "usage": "Compare fruit by variety and grade.",
+      "aliases": [
+        "Unprocessed fruit"
+      ]
+    },
+    "products/vegetables": {
+      "name": "Fresh vegetables",
+      "usage": "Choose seasonal vegetables for your menu.",
+      "aliases": [
+        "Unprocessed vegetables"
+      ]
+    },
+    "products/fish": {
+      "name": "Chilled and frozen fish",
+      "usage": "Prepare fish for home cooking or catering.",
+      "aliases": [
+        "Non-live fish"
+      ]
+    },
+    "products/shellfish": {
+      "name": "Chilled and frozen molluscs",
+      "usage": "Prepare shellfish for soups, noodles or seafood platters.",
+      "aliases": [
+        "Shellfish",
+        "non-live molluscs",
+        "mollusks"
+      ]
+    },
+    "products/crustaceans": {
+      "name": "Chilled and frozen shrimp and crab",
+      "usage": "Compare crustaceans by size and packing.",
+      "aliases": [
+        "Non-live crustaceans",
+        "prawns"
+      ]
+    },
+    "products/malt": {
+      "name": "Brewing malt",
+      "usage": "Add grain flavour and colour to a brew.",
+      "aliases": []
+    },
+    "products/beer": {
+      "name": "Beer",
+      "usage": "Adults can choose a beer to pair with a meal.",
+      "aliases": []
+    },
+    "products/beverage-ingredients": {
+      "name": "Non-alcoholic drink ingredients",
+      "usage": "Choose ingredients for soft drinks.",
+      "aliases": [
+        "Non-alcoholic preparations for making beverages"
+      ]
+    },
+    "products/food-colouring": {
+      "name": "Food colouring",
+      "usage": "Choose a food-grade colour for a stated use.",
+      "aliases": []
+    },
+    "products/cake-toppers": {
+      "name": "Plastic food decorations",
+      "usage": "Select decorative pieces for food displays.",
+      "aliases": []
+    },
+    "products/display-boards": {
+      "name": "Display boards",
+      "usage": "Display posters, samples or meeting materials.",
+      "aliases": []
+    },
+    "products/advertising-boards": {
+      "name": "Non-metal advertising boards",
+      "usage": "Display community notices or event posters.",
+      "aliases": []
+    },
+    "products/metal-signs": {
+      "name": "Metal signs",
+      "usage": "Mark floors, equipment or room numbers.",
+      "aliases": []
+    },
+    "products/nonmetal-signs": {
+      "name": "Non-metal signs",
+      "usage": "Label shelves, counters and rooms.",
+      "aliases": [
+        "Non-metal signage"
+      ]
+    },
+    "products/banners": {
+      "name": "Fabric and plastic banners",
+      "usage": "Prepare temporary graphics for events.",
+      "aliases": [
+        "Textile banners"
+      ]
+    },
+    "products/fabric-flags": {
+      "name": "Textile flags",
+      "usage": "Prepare a flag for a pole or stand.",
+      "aliases": []
+    },
+    "products/brocade-flags": {
+      "name": "Brocade flags",
+      "usage": "Create a decorative or commemorative flag.",
+      "aliases": []
+    },
+    "products/wristbands": {
+      "name": "Non-metal ID wristbands",
+      "usage": "Identify participants at events.",
+      "aliases": [
+        "Non-metal identification bracelets"
+      ]
+    },
+    "products/metal-wristbands": {
+      "name": "Metal ID bracelets",
+      "usage": "Choose a wearable identification plate.",
+      "aliases": [
+        "Metal identification wristbands"
+      ]
+    },
+    "products/exercise-mats": {
+      "name": "Gym mats",
+      "usage": "Plan a padded floor area for exercise.",
+      "aliases": []
+    },
+    "products/artificial-turf": {
+      "name": "Artificial turf",
+      "usage": "Plan a synthetic grass surface.",
+      "aliases": []
+    },
+    "products/torches": {
+      "name": "Ceremonial torches",
+      "usage": "Plan a ceremonial display.",
+      "aliases": []
+    },
+    "products/cabinet-doors": {
+      "name": "Furniture doors",
+      "usage": "Replace or specify cabinet fronts.",
+      "aliases": []
+    },
+    "products/furniture-fittings": {
+      "name": "Non-metal furniture fittings",
+      "usage": "Replace trim and other furniture parts.",
+      "aliases": []
+    },
+    "products/metal-doors": {
+      "name": "Metal doors",
+      "usage": "Plan a door and frame assembly.",
+      "aliases": []
+    },
+    "products/hardware": {
+      "name": "Hardware fittings",
+      "usage": "Select parts for assembly and repair.",
+      "aliases": []
+    },
+    "products/metal-window-fittings": {
+      "name": "Metal window fittings",
+      "usage": "Replace window hinges, handles or stays.",
+      "aliases": [
+        "Window hardware"
+      ]
+    },
+    "products/nonmetal-window-fittings": {
+      "name": "Non-metal window fittings",
+      "usage": "Replace guides, stops or trim.",
+      "aliases": []
+    },
+    "products/padlocks": {
+      "name": "Mechanical padlocks",
+      "usage": "Match a padlock to existing fittings.",
+      "aliases": [
+        "Non-electronic metal padlocks"
+      ]
+    },
+    "products/safes": {
+      "name": "Electronic safes",
+      "usage": "Plan storage for documents and valuables.",
+      "aliases": []
+    },
+    "products/timber": {
+      "name": "Timber",
+      "usage": "Compare wood for a building or furniture project.",
+      "aliases": []
+    },
+    "products/raw-cork": {
+      "name": "Raw cork",
+      "usage": "Source cork for further processing.",
+      "aliases": []
+    },
+    "products/stone-slabs": {
+      "name": "Stone slabs",
+      "usage": "Plan stone surfaces or paving.",
+      "aliases": []
+    },
+    "products/plasterboard": {
+      "name": "Plasterboard",
+      "usage": "Line interior partitions or suspended ceilings.",
+      "aliases": []
+    },
+    "products/cement": {
+      "name": "Cement",
+      "usage": "Compare cement grades for a specification.",
+      "aliases": []
+    },
+    "products/precast-concrete": {
+      "name": "Concrete building elements",
+      "usage": "Order precast components to a drawing.",
+      "aliases": []
+    },
+    "products/roof-tiles": {
+      "name": "Roof tiles",
+      "usage": "Plan a roof covering and matching pieces.",
+      "aliases": []
+    },
+    "products/firebricks": {
+      "name": "Refractory bricks",
+      "usage": "Compare lining bricks against a design.",
+      "aliases": []
+    },
+    "products/bitumen": {
+      "name": "Bitumen",
+      "usage": "Choose material for road surfacing or waterproofing buildings.",
+      "aliases": []
+    },
+    "products/building-materials": {
+      "name": "Non-metal building materials",
+      "usage": "Specify materials for enclosures, partitions and finishes.",
+      "aliases": []
+    },
+    "products/architectural-glass": {
+      "name": "Architectural glass",
+      "usage": "Specify glass for windows, doors, partitions and façades.",
+      "aliases": []
+    },
+    "products/architectural-coatings": {
+      "name": "Building coatings",
+      "usage": "Compare finishes for construction surfaces.",
+      "aliases": []
+    },
+    "products/brick-binders": {
+      "name": "Brick binders",
+      "usage": "Bind raw materials when forming bricks.",
+      "aliases": []
+    },
+    "products/wallpaper": {
+      "name": "Wallpaper",
+      "usage": "Plan wall coverage and pattern matching.",
+      "aliases": []
+    },
+    "products/monuments": {
+      "name": "Memorial stones",
+      "usage": "Plan a memorial and inscription.",
+      "aliases": []
+    },
+    "products/urns": {
+      "name": "Cremation urns",
+      "usage": "Choose an urn to hold a loved one’s ashes.",
+      "aliases": []
+    },
+    "products/alloy-steel": {
+      "name": "Alloy steel",
+      "usage": "Source steel to a specified grade.",
+      "aliases": []
+    },
+    "products/metal-pipes": {
+      "name": "Metal pipes",
+      "usage": "Match pipe to a specified system.",
+      "aliases": []
+    },
+    "products/welding-wire": {
+      "name": "Metal welding wire",
+      "usage": "Compare wire to an approved specification.",
+      "aliases": []
+    },
+    "products/ores": {
+      "name": "Metal ores",
+      "usage": "Compare lots by assay and size.",
+      "aliases": []
+    },
+    "products/natural-rubber": {
+      "name": "Natural rubber",
+      "usage": "Source rubber by form and grade.",
+      "aliases": []
+    },
+    "products/hard-rubber": {
+      "name": "Hard rubber",
+      "usage": "Order rigid rubber stock for machining.",
+      "aliases": []
+    },
+    "products/gaskets": {
+      "name": "Sealing gaskets",
+      "usage": "Match a gasket to a joint.",
+      "aliases": []
+    },
+    "products/hoses": {
+      "name": "Plastic hoses",
+      "usage": "Choose flexible tubing for an existing system.",
+      "aliases": []
+    },
+    "products/pipe-clips": {
+      "name": "Non-metal rope and pipe clips",
+      "usage": "Secure and organise ropes and pipes.",
+      "aliases": [
+        "Non-metal cable clamps",
+        "pipe clamps"
+      ]
+    },
+    "products/insulation": {
+      "name": "Insulating materials",
+      "usage": "Compare electrical, thermal or acoustic insulation.",
+      "aliases": [
+        "Electrical insulation",
+        "thermal insulation",
+        "acoustic insulation"
+      ]
+    },
+    "products/sound-insulation": {
+      "name": "Sound insulation",
+      "usage": "Limit sound transmission through walls and floors or between equipment rooms.",
+      "aliases": []
+    },
+    "products/solar-films": {
+      "name": "Spectrum conversion films for solar modules",
+      "usage": "Compare films for research and use in photovoltaic modules.",
+      "aliases": [
+        "Light-converting plastic films for solar cells",
+        "photovoltaic films"
+      ]
+    },
+    "products/natural-resins": {
+      "name": "Natural resins",
+      "usage": "Source resin for a material specification.",
+      "aliases": []
+    },
+    "products/mordants": {
+      "name": "Mordants",
+      "usage": "Select a textile dyeing material by specification.",
+      "aliases": []
+    },
+    "products/pigments": {
+      "name": "Pigments",
+      "usage": "Specify colour for coatings and other materials.",
+      "aliases": []
+    },
+    "products/printing-inks": {
+      "name": "Printing inks",
+      "usage": "Match ink to a print job.",
+      "aliases": []
+    },
+    "products/paint": {
+      "name": "Paint",
+      "usage": "Choose a finish for wood or metal surfaces.",
+      "aliases": []
+    },
+    "products/corrosion-inhibitors": {
+      "name": "Corrosion inhibitors",
+      "usage": "Specify surface protection for storage or service.",
+      "aliases": []
+    },
+    "products/lubricants": {
+      "name": "Lubricating oils",
+      "usage": "Match oil to an equipment specification.",
+      "aliases": []
+    },
+    "products/paraffin": {
+      "name": "Paraffin wax",
+      "usage": "Source wax for candles, coatings or moulded crafts.",
+      "aliases": []
+    },
+    "products/dust-control": {
+      "name": "Dust control products",
+      "usage": "Compare dust control options for a site.",
+      "aliases": []
+    },
+    "products/battery-machinery": {
+      "name": "Battery production machinery",
+      "usage": "Plan machinery for a production stage.",
+      "aliases": []
+    },
+    "products/steam-turbines": {
+      "name": "Steam turbines",
+      "usage": "Compare equipment for generation or mechanical drive.",
+      "aliases": []
+    },
+    "products/gas-turbines": {
+      "name": "Gas turbines excluding those for land vehicles",
+      "usage": "Compare turbines for stationary or marine power systems.",
+      "aliases": []
+    },
+    "products/wind-turbines": {
+      "name": "Wind turbines",
+      "usage": "Compare turbine options for a planned site.",
+      "aliases": []
+    },
+    "products/water-turbines": {
+      "name": "Water turbines",
+      "usage": "Review equipment for a hydropower project.",
+      "aliases": []
+    },
+    "products/electronics-machinery": {
+      "name": "Electronics production equipment",
+      "usage": "Process, assemble or inspect electronic components on a production line.",
+      "aliases": []
+    },
+    "products/pumps": {
+      "name": "Industrial pumps",
+      "usage": "Move liquids or maintain circulation in pipes.",
+      "aliases": [
+        "Pumps for machinery"
+      ]
+    },
+    "products/solenoid-valves": {
+      "name": "Solenoid valves",
+      "usage": "Match a valve to a control system.",
+      "aliases": []
+    },
+    "products/compressors": {
+      "name": "Turbocompressors",
+      "usage": "Review a compressor for an industrial process.",
+      "aliases": []
+    },
+    "products/industrial-filters": {
+      "name": "Filtration machines",
+      "usage": "Separate solids from liquids in a process stream.",
+      "aliases": []
+    },
+    "products/belt-fasteners": {
+      "name": "Metal belt fasteners",
+      "usage": "Match fasteners to a drive belt.",
+      "aliases": [
+        "Metal fasteners for machine belts"
+      ]
+    },
+    "products/cold-rooms": {
+      "name": "Walk-in cold rooms",
+      "usage": "Plan refrigerated storage space.",
+      "aliases": []
+    },
+    "products/electric-heating": {
+      "name": "Electric heating units",
+      "usage": "Specify heating for a process or appliance.",
+      "aliases": []
+    },
+    "products/solar-collectors": {
+      "name": "Solar thermal collectors",
+      "usage": "Collect heat from sunlight for hot water or space heating.",
+      "aliases": []
+    },
+    "products/igniters": {
+      "name": "Gas igniters",
+      "usage": "Identify a replacement component for service.",
+      "aliases": []
+    },
+    "products/water-treatment": {
+      "name": "Water purification equipment",
+      "usage": "Specify water treatment for a site.",
+      "aliases": []
+    },
+    "products/reverse-osmosis": {
+      "name": "Reverse osmosis systems",
+      "usage": "Reduce dissolved salts in water using membrane filtration.",
+      "aliases": []
+    },
+    "products/fuels": {
+      "name": "Fuel",
+      "usage": "Compare supply specifications for equipment.",
+      "aliases": []
+    },
+    "products/coal": {
+      "name": "Coal",
+      "usage": "Assess coal for industrial energy and raw material projects.",
+      "aliases": []
+    },
+    "products/electricity": {
+      "name": "Electricity",
+      "usage": "Review supply and consumption for a site.",
+      "aliases": []
+    },
+    "products/mooring-buoys": {
+      "name": "Metal mooring buoys",
+      "usage": "Document requirements for a mooring project.",
+      "aliases": []
+    },
+    "products/weather-vanes": {
+      "name": "Metal weather vanes",
+      "usage": "Display wind direction outdoors.",
+      "aliases": []
+    },
+    "products/biometric-scanners": {
+      "name": "Biometric scanners",
+      "usage": "Capture biometric data for authorised identity checks.",
+      "aliases": []
+    },
+    "products/plotters": {
+      "name": "Electronic plotters",
+      "usage": "Produce large-format drawings.",
+      "aliases": []
+    },
+    "products/measuring-tools": {
+      "name": "Measuring instruments",
+      "usage": "Check component dimensions and machining deviations.",
+      "aliases": []
+    },
+    "products/signal-lights": {
+      "name": "Signal lights",
+      "usage": "Make equipment or site status visible.",
+      "aliases": []
+    },
+    "products/communication-cables": {
+      "name": "Communication cables",
+      "usage": "Plan cabling for a connection.",
+      "aliases": []
+    },
+    "products/industrial-remotes": {
+      "name": "Industrial remote controls",
+      "usage": "Specify an operator control for machinery.",
+      "aliases": [
+        "Electrical remote control equipment for industrial operations"
+      ]
+    },
+    "products/static-control": {
+      "name": "Industrial static control equipment",
+      "usage": "Plan static control at a workstation.",
+      "aliases": [
+        "Industrial ionisers excluding those for air or water treatment"
+      ]
+    },
+    "products/fire-equipment": {
+      "name": "Fire extinguishing equipment",
+      "usage": "Review equipment against a site plan.",
+      "aliases": []
+    },
+    "products/protective-clothing": {
+      "name": "Specialised protective clothing",
+      "usage": "Compare garments for a defined task.",
+      "aliases": [
+        "Accident protection clothing",
+        "radiation protection clothing",
+        "fire protection clothing"
+      ]
+    },
+    "products/alarms": {
+      "name": "Alarms",
+      "usage": "Detect and signal specified abnormal conditions.",
+      "aliases": []
+    },
+    "products/alkaline-earth-metals": {
+      "name": "Alkaline earth metals",
+      "usage": "Compare materials for research and industrial use by element and purity.",
+      "aliases": [
+        "Elemental alkaline earth metals",
+        "magnesium metal",
+        "calcium metal"
+      ]
+    },
+    "products/rare-earth-salts": {
+      "name": "Rare earth salts",
+      "usage": "Classify salts for materials research and analysis by element and salt type.",
+      "aliases": [
+        "Rare earth metal salts"
+      ]
+    },
+    "products/nuclear-reactor-fuel": {
+      "name": "Fuel for nuclear reactors",
+      "usage": "A classification reference for nuclear fuel in Class 01, Chemicals.",
+      "aliases": [
+        "Nuclear fuel",
+        "reactor fuel"
+      ]
+    },
+    "products/motor-fuel-additives": {
+      "name": "Engine fuel additives",
+      "usage": "Identify flammable preparations listed as engine fuel additives.",
+      "aliases": [
+        "Chemical additives for engine fuels",
+        "fuel additives"
+      ]
+    },
+    "products/scientific-preparations": {
+      "name": "Chemical preparations for scientific use",
+      "usage": "Identify research materials outside medical and veterinary use.",
+      "aliases": [
+        "Research reagents",
+        "laboratory reagents",
+        "non-medical and non-veterinary"
+      ]
+    },
+    "products/photographic-reducers": {
+      "name": "Photographic reducing agents",
+      "usage": "Adjust image density in traditional darkroom photography.",
+      "aliases": [
+        "Darkroom reducers",
+        "film reducers"
+      ]
+    },
+    "products/unprocessed-synthetic-resins": {
+      "name": "Unprocessed synthetic resins",
+      "usage": "Compare resin inputs for manufacturing.",
+      "aliases": [
+        "Unprocessed artificial resins",
+        "synthetic resin feedstock",
+        "resin pellets"
+      ]
+    },
+    "products/fertilizers": {
+      "name": "Fertilisers",
+      "usage": "Supply nutrients for crops and garden plants.",
+      "aliases": [
+        "Fertilizers",
+        "plant fertiliser",
+        "garden fertiliser",
+        "chemical fertiliser"
+      ]
+    },
+    "products/flame-retardants": {
+      "name": "Flame retardants",
+      "usage": "Improve flame resistance. The basic number refers to fireproofing preparations.",
+      "aliases": [
+        "Fireproofing preparations",
+        "flame-retardant additives"
+      ]
+    },
+    "products/quenching-agents": {
+      "name": "Quenching agents",
+      "usage": "For metal heat treatment. The basic number refers to metal hardening preparations.",
+      "aliases": [
+        "Metal quenchants",
+        "quenching media",
+        "metal hardening preparations"
+      ]
+    },
+    "products/soldering-fluxes": {
+      "name": "Soldering flux",
+      "usage": "Help solder wet the surfaces being joined.",
+      "aliases": [
+        "Flux for soldering",
+        "welding flux"
+      ]
+    },
+    "products/beer-clarifiers-preservatives": {
+      "name": "Beer fining agents and preservatives",
+      "usage": "Clarifying beer and preserving it have separate classification numbers.",
+      "aliases": [
+        "Beer clarifiers",
+        "beer preservatives"
+      ]
+    },
+    "products/leather-currying-preparations": {
+      "name": "Leather tanning agents",
+      "usage": "Compare materials against a leather finishing brief.",
+      "aliases": [
+        "Hide tanning preparations",
+        "leather tanning products"
+      ]
+    },
+    "products/industrial-adhesives": {
+      "name": "Industrial adhesives",
+      "usage": "Specify a bond between materials.",
+      "aliases": [
+        "Industrial glue",
+        "bonding agents"
+      ]
+    },
+    "products/paper-pulp": {
+      "name": "Paper pulp",
+      "usage": "Source fibre material for paper production.",
+      "aliases": [
+        "Papermaking pulp",
+        "wood pulp"
+      ]
+    },
+    "products/hand-abrasives": {
+      "name": "Hand abrasives",
+      "usage": "Select a hand tool for surface finishing.",
+      "aliases": [
+        "Hand sanding blocks",
+        "abrasive blocks"
+      ]
+    },
+    "products/hand-operated-tools": {
+      "name": "Hand tools",
+      "usage": "Choose manual tools for a task.",
+      "aliases": [
+        "Manual tools",
+        "hand tool sets"
+      ]
+    },
+    "products/hand-garden-tools": {
+      "name": "Hand gardening tools",
+      "usage": "Choose tools for pots or garden beds.",
+      "aliases": [
+        "Garden trowels",
+        "transplanting trowels"
+      ]
+    },
+    "products/skinning-tools": {
+      "name": "Hide preparation tools",
+      "usage": "Identify tools for traditional hide processing.",
+      "aliases": [
+        "Hide processing tools",
+        "skinning tools",
+        "leather scrapers"
+      ]
+    },
+    "products/harpoons": {
+      "name": "Harpoons",
+      "usage": "A traditional fishing implement listed in Class 08, Hand tools.",
+      "aliases": [
+        "Fishing spears"
+      ]
+    },
+    "products/razors": {
+      "name": "Razors",
+      "usage": "Compare shaving options and maintenance.",
+      "aliases": [
+        "Shavers",
+        "manual razors",
+        "electric razors"
+      ]
+    },
+    "products/hand-reamers": {
+      "name": "Reamers",
+      "usage": "Specify a tool for finishing a machined hole.",
+      "aliases": [
+        "Hand reamers",
+        "manual reamers"
+      ]
+    },
+    "products/manual-jacks": {
+      "name": "Manual jacks",
+      "usage": "Compare lifting equipment specifications.",
+      "aliases": [
+        "Hand jacks",
+        "scissor jacks",
+        "manual lifting jacks"
+      ]
+    },
+    "products/tweezers": {
+      "name": "Tweezers",
+      "usage": "Handle small objects precisely.",
+      "aliases": [
+        "Pointed tweezers",
+        "flat tweezers",
+        "forceps"
+      ]
+    },
+    "products/scissors": {
+      "name": "Scissors",
+      "usage": "Cut paper, fabric or other everyday materials.",
+      "aliases": [
+        "Craft scissors",
+        "dressmaking shears",
+        "household scissors"
+      ]
+    },
+    "products/side-arms": {
+      "name": "Side arms, other than firearms",
+      "usage": "A historical Class 08 entry illustrated with a sheathed collector’s item.",
+      "aliases": [
+        "Non-firearm side arms"
+      ]
+    },
+    "products/table-cutlery": {
+      "name": "Cutlery",
+      "usage": "Plan place settings with knives, forks and spoons.",
+      "aliases": [
+        "Knives, forks and spoons",
+        "tableware",
+        "table knives",
+        "table forks",
+        "spoons"
+      ]
+    },
+    "products/knife-handles": {
+      "name": "Knife handles",
+      "usage": "Compare knife handles by material and shape.",
+      "aliases": [
+        "Knife grips",
+        "wooden knife handles"
+      ]
+    },
+    "services/hydraulic-fracturing": {
+      "name": "Hydraulic fracturing services",
+      "usage": "Outline fracturing requirements based on site conditions and scope.",
+      "aliases": []
+    },
+    "services/chip-equipment-maintenance": {
+      "name": "Chip manufacturing equipment repair and maintenance",
+      "usage": "Plan repairs or maintenance for integrated circuit machinery.",
+      "aliases": []
+    },
+    "services/power-installation": {
+      "name": "Electrical and generating equipment installation",
+      "usage": "Plan installation of electrical or generation equipment.",
+      "aliases": []
+    },
+    "services/electronics-repair": {
+      "name": "Electronic equipment repair",
+      "usage": "Arrange repairs for power, display or connection issues.",
+      "aliases": []
+    },
+    "services/vehicle-maintenance": {
+      "name": "Transport equipment servicing and repair",
+      "usage": "Plan maintenance for transport equipment.",
+      "aliases": []
+    },
+    "services/land-vehicle-repair": {
+      "name": "Land vehicle maintenance and repair",
+      "usage": "Prepare a road vehicle for a service visit.",
+      "aliases": []
+    },
+    "services/aircraft-maintenance": {
+      "name": "Aircraft maintenance and repair",
+      "usage": "Coordinate an aircraft inspection or maintenance visit.",
+      "aliases": []
+    },
+    "services/camera-repair": {
+      "name": "Camera equipment repair and maintenance",
+      "usage": "Arrange a camera or lens service.",
+      "aliases": []
+    },
+    "services/watch-repair": {
+      "name": "Clock and watch repair",
+      "usage": "Plan a repair or restoration.",
+      "aliases": []
+    },
+    "services/phone-repair": {
+      "name": "Smartphone repair and maintenance",
+      "usage": "Arrange a phone repair.",
+      "aliases": []
+    },
+    "services/laser-processing": {
+      "name": "Laser material processing",
+      "usage": "Discuss laser cutting, marking or engraving based on drawings and materials.",
+      "aliases": []
+    },
+    "services/metal-casting": {
+      "name": "Metal casting",
+      "usage": "Plan sample and production castings.",
+      "aliases": []
+    },
+    "services/fabric-treatment": {
+      "name": "Fire-resistant textile treatment",
+      "usage": "Request treatment of a fabric batch.",
+      "aliases": []
+    },
+    "services/woodworking": {
+      "name": "Woodworking",
+      "usage": "Commission made-to-measure wooden pieces.",
+      "aliases": []
+    },
+    "services/paper-processing": {
+      "name": "Paper converting",
+      "usage": "Order cutting, folding or finishing.",
+      "aliases": []
+    },
+    "services/glass-blowing": {
+      "name": "Glassblowing",
+      "usage": "Commission blown glassware.",
+      "aliases": []
+    },
+    "services/ceramics": {
+      "name": "Ceramic processing",
+      "usage": "Order ceramic pieces to a specification.",
+      "aliases": []
+    },
+    "services/oil-processing": {
+      "name": "Oilseed processing",
+      "usage": "Plan processing of an oil-bearing crop.",
+      "aliases": []
+    },
+    "services/garment-making": {
+      "name": "Garment making",
+      "usage": "Order garments from an approved design.",
+      "aliases": []
+    },
+    "services/printing": {
+      "name": "Printing",
+      "usage": "Request a quote for a print run.",
+      "aliases": []
+    },
+    "services/recycling": {
+      "name": "Waste recovery and recycling",
+      "usage": "Arrange collection of sorted materials.",
+      "aliases": []
+    },
+    "services/air-purification": {
+      "name": "Air purification services",
+      "usage": "Plan an air treatment service for a space.",
+      "aliases": []
+    },
+    "services/water-treatment": {
+      "name": "Water treatment and purification",
+      "usage": "Define a water treatment service.",
+      "aliases": []
+    },
+    "services/energy-production": {
+      "name": "Energy production",
+      "usage": "Compare energy production options against local resources and demand.",
+      "aliases": []
+    },
+    "services/drone-survey": {
+      "name": "Drone mapping and thermal surveys",
+      "usage": "Request a mapping or thermal imaging survey.",
+      "aliases": []
+    },
+    "services/product-testing": {
+      "name": "Product testing",
+      "usage": "Commission a defined set of product tests.",
+      "aliases": []
+    },
+    "services/prototyping": {
+      "name": "Product prototyping",
+      "usage": "Build a model to check a design assumption.",
+      "aliases": []
+    },
+    "services/architecture": {
+      "name": "Architectural services",
+      "usage": "Prepare a building design brief.",
+      "aliases": []
+    },
+    "services/fashion-design": {
+      "name": "Fashion design",
+      "usage": "Develop a garment collection.",
+      "aliases": []
+    },
+    "services/art-appraisal": {
+      "name": "Art authentication",
+      "usage": "Request an assessment of a work of art.",
+      "aliases": []
+    },
+    "services/graphic-design": {
+      "name": "Graphic design",
+      "usage": "Commission graphics for a publication or campaign.",
+      "aliases": []
+    },
+    "services/meeting-rooms": {
+      "name": "Meeting rooms",
+      "usage": "Book a space for a meeting.",
+      "aliases": []
+    },
+    "services/childcare": {
+      "name": "Childcare centres",
+      "usage": "Compare daytime care arrangements.",
+      "aliases": []
+    },
+    "services/pet-boarding": {
+      "name": "Animal boarding",
+      "usage": "Plan temporary care for a pet.",
+      "aliases": []
+    },
+    "services/office-furniture-rental": {
+      "name": "Office furniture rental",
+      "usage": "Set up temporary workstations.",
+      "aliases": []
+    },
+    "services/nursing": {
+      "name": "Nursing care",
+      "usage": "Describe the scope of a care service.",
+      "aliases": []
+    },
+    "services/medical-information": {
+      "name": "Online medical information",
+      "usage": "Find general medical information and guidance on accessing care.",
+      "aliases": []
+    },
+    "services/beauty": {
+      "name": "Beauty services",
+      "usage": "Plan a personal care appointment.",
+      "aliases": []
+    },
+    "services/veterinary-information": {
+      "name": "Online veterinary information",
+      "usage": "Find general animal care information.",
+      "aliases": []
+    },
+    "services/gardening-information": {
+      "name": "Gardening information",
+      "usage": "Find plant care resources for a setting.",
+      "aliases": []
+    },
+    "services/garden-consulting": {
+      "name": "Gardening advice",
+      "usage": "Plan improvements to a growing space.",
+      "aliases": []
+    },
+    "services/eyewear": {
+      "name": "Eyeglass fitting",
+      "usage": "Arrange frame selection and lens fitting.",
+      "aliases": []
+    },
+    "services/security-monitoring": {
+      "name": "Security system monitoring",
+      "usage": "Define a monitoring service for a site.",
+      "aliases": []
+    },
+    "services/security-consulting": {
+      "name": "Security consulting",
+      "usage": "Request a review of protective arrangements.",
+      "aliases": []
+    },
+    "services/companionship": {
+      "name": "Social companionship",
+      "usage": "Plan shared social activities.",
+      "aliases": []
+    },
+    "services/personal-styling": {
+      "name": "Personal styling",
+      "usage": "Plan outfits for an occasion.",
+      "aliases": []
+    },
+    "services/funeral": {
+      "name": "Funeral services",
+      "usage": "Plan a funeral in line with the family’s wishes.",
+      "aliases": []
+    },
+    "services/online-matching": {
+      "name": "Online introductions",
+      "usage": "Compare services for meeting people.",
+      "aliases": []
+    },
+    "services/domain-rental": {
+      "name": "Domain name rental",
+      "usage": "Arrange time-limited use of an internet domain.",
+      "aliases": []
+    },
+    "services/software-licensing": {
+      "name": "Software licensing (legal services)",
+      "usage": "Define a brief for software licensing advice.",
+      "aliases": []
+    },
+    "services/ip-licensing": {
+      "name": "Intellectual property licensing",
+      "usage": "Prepare a proposal to license specific rights.",
+      "aliases": []
+    },
+    "services/copyright-management": {
+      "name": "Copyright management",
+      "usage": "Organise permissions and records for a body of work.",
+      "aliases": []
+    },
+    "projects/audit": {
+      "name": "Focused audit",
+      "usage": "For teams that need to understand product issues and decide what to fix first.",
+      "aliases": []
+    },
+    "projects/sprint": {
+      "name": "Implementation sprint",
+      "usage": "Take one defined goal from design through delivery and verification.",
+      "aliases": []
+    },
+    "projects/ongoing": {
+      "name": "Ongoing engineering",
+      "usage": "For teams that need regular iterations, systems integration and release support.",
+      "aliases": []
+    }
+  },
+  "details": {
+    "products/towels": {
+      "selection": [
+        "Pick a face towel or longer gym towel",
+        "Compare fibre blends and loop texture",
+        "Check the weight and care label"
+      ],
+      "specFields": [
+        "Finished size",
+        "Fibre content",
+        "Weight per towel"
+      ]
+    },
+    "products/quilts": {
+      "selection": [
+        "Measure inside the duvet cover",
+        "Distinguish fill weight from total weight",
+        "Choose the thickness to suit your bedroom temperature"
+      ],
+      "specFields": [
+        "Insert size",
+        "Fill material",
+        "Fill weight"
+      ]
+    },
+    "products/tablecloths": {
+      "selection": [
+        "Measure the widest part of the table",
+        "Allow for the drop on both sides",
+        "Choose fabric based on how often you wash it"
+      ],
+      "specFields": [
+        "Table length and width",
+        "Drop",
+        "Fabric"
+      ]
+    },
+    "products/bedspreads": {
+      "selection": [
+        "Measure the mattress top",
+        "Choose the drop based on the height of the bed",
+        "Compare fitted corners and straight edges"
+      ],
+      "specFields": [
+        "Bed dimensions",
+        "Drop",
+        "Corner style"
+      ]
+    },
+    "products/cushions": {
+      "selection": [
+        "Choose the thickness based on seat depth",
+        "Compare firmness and rebound",
+        "Check whether the cover is removable and washable"
+      ],
+      "specFields": [
+        "Insert size",
+        "Fill",
+        "Thickness"
+      ]
+    },
+    "products/mattress-toppers": {
+      "selection": [
+        "Check the bed size",
+        "Allow room under a fitted sheet",
+        "Check how the corners attach"
+      ],
+      "specFields": [
+        "Mattress size",
+        "Topper thickness",
+        "Fastening"
+      ]
+    },
+    "products/household-linens": {
+      "selection": [
+        "List the pieces you need in each room",
+        "Check sizes and quantities separately",
+        "Compare care instructions for matching colours"
+      ],
+      "specFields": [
+        "Room",
+        "Set contents",
+        "Fabric"
+      ]
+    },
+    "products/decorative-fabric": {
+      "selection": [
+        "Hold a sample up to the light to check its opacity",
+        "Identify the direction of the pattern",
+        "Allow extra width for pleats"
+      ],
+      "specFields": [
+        "Finished width",
+        "Pattern direction",
+        "Light transmission"
+      ]
+    },
+    "products/tapestries": {
+      "selection": [
+        "Measure the available wall width",
+        "Check the length of the hanging rod",
+        "Measure the spacing between hanging loops on the back"
+      ],
+      "specFields": [
+        "Wall width",
+        "Motif",
+        "Rod length"
+      ]
+    },
+    "products/rugs": {
+      "selection": [
+        "Plan the shape around your furniture",
+        "Check door clearance above the pile",
+        "Select a pile height that suits your cleaning routine"
+      ],
+      "specFields": [
+        "Area",
+        "Pile height",
+        "Material"
+      ]
+    },
+    "products/sleeping-mats": {
+      "selection": [
+        "Choose a single or sectional mat to fit the bed",
+        "Check texture and bound edges",
+        "Choose a rollable or folding style"
+      ],
+      "specFields": [
+        "Bed size",
+        "Weave material",
+        "Storage method"
+      ]
+    },
+    "products/furniture": {
+      "selection": [
+        "Measure the available space and the delivery route",
+        "Leave room to open doors and pull out chairs",
+        "Check whether items arrive assembled or in parts"
+      ],
+      "specFields": [
+        "Furniture type",
+        "Available space",
+        "Delivery"
+      ]
+    },
+    "products/mirrors": {
+      "selection": [
+        "Select a mirror size for your viewing distance",
+        "Compare frame and edge finishes",
+        "Check the mounting position and hanging points"
+      ],
+      "specFields": [
+        "Glass size",
+        "Frame material",
+        "Mounting"
+      ]
+    },
+    "products/rattan-storage": {
+      "selection": [
+        "Measure the shelf opening",
+        "Inspect the handles and edging",
+        "Check the lining for delicate contents"
+      ],
+      "specFields": [
+        "Shelf size",
+        "Handles",
+        "Lining"
+      ]
+    },
+    "products/woven-baskets": {
+      "selection": [
+        "Compare grass colours",
+        "Check for a smooth rim",
+        "Check the shape and dimensions of the base"
+      ],
+      "specFields": [
+        "Base size",
+        "Weave material",
+        "Edge finish"
+      ]
+    },
+    "products/resin-art": {
+      "selection": [
+        "Choose a shape that fits between shelves",
+        "Look closely at the painted details",
+        "Check how much space the base needs"
+      ],
+      "specFields": [
+        "Design",
+        "Height",
+        "Finish"
+      ]
+    },
+    "products/artificial-flowers": {
+      "selection": [
+        "Choose stem length for the height of your vase",
+        "Count the blooms per stem",
+        "Compare petal materials and colours"
+      ],
+      "specFields": [
+        "Flower type",
+        "Stem length",
+        "Blooms per stem"
+      ]
+    },
+    "products/candles": {
+      "selection": [
+        "Compare container and pillar candles",
+        "Check the diameter of the holder",
+        "Choose scented or unscented"
+      ],
+      "specFields": [
+        "Shape",
+        "Diameter and height",
+        "Fragrance"
+      ]
+    },
+    "products/music-boxes": {
+      "selection": [
+        "Listen to a sample of the tune",
+        "Compare hand-cranked and wind-up designs",
+        "Allow space for the lid to open"
+      ],
+      "specFields": [
+        "Tune",
+        "Mechanism",
+        "Case dimensions"
+      ]
+    },
+    "products/pianos": {
+      "selection": [
+        "Compare the space needed for upright and grand pianos",
+        "Try playing in different registers",
+        "Ask about delivery and tuning"
+      ],
+      "specFields": [
+        "Piano type",
+        "Available space",
+        "Tuning needs"
+      ]
+    },
+    "products/tuners": {
+      "selection": [
+        "Check your instrument’s pitch range",
+        "Choose a clip-on or wired pickup",
+        "Check the adjustment range for the reference pitch"
+      ],
+      "specFields": [
+        "Instrument",
+        "Range",
+        "Pickup"
+      ]
+    },
+    "products/silk-art": {
+      "selection": [
+        "Compare woven and embroidered finishes",
+        "Check the outer dimensions after framing",
+        "Check the colours from different angles"
+      ],
+      "specFields": [
+        "Image size",
+        "Technique",
+        "Mounting"
+      ]
+    },
+    "products/amber": {
+      "selection": [
+        "Check transparency and inclusions",
+        "Check the size and weight of each piece",
+        "Review material and treatment records"
+      ],
+      "specFields": [
+        "Shape",
+        "Weight per piece",
+        "Material records"
+      ]
+    },
+    "products/metal-statues": {
+      "selection": [
+        "Confirm the metal",
+        "Compare samples of the surface finish",
+        "Check base dimensions and weight"
+      ],
+      "specFields": [
+        "Metal",
+        "Dimensions",
+        "Surface finish"
+      ]
+    },
+    "products/stone-sculptures": {
+      "selection": [
+        "Compare the grain of the stone with samples",
+        "Specify the finished dimensions",
+        "Check access for delivery and placement"
+      ],
+      "specFields": [
+        "Stone or concrete type",
+        "Overall dimensions",
+        "Base"
+      ]
+    },
+    "products/headbands": {
+      "selection": [
+        "Measure head circumference",
+        "Compare stretch and width",
+        "Check seams against the skin"
+      ],
+      "specFields": [
+        "Head circumference",
+        "Band width",
+        "Fabric"
+      ]
+    },
+    "products/hair-clips": {
+      "selection": [
+        "Choose a jaw length for hair volume",
+        "Try the spring mechanism",
+        "Check the spacing between teeth"
+      ],
+      "specFields": [
+        "Jaw length",
+        "Teeth",
+        "Colour"
+      ]
+    },
+    "products/hat-trims": {
+      "selection": [
+        "Choose proportions that suit the hat",
+        "Check how the ornament attaches",
+        "Compare the weight of the accessories"
+      ],
+      "specFields": [
+        "Hat style",
+        "Ornament size",
+        "Fastening"
+      ]
+    },
+    "products/buttons": {
+      "selection": [
+        "Compare the diameter with the buttonhole",
+        "Match shank height to fabric thickness",
+        "Choose the hole count and surface texture"
+      ],
+      "specFields": [
+        "Diameter",
+        "Holes or shank",
+        "Material"
+      ]
+    },
+    "products/lace": {
+      "selection": [
+        "Measure the edge to be trimmed",
+        "Allow for each pattern repeat",
+        "Compare the stretch of the mesh backing"
+      ],
+      "specFields": [
+        "Width",
+        "Pattern",
+        "Length needed"
+      ]
+    },
+    "products/shoulder-pads": {
+      "selection": [
+        "Check shoulder width and armhole shape",
+        "Try on the pads to judge thickness",
+        "Match the stiffness of the garment fabric"
+      ],
+      "specFields": [
+        "Shoulder width",
+        "Thickness",
+        "Fabric"
+      ]
+    },
+    "products/wigs": {
+      "selection": [
+        "Choose a cap based on head circumference",
+        "Compare colours in daylight",
+        "Check the fibre type and care instructions"
+      ],
+      "specFields": [
+        "Head circumference",
+        "Hair length",
+        "Colour"
+      ]
+    },
+    "products/adhesive-bra-pads": {
+      "selection": [
+        "Match the patch shape to the neckline",
+        "Check the material that touches your skin",
+        "Check sizing and instructions for use"
+      ],
+      "specFields": [
+        "Style",
+        "Size",
+        "Contact material"
+      ]
+    },
+    "products/eyewear": {
+      "selection": [
+        "Check the overall frame width",
+        "Try the nose pads and temples for comfort",
+        "Compare lenses for different activities"
+      ],
+      "specFields": [
+        "Frame width",
+        "Nose pads",
+        "Lens use"
+      ]
+    },
+    "products/khata": {
+      "selection": [
+        "Choose a colour for the occasion",
+        "Check the full length when unfolded",
+        "Check woven motifs and fringe"
+      ],
+      "specFields": [
+        "Length",
+        "Colour",
+        "Weave"
+      ]
+    },
+    "products/burial-garments": {
+      "selection": [
+        "Select a size based on clothing measurements",
+        "Check the number of pieces in the set",
+        "Confirm the style and colours according to custom"
+      ],
+      "specFields": [
+        "Size",
+        "Number of pieces",
+        "Style"
+      ]
+    },
+    "products/coffee-makers": {
+      "selection": [
+        "Compare drip coffee and espresso to suit your taste",
+        "Match tank capacity to the number of cups",
+        "Check cleaning needs and consumables"
+      ],
+      "specFields": [
+        "Brew method",
+        "Cups per batch",
+        "Counter space"
+      ]
+    },
+    "products/air-purifiers": {
+      "selection": [
+        "Match rated coverage to room size",
+        "Compare noise at normal speed",
+        "Check filter cost and availability"
+      ],
+      "specFields": [
+        "Room area",
+        "Noise preference",
+        "Filter type"
+      ]
+    },
+    "products/kitchen-water-filters": {
+      "selection": [
+        "Check the water inlet requirements",
+        "Measure cabinet space and clearance for pipes",
+        "Compare flow rates and filter replacement intervals"
+      ],
+      "specFields": [
+        "Space",
+        "Inlet conditions",
+        "Output flow"
+      ]
+    },
+    "products/space-heaters": {
+      "selection": [
+        "Compare convection and radiant heating",
+        "Match power output to room size",
+        "Check noise levels and space requirements"
+      ],
+      "specFields": [
+        "Room area",
+        "Power supply",
+        "Heating method"
+      ]
+    },
+    "products/light-bulbs": {
+      "selection": [
+        "Match the socket and bulb shape",
+        "Compare brightness in lumens",
+        "Choose a colour temperature"
+      ],
+      "specFields": [
+        "Bulb base",
+        "Luminous flux",
+        "Colour temperature"
+      ]
+    },
+    "products/body-scales": {
+      "selection": [
+        "Check platform size and weighing range",
+        "Distinguish measurements from estimates",
+        "Check support for multiple profiles and how data is stored"
+      ],
+      "specFields": [
+        "Platform size",
+        "Range",
+        "Display and records"
+      ]
+    },
+    "products/cooling-packs": {
+      "selection": [
+        "Compare pack dimensions",
+        "Check whether it is reusable",
+        "Check the cover and storage requirements"
+      ],
+      "specFields": [
+        "Size",
+        "Reuse",
+        "Cover material"
+      ]
+    },
+    "products/fabric": {
+      "selection": [
+        "Measure usable width",
+        "Check grain direction and stretch",
+        "Allow for shrinkage and pattern matching"
+      ],
+      "specFields": [
+        "Width",
+        "Fibre content",
+        "Length in metres"
+      ]
+    },
+    "products/nonwovens": {
+      "selection": [
+        "Compare fibre types",
+        "Choose a weight per unit area for the stiffness you need",
+        "Check roll width and length"
+      ],
+      "specFields": [
+        "Basis weight",
+        "Roll width",
+        "Roll length"
+      ]
+    },
+    "products/fusible-fabric": {
+      "selection": [
+        "Compare backing fabrics and adhesive dot patterns",
+        "Check compatibility with the outer fabric",
+        "Compare the feel of finished samples"
+      ],
+      "specFields": [
+        "Backing",
+        "Adhesive dots",
+        "Finished feel"
+      ]
+    },
+    "products/felt": {
+      "selection": [
+        "Match thickness to the shape you need",
+        "Compare density and resilience",
+        "Inspect the cut edges"
+      ],
+      "specFields": [
+        "Thickness",
+        "Density",
+        "Cut size"
+      ]
+    },
+    "products/yarn": {
+      "selection": [
+        "Compare yarn count and ply",
+        "Confirm the blend",
+        "Confirm cone size and batch number"
+      ],
+      "specFields": [
+        "Count and ply",
+        "Fibre blend",
+        "Cone size"
+      ]
+    },
+    "products/thread": {
+      "selection": [
+        "Match the fabric and needle size",
+        "Check the colour against a physical swatch",
+        "Check how much thread each spool holds"
+      ],
+      "specFields": [
+        "Diameter",
+        "Length per spool",
+        "Colour code"
+      ]
+    },
+    "products/knitting-yarn": {
+      "selection": [
+        "Knit a swatch to check gauge",
+        "Check metres and weight per ball",
+        "Match dye lots"
+      ],
+      "specFields": [
+        "Fibre content",
+        "Weight per ball",
+        "Dye lot"
+      ]
+    },
+    "products/needles": {
+      "selection": [
+        "Select a point for the weave",
+        "Match the eye to the thickness of the thread",
+        "Check needle length and thickness"
+      ],
+      "specFields": [
+        "Point",
+        "Length",
+        "Eye size"
+      ]
+    },
+    "products/darning-frames": {
+      "selection": [
+        "Measure the area to repair",
+        "Choose a flat or curved support",
+        "Check the thickness of fabric the frame can hold"
+      ],
+      "specFields": [
+        "Working area",
+        "Support shape",
+        "Fabric thickness"
+      ]
+    },
+    "products/iron-on-patches": {
+      "selection": [
+        "Allow overlap at every edge",
+        "Check whether the fabric can be ironed",
+        "Check how well the patch adheres after washing"
+      ],
+      "specFields": [
+        "Patch size",
+        "Backing",
+        "Design"
+      ]
+    },
+    "products/linen-labels": {
+      "selection": [
+        "List characters and repeats",
+        "Check legibility at the chosen size",
+        "Check fastening and care instructions"
+      ],
+      "specFields": [
+        "Characters",
+        "Type size",
+        "Attachment"
+      ]
+    },
+    "products/textile-fibres": {
+      "selection": [
+        "Document the fibre source",
+        "Compare fibre length and fineness",
+        "Check moisture and impurity levels for the batch"
+      ],
+      "specFields": [
+        "Origin",
+        "Length",
+        "Fineness"
+      ]
+    },
+    "products/down": {
+      "selection": [
+        "Check the type and percentage of down clusters",
+        "Compare fill power using the same test method",
+        "Review batch test records"
+      ],
+      "specFields": [
+        "Down type",
+        "Down cluster content",
+        "Fill power"
+      ]
+    },
+    "products/rope": {
+      "selection": [
+        "Choose a fibre for the intended use",
+        "Check rope diameter and length",
+        "Compare braid construction and stretch"
+      ],
+      "specFields": [
+        "Diameter",
+        "Length",
+        "Material"
+      ]
+    },
+    "products/netting-twine": {
+      "selection": [
+        "Choose a twine diameter to suit the mesh",
+        "Compare monofilament and multi-ply twine",
+        "Check roll length and knot performance"
+      ],
+      "specFields": [
+        "Diameter",
+        "Ply",
+        "Roll length"
+      ]
+    },
+    "products/woven-bags": {
+      "selection": [
+        "Check opening width and usable height",
+        "Compare coated sacks and separate liners",
+        "Confirm the closure and printable area"
+      ],
+      "specFields": [
+        "Opening width",
+        "Usable height",
+        "Printing"
+      ]
+    },
+    "products/waterproof-packaging": {
+      "selection": [
+        "Measure the packed item",
+        "Inspect the closure",
+        "Check the intended environment and test conditions"
+      ],
+      "specFields": [
+        "Parcel size",
+        "Closure",
+        "Use environment"
+      ]
+    },
+    "products/nonmetal-containers": {
+      "selection": [
+        "Check outer dimensions against the storage space",
+        "Calculate capacity from usable internal dimensions",
+        "Compare nesting and stacking"
+      ],
+      "specFields": [
+        "Inside dimensions",
+        "Bay dimensions",
+        "Stacking"
+      ]
+    },
+    "products/metal-containers": {
+      "selection": [
+        "Match metal and lining to the contents",
+        "Check capacity and empty weight",
+        "Check compatibility with handling equipment"
+      ],
+      "specFields": [
+        "Volume",
+        "Metal",
+        "Lining"
+      ]
+    },
+    "products/flowers": {
+      "selection": [
+        "Choose the bloom stage based on when you need the flowers",
+        "Check stem length and bunch size",
+        "Confirm the delivery date"
+      ],
+      "specFields": [
+        "Flower type",
+        "Stem length",
+        "Arrival date"
+      ]
+    },
+    "products/plant-cages": {
+      "selection": [
+        "Measure the pot rim",
+        "Allow for mature height",
+        "Check the finish for rust protection"
+      ],
+      "specFields": [
+        "Pot diameter",
+        "Height",
+        "Surface finish"
+      ]
+    },
+    "products/seeds": {
+      "selection": [
+        "Match varieties to the growing region",
+        "Check the batch germination rate",
+        "Confirm pack size and expiry date"
+      ],
+      "specFields": [
+        "Variety",
+        "Region",
+        "Pack size"
+      ]
+    },
+    "products/irrigation": {
+      "selection": [
+        "Choose an irrigation method for the planting layout",
+        "Record available water flow",
+        "Identify independently controlled zones"
+      ],
+      "specFields": [
+        "Area",
+        "Source flow",
+        "Zones"
+      ]
+    },
+    "products/animal-shelters": {
+      "selection": [
+        "Match entrance size to the animal",
+        "Check ventilation and shelter",
+        "Look for an opening for cleaning"
+      ],
+      "specFields": [
+        "Species",
+        "Dimensions",
+        "Entrance size"
+      ]
+    },
+    "products/pet-beds": {
+      "selection": [
+        "Measure the space your pet needs when stretched out",
+        "Compare the height of the sides and entrance",
+        "Check how to remove and wash the cover"
+      ],
+      "specFields": [
+        "Sleeping area",
+        "Side height",
+        "Cleaning"
+      ]
+    },
+    "products/cat-litter": {
+      "selection": [
+        "Compare granule size and material",
+        "Check compatibility with the litter tray",
+        "Check how the litter clumps and how to clean it"
+      ],
+      "specFields": [
+        "Material",
+        "Granule size",
+        "Net weight"
+      ]
+    },
+    "products/animal-food": {
+      "selection": [
+        "Distinguish staple foods from supplements",
+        "Check the ingredients and intended life stage",
+        "Read the storage instructions for opened packs"
+      ],
+      "specFields": [
+        "Species",
+        "Life stage",
+        "Food type"
+      ]
+    },
+    "products/animal-bells": {
+      "selection": [
+        "Match the attachment",
+        "Compare weight and dimensions",
+        "Listen for volume and tone"
+      ],
+      "specFields": [
+        "Collar fitting",
+        "Weight",
+        "Tone"
+      ]
+    },
+    "products/grain": {
+      "selection": [
+        "Check variety and harvest season",
+        "Compare moisture and impurity levels",
+        "Confirm bulk or bagged delivery"
+      ],
+      "specFields": [
+        "Variety",
+        "Harvest season",
+        "Packaging"
+      ]
+    },
+    "products/fruit": {
+      "selection": [
+        "Choose ripeness based on when the fruit will be eaten",
+        "Compare diameter grades",
+        "Distinguish net weight from the weight of the full box"
+      ],
+      "specFields": [
+        "Variety",
+        "Size grade",
+        "Net weight per box"
+      ]
+    },
+    "products/vegetables": {
+      "selection": [
+        "Confirm the variety and harvest batch",
+        "Compare whole vegetables and graded packs",
+        "Check transport and storage conditions"
+      ],
+      "specFields": [
+        "Variety",
+        "Harvest date",
+        "Packaging"
+      ]
+    },
+    "products/fish": {
+      "selection": [
+        "Compare whole fish and different cuts",
+        "Confirm species and origin",
+        "Check whether the label says chilled or frozen"
+      ],
+      "specFields": [
+        "Species",
+        "Cut",
+        "Storage and transport"
+      ]
+    },
+    "products/shellfish": {
+      "selection": [
+        "Choose shell-on or shelled portions",
+        "Check the size of each portion",
+        "Check origin and storage conditions"
+      ],
+      "specFields": [
+        "Species",
+        "Shell-on or shelled",
+        "Portion weight"
+      ]
+    },
+    "products/crustaceans": {
+      "selection": [
+        "Check the species and size grade by count",
+        "Distinguish shell-on weight from net shelled weight",
+        "Review processing and cold chain records"
+      ],
+      "specFields": [
+        "Species",
+        "Count grade",
+        "Storage and transport"
+      ]
+    },
+    "products/malt": {
+      "selection": [
+        "Identify malt type",
+        "Check the colour of each batch",
+        "Compare extract values"
+      ],
+      "specFields": [
+        "Type",
+        "Colour",
+        "Pack size"
+      ]
+    },
+    "products/beer": {
+      "selection": [
+        "Compare malt and hop flavours",
+        "Check alcohol by volume and serving size",
+        "Check the packaging date and storage conditions"
+      ],
+      "specFields": [
+        "Style and flavour",
+        "Alcohol by volume",
+        "Volume"
+      ]
+    },
+    "products/beverage-ingredients": {
+      "selection": [
+        "Compare powders, syrups and concentrates",
+        "Read the ingredient and allergen information",
+        "Check the recommended dilution ratio"
+      ],
+      "specFields": [
+        "Form",
+        "Flavour",
+        "Pack size"
+      ]
+    },
+    "products/food-colouring": {
+      "selection": [
+        "Check the product name",
+        "Review labelled food applications",
+        "Check the batch and specification documents"
+      ],
+      "specFields": [
+        "Type",
+        "Food application",
+        "Pack size"
+      ]
+    },
+    "products/cake-toppers": {
+      "selection": [
+        "Check theme and scale",
+        "Review stated food-contact use",
+        "Identify all pieces to remove before serving"
+      ],
+      "specFields": [
+        "Theme",
+        "Size",
+        "Material"
+      ]
+    },
+    "products/display-boards": {
+      "selection": [
+        "Measure the visible area",
+        "Compare magnets and clips",
+        "Allow for the stand footprint"
+      ],
+      "specFields": [
+        "Display area",
+        "Fastening",
+        "Stand"
+      ]
+    },
+    "products/advertising-boards": {
+      "selection": [
+        "Check the visible area",
+        "Compare ways to open the board and replace posters",
+        "Check suitability for indoor or outdoor use"
+      ],
+      "specFields": [
+        "Visible area",
+        "Location",
+        "Poster replacement"
+      ]
+    },
+    "products/metal-signs": {
+      "selection": [
+        "Match letter height to viewing distance",
+        "Compare materials and finishes",
+        "Mark hole positions and edge clearances"
+      ],
+      "specFields": [
+        "Panel size",
+        "Metal",
+        "Mounting holes"
+      ]
+    },
+    "products/nonmetal-signs": {
+      "selection": [
+        "Compare how much light each material transmits",
+        "Choose a hanging or tabletop sign",
+        "Check whether the message can be changed"
+      ],
+      "specFields": [
+        "Panel size",
+        "Substrate",
+        "Placement"
+      ]
+    },
+    "products/banners": {
+      "selection": [
+        "Measure the span between hanging points",
+        "Check the aspect ratio of the artwork",
+        "Leave space for ropes or eyelets"
+      ],
+      "specFields": [
+        "Artwork size",
+        "Material",
+        "Hanging"
+      ]
+    },
+    "products/fabric-flags": {
+      "selection": [
+        "Choose a size to suit the flagpole",
+        "Identify the sleeve edge",
+        "Confirm printing on one or both faces"
+      ],
+      "specFields": [
+        "Flag size",
+        "Sleeve side",
+        "Printed sides"
+      ]
+    },
+    "products/brocade-flags": {
+      "selection": [
+        "Compare background colours",
+        "Choose embroidery or printing for the text",
+        "Check the fringe and hanging rod"
+      ],
+      "specFields": [
+        "Background colour",
+        "Dimensions",
+        "Decoration"
+      ]
+    },
+    "products/wristbands": {
+      "selection": [
+        "Match fastening positions to wrist size",
+        "Check the printable or numbered area",
+        "Choose single-use or reusable bands"
+      ],
+      "specFields": [
+        "Wrist size",
+        "Material",
+        "Numbering"
+      ]
+    },
+    "products/metal-wristbands": {
+      "selection": [
+        "Measure the band",
+        "Check the engraving area",
+        "Inspect the edges and clasp"
+      ],
+      "specFields": [
+        "Band length",
+        "Plate size",
+        "Closure"
+      ]
+    },
+    "products/exercise-mats": {
+      "selection": [
+        "Choose a length for your range of movement",
+        "Compare thickness and resilience",
+        "Check folded size for storage"
+      ],
+      "specFields": [
+        "Open size",
+        "Thickness",
+        "Folding style"
+      ]
+    },
+    "products/artificial-turf": {
+      "selection": [
+        "Choose turf for landscaping or sport",
+        "Compare pile height and stitch density",
+        "Check the backing and drainage requirements"
+      ],
+      "specFields": [
+        "Site use",
+        "Area",
+        "Pile height"
+      ]
+    },
+    "products/torches": {
+      "selection": [
+        "Clarify whether the torch is for display or an event",
+        "Check the shape and weight",
+        "Agree on display and venue requirements"
+      ],
+      "specFields": [
+        "Occasion",
+        "Dimensions",
+        "Display needs"
+      ]
+    },
+    "products/cabinet-doors": {
+      "selection": [
+        "Measure the opening",
+        "Match the panel thickness",
+        "Specify which way the door opens and mark hinge holes"
+      ],
+      "specFields": [
+        "Opening",
+        "Thickness",
+        "Hinge positions"
+      ]
+    },
+    "products/furniture-fittings": {
+      "selection": [
+        "Identify the furniture model",
+        "Match hole diameters and clip positions",
+        "Match surface colour"
+      ],
+      "specFields": [
+        "Model",
+        "Part size",
+        "Finish colour"
+      ]
+    },
+    "products/metal-doors": {
+      "selection": [
+        "Measure the opening",
+        "Mark the opening direction and frame type",
+        "Check the list of locks and fittings"
+      ],
+      "specFields": [
+        "Opening",
+        "Opening direction",
+        "Frame"
+      ]
+    },
+    "products/hardware": {
+      "selection": [
+        "Identify the mounting point",
+        "Match hole spacing or thread",
+        "Match the base material and surface finish"
+      ],
+      "specFields": [
+        "Location",
+        "Spacing or thread",
+        "Finish"
+      ]
+    },
+    "products/metal-window-fittings": {
+      "selection": [
+        "Identify the window type and groove profile",
+        "Check the sash weight",
+        "Match the mounting holes"
+      ],
+      "specFields": [
+        "Window type",
+        "Sash weight",
+        "Hole spacing"
+      ]
+    },
+    "products/nonmetal-window-fittings": {
+      "selection": [
+        "Trace the original profile",
+        "Measure the groove",
+        "Compare colour and flexibility"
+      ],
+      "specFields": [
+        "Profile",
+        "Groove width",
+        "Material"
+      ]
+    },
+    "products/padlocks": {
+      "selection": [
+        "Measure the hasp opening",
+        "Check clear space inside the shackle",
+        "Choose the key arrangement"
+      ],
+      "specFields": [
+        "Hole diameter",
+        "Shackle clearance",
+        "Keys"
+      ]
+    },
+    "products/safes": {
+      "selection": [
+        "Check that the interior fits your documents",
+        "Allow for the door swing",
+        "Review power and service arrangements"
+      ],
+      "specFields": [
+        "Interior dimensions",
+        "Space",
+        "Power supply"
+      ]
+    },
+    "products/timber": {
+      "selection": [
+        "Identify the species and grade",
+        "Review moisture content records",
+        "Distinguish rough from finished sizes"
+      ],
+      "specFields": [
+        "Species",
+        "Grade",
+        "Finished size"
+      ]
+    },
+    "products/raw-cork": {
+      "selection": [
+        "Inspect pores and texture",
+        "Compare sheet thickness",
+        "Check for impurities and verify the grade"
+      ],
+      "specFields": [
+        "Grade",
+        "Raw thickness",
+        "Use"
+      ]
+    },
+    "products/stone-slabs": {
+      "selection": [
+        "Compare colour variation across the batch",
+        "Check thickness and edge finishes",
+        "Choose a surface texture for the location"
+      ],
+      "specFields": [
+        "Slab size",
+        "Thickness",
+        "Finish"
+      ]
+    },
+    "products/plasterboard": {
+      "selection": [
+        "Match board type to the location",
+        "Check length, width and thickness",
+        "Confirm the edge profile at joints"
+      ],
+      "specFields": [
+        "Board type",
+        "Length and width",
+        "Thickness"
+      ]
+    },
+    "products/cement": {
+      "selection": [
+        "Identify the required type",
+        "Check the specified grade",
+        "Confirm production date and batch number"
+      ],
+      "specFields": [
+        "Type",
+        "Strength grade",
+        "Packaging"
+      ]
+    },
+    "products/precast-concrete": {
+      "selection": [
+        "Confirm the component drawing number",
+        "Check opening positions and dimensions",
+        "Review factory inspection reports"
+      ],
+      "specFields": [
+        "Drawing number",
+        "Dimensions",
+        "Opening positions"
+      ]
+    },
+    "products/roof-tiles": {
+      "selection": [
+        "Match the tile profile",
+        "Compare net coverage",
+        "Include ridge and edge pieces"
+      ],
+      "specFields": [
+        "Profile",
+        "Coverage",
+        "Accessories"
+      ]
+    },
+    "products/firebricks": {
+      "selection": [
+        "Check the specified material",
+        "Check the brick shape and dimensional tolerances",
+        "Review the rated temperature class"
+      ],
+      "specFields": [
+        "Material",
+        "Shape",
+        "Temperature class"
+      ]
+    },
+    "products/bitumen": {
+      "selection": [
+        "Define the application",
+        "Compare the specified grade",
+        "Review batch performance records"
+      ],
+      "specFields": [
+        "Application",
+        "Grade",
+        "Quality documents"
+      ]
+    },
+    "products/building-materials": {
+      "selection": [
+        "Identify the part of the building",
+        "Check the specified sizes",
+        "Review the test reports required for the project"
+      ],
+      "specFields": [
+        "Location",
+        "Specification",
+        "Inspection"
+      ]
+    },
+    "products/architectural-glass": {
+      "selection": [
+        "Confirm the glass build-up",
+        "Check the dimensions and thickness of each pane",
+        "Review light transmission and thermal insulation data"
+      ],
+      "specFields": [
+        "Construction",
+        "Pane dimensions",
+        "Thickness"
+      ]
+    },
+    "products/architectural-coatings": {
+      "selection": [
+        "Identify the substrate",
+        "Choose a coating system for the environment",
+        "Approve a colour and sheen sample"
+      ],
+      "specFields": [
+        "Substrate",
+        "Exposure",
+        "Finish"
+      ]
+    },
+    "products/brick-binders": {
+      "selection": [
+        "Identify the base material",
+        "Check suitability for the forming process",
+        "Compare sample test results"
+      ],
+      "specFields": [
+        "Raw materials",
+        "Forming method",
+        "Acceptance criteria"
+      ]
+    },
+    "products/wallpaper": {
+      "selection": [
+        "Measure the clear wall height",
+        "Allow for the pattern repeat",
+        "Match colour and production lot"
+      ],
+      "specFields": [
+        "Dimensions",
+        "Pattern repeat",
+        "Colour code"
+      ]
+    },
+    "products/monuments": {
+      "selection": [
+        "Compare the base colour of stone samples",
+        "Confirm the dimensions of the inscription area",
+        "Approve the lettering layout"
+      ],
+      "specFields": [
+        "Dimensions",
+        "Stone",
+        "Layout"
+      ]
+    },
+    "products/urns": {
+      "selection": [
+        "Check the available space in the niche",
+        "Check the outer dimensions of the urn and base",
+        "Proofread the inscription on the plaque"
+      ],
+      "specFields": [
+        "Outer size",
+        "Material",
+        "Base"
+      ]
+    },
+    "products/alloy-steel": {
+      "selection": [
+        "Match the grade designation",
+        "Distinguish bar stock from plate",
+        "Request the material certificate for the heat"
+      ],
+      "specFields": [
+        "Grade",
+        "Section size",
+        "Supply condition"
+      ]
+    },
+    "products/metal-pipes": {
+      "selection": [
+        "Distinguish nominal size from outside diameter",
+        "Check wall thickness and pipe length",
+        "Confirm the end connections"
+      ],
+      "specFields": [
+        "Diameter",
+        "Wall thickness",
+        "Connection"
+      ]
+    },
+    "products/welding-wire": {
+      "selection": [
+        "Check the base metal against the process specification",
+        "Check wire diameter and spool type",
+        "Verify the material batch"
+      ],
+      "specFields": [
+        "Wire type",
+        "Diameter",
+        "Spool"
+      ]
+    },
+    "products/ores": {
+      "selection": [
+        "Check ore type and grade",
+        "Compare particle size and moisture content",
+        "Review the sample test report"
+      ],
+      "specFields": [
+        "Ore type",
+        "Grade",
+        "Particle size"
+      ]
+    },
+    "products/natural-rubber": {
+      "selection": [
+        "Confirm the rubber type and grade",
+        "Check impurity and volatile matter levels",
+        "Confirm packaging and storage conditions"
+      ],
+      "specFields": [
+        "Type",
+        "Grade",
+        "Packaging"
+      ]
+    },
+    "products/hard-rubber": {
+      "selection": [
+        "Compare hardness ranges",
+        "Match sheet or rod size",
+        "Allow for finishing"
+      ],
+      "specFields": [
+        "Hardness",
+        "Stock dimensions",
+        "Machining allowance"
+      ]
+    },
+    "products/gaskets": {
+      "selection": [
+        "Measure both diameters and the thickness",
+        "Identify the contact medium",
+        "Review the documented operating conditions"
+      ],
+      "specFields": [
+        "Inner and outer diameters",
+        "Thickness",
+        "Contact medium"
+      ]
+    },
+    "products/hoses": {
+      "selection": [
+        "Check the inner diameter and fittings",
+        "Review the bend radius",
+        "Confirm compatibility with the fluid"
+      ],
+      "specFields": [
+        "Inside diameter",
+        "Fittings",
+        "Medium"
+      ]
+    },
+    "products/pipe-clips": {
+      "selection": [
+        "Measure the outside diameter",
+        "Check the support surface",
+        "Match clip material to the location"
+      ],
+      "specFields": [
+        "Clip diameter",
+        "Support surface",
+        "Material"
+      ]
+    },
+    "products/insulation": {
+      "selection": [
+        "Define the main function",
+        "Check thickness and installation space",
+        "Review test results for each required property"
+      ],
+      "specFields": [
+        "Function",
+        "Thickness",
+        "Test metric"
+      ]
+    },
+    "products/sound-insulation": {
+      "selection": [
+        "Identify the source of the noise",
+        "Compare sound insulation data for complete assemblies",
+        "Check the weight per unit area"
+      ],
+      "specFields": [
+        "Location",
+        "Target reduction",
+        "Available thickness"
+      ]
+    },
+    "products/solar-films": {
+      "selection": [
+        "Compare spectral response curves",
+        "Check film thickness and width",
+        "Review module compatibility data"
+      ],
+      "specFields": [
+        "Module type",
+        "Film thickness",
+        "Width"
+      ]
+    },
+    "products/natural-resins": {
+      "selection": [
+        "Check the source of the resin",
+        "Compare colour grades and forms",
+        "Review softening point data"
+      ],
+      "specFields": [
+        "Type",
+        "Colour grade",
+        "Softening point"
+      ]
+    },
+    "products/mordants": {
+      "selection": [
+        "Identify the fibre",
+        "Confirm the dye system",
+        "Compare swatches and colourfastness reports"
+      ],
+      "specFields": [
+        "Fibre",
+        "Dye system",
+        "Colour sample"
+      ]
+    },
+    "products/pigments": {
+      "selection": [
+        "Check compatibility with the carrier",
+        "Compare colour codes and hiding power",
+        "Confirm the light source for viewing samples"
+      ],
+      "specFields": [
+        "Carrier",
+        "Colour",
+        "Hiding power"
+      ]
+    },
+    "products/printing-inks": {
+      "selection": [
+        "Identify the print surface",
+        "Confirm the printing method",
+        "Approve a colour proof"
+      ],
+      "specFields": [
+        "Substrate",
+        "Printing method",
+        "Colour code"
+      ]
+    },
+    "products/paint": {
+      "selection": [
+        "Identify the base material and environment",
+        "Compare sheen levels and colour charts",
+        "Check the matching primer"
+      ],
+      "specFields": [
+        "Substrate",
+        "Environment",
+        "Colour and gloss"
+      ]
+    },
+    "products/corrosion-inhibitors": {
+      "selection": [
+        "Identify the metal",
+        "Describe the exposure and protection period",
+        "Review compatibility records"
+      ],
+      "specFields": [
+        "Substrate",
+        "Exposure",
+        "Duration"
+      ]
+    },
+    "products/lubricants": {
+      "selection": [
+        "Find the oil grade in the equipment manual",
+        "Check the specified viscosity grade",
+        "Confirm container volume and batch number"
+      ],
+      "specFields": [
+        "Equipment",
+        "Viscosity grade",
+        "Volume"
+      ]
+    },
+    "products/paraffin": {
+      "selection": [
+        "Compare refining grades",
+        "Check the melting range",
+        "Confirm oil content and packaging"
+      ],
+      "specFields": [
+        "Refining grade",
+        "Melting range",
+        "Form"
+      ]
+    },
+    "products/dust-control": {
+      "selection": [
+        "Identify the dust and floor types",
+        "Confirm the intended location",
+        "Review residue and material compatibility information"
+      ],
+      "specFields": [
+        "Site",
+        "Dust type",
+        "Contact materials"
+      ]
+    },
+    "products/battery-machinery": {
+      "selection": [
+        "Identify the cell format and process",
+        "Check the production line cycle time",
+        "Confirm interfaces with adjacent equipment"
+      ],
+      "specFields": [
+        "Stage",
+        "Cell format",
+        "Cycle time"
+      ]
+    },
+    "products/steam-turbines": {
+      "selection": [
+        "Compare back-pressure and condensing applications",
+        "Review the project’s steam conditions",
+        "Check rated output"
+      ],
+      "specFields": [
+        "Application",
+        "Rated output",
+        "Plant requirements"
+      ]
+    },
+    "products/gas-turbines": {
+      "selection": [
+        "Describe the platform",
+        "Record the load profile",
+        "Review maintenance needs and auxiliary systems"
+      ],
+      "specFields": [
+        "Platform",
+        "Load requirements",
+        "Auxiliary systems"
+      ]
+    },
+    "products/wind-turbines": {
+      "selection": [
+        "Review wind conditions at the site",
+        "Check the turbine power curve",
+        "Allow space for transport and maintenance"
+      ],
+      "specFields": [
+        "Site",
+        "Capacity",
+        "Operation and maintenance"
+      ]
+    },
+    "products/water-turbines": {
+      "selection": [
+        "Review head and flow data",
+        "Check the operating range",
+        "Check generator compatibility"
+      ],
+      "specFields": [
+        "Design head",
+        "Flow",
+        "Generator model"
+      ]
+    },
+    "products/electronics-machinery": {
+      "selection": [
+        "Identify the process and workpiece size",
+        "Check positioning accuracy",
+        "Document data interfaces"
+      ],
+      "specFields": [
+        "Process",
+        "Workpiece size",
+        "Data interfaces"
+      ]
+    },
+    "products/pumps": {
+      "selection": [
+        "Identify the fluid",
+        "Check the flow and head curve",
+        "Confirm pipe connections"
+      ],
+      "specFields": [
+        "Fluid",
+        "Flow",
+        "Head"
+      ]
+    },
+    "products/solenoid-valves": {
+      "selection": [
+        "Check medium and port size",
+        "Check whether the valve is normally open or closed",
+        "Match the control supply"
+      ],
+      "specFields": [
+        "Medium and bore",
+        "Valve type",
+        "Power supply"
+      ]
+    },
+    "products/compressors": {
+      "selection": [
+        "Confirm the gas composition",
+        "Check design flow and pressure ratio",
+        "Review the range of load variation"
+      ],
+      "specFields": [
+        "Gas",
+        "Design flow",
+        "Pressure ratio"
+      ]
+    },
+    "products/industrial-filters": {
+      "selection": [
+        "Review particle size distribution",
+        "Choose a design for the required throughput",
+        "Check how to replace the filter medium"
+      ],
+      "specFields": [
+        "Material",
+        "Capacity",
+        "Filtration rating"
+      ]
+    },
+    "products/belt-fasteners": {
+      "selection": [
+        "Measure belt width and thickness",
+        "Check the belt material",
+        "Check the range of compatible pulleys"
+      ],
+      "specFields": [
+        "Width",
+        "Thickness",
+        "Belt material"
+      ]
+    },
+    "products/cold-rooms": {
+      "selection": [
+        "Allow for shelving and aisles when calculating usable volume",
+        "Identify temperature zones",
+        "Check how often goods are loaded and unloaded"
+      ],
+      "specFields": [
+        "Usable volume",
+        "Temperature range",
+        "Daily turnover"
+      ]
+    },
+    "products/electric-heating": {
+      "selection": [
+        "Describe the item to heat",
+        "Check the temperature control range",
+        "Confirm the design and power supply"
+      ],
+      "specFields": [
+        "Application",
+        "Control range",
+        "Power supply"
+      ]
+    },
+    "products/solar-collectors": {
+      "selection": [
+        "Estimate collector area based on hot water demand",
+        "Check sun exposure at the site",
+        "Review heat storage options"
+      ],
+      "specFields": [
+        "Hot water demand",
+        "Collector area",
+        "Storage"
+      ]
+    },
+    "products/igniters": {
+      "selection": [
+        "Look up the part by appliance model",
+        "Check the manufacturer’s compatibility list",
+        "Confirm professional installation and servicing"
+      ],
+      "specFields": [
+        "Appliance",
+        "Part number",
+        "Service requirements"
+      ]
+    },
+    "products/water-treatment": {
+      "selection": [
+        "Compare inlet and outlet water requirements",
+        "Calculate peak demand",
+        "Allow space for the equipment and maintenance"
+      ],
+      "specFields": [
+        "Source",
+        "Consumption",
+        "Output requirements"
+      ]
+    },
+    "products/reverse-osmosis": {
+      "selection": [
+        "Review the feed water analysis",
+        "Check output and recovery rate",
+        "Confirm the membrane maintenance plan"
+      ],
+      "specFields": [
+        "Feed conditions",
+        "Output",
+        "Recovery rate"
+      ]
+    },
+    "products/fuels": {
+      "selection": [
+        "Check the fuel type in the equipment documentation",
+        "Compare units of measurement",
+        "Review batch quality records"
+      ],
+      "specFields": [
+        "Application",
+        "Category",
+        "Unit"
+      ]
+    },
+    "products/coal": {
+      "selection": [
+        "Confirm the coal type",
+        "Compare heating values on the same basis",
+        "Review ash and sulphur reports"
+      ],
+      "specFields": [
+        "Type",
+        "Heating value basis",
+        "Inspection"
+      ]
+    },
+    "products/electricity": {
+      "selection": [
+        "Summarise energy use by period",
+        "Compare peak and off-peak loads",
+        "Confirm which loads the meters cover"
+      ],
+      "specFields": [
+        "Site",
+        "Consumption per period",
+        "Metering boundary"
+      ]
+    },
+    "products/mooring-buoys": {
+      "selection": [
+        "Identify the intended waters",
+        "Review the mooring system design",
+        "Confirm inspection and maintenance records"
+      ],
+      "specFields": [
+        "Site",
+        "Purpose",
+        "Inspection records"
+      ]
+    },
+    "products/weather-vanes": {
+      "selection": [
+        "Select arrow length for the viewing distance",
+        "Confirm the direction markings",
+        "Check the support type"
+      ],
+      "specFields": [
+        "Viewing distance",
+        "Arrow length",
+        "Support"
+      ]
+    },
+    "products/biometric-scanners": {
+      "selection": [
+        "Identify the recognition method",
+        "Check device and system compatibility",
+        "Find out how data is retained and deleted"
+      ],
+      "specFields": [
+        "Method",
+        "Terminal environment",
+        "Retention"
+      ]
+    },
+    "products/plotters": {
+      "selection": [
+        "Match media width to the drawing size",
+        "Check line accuracy",
+        "Confirm file formats and driver support"
+      ],
+      "specFields": [
+        "Width",
+        "Medium",
+        "File formats"
+      ]
+    },
+    "products/measuring-tools": {
+      "selection": [
+        "Choose a design for the feature being measured",
+        "Distinguish range from resolution",
+        "Review calibration records"
+      ],
+      "specFields": [
+        "Dimension",
+        "Range",
+        "Resolution"
+      ]
+    },
+    "products/signal-lights": {
+      "selection": [
+        "Choose the size for the viewing distance",
+        "Confirm the colours and when each is displayed",
+        "Check the intended environment"
+      ],
+      "specFields": [
+        "Distance",
+        "Colours",
+        "Installation site"
+      ]
+    },
+    "products/communication-cables": {
+      "selection": [
+        "Identify the link type",
+        "Confirm transmission grade",
+        "Confirm connectors and installation conditions"
+      ],
+      "specFields": [
+        "Link",
+        "Grade",
+        "Length"
+      ]
+    },
+    "products/industrial-remotes": {
+      "selection": [
+        "Identify the equipment",
+        "Agree on required functions",
+        "Review on-site acceptance requirements"
+      ],
+      "specFields": [
+        "Equipment",
+        "Functions",
+        "Records"
+      ]
+    },
+    "products/static-control": {
+      "selection": [
+        "Identify the material",
+        "Define the area to cover",
+        "Check the test conditions for static dissipation"
+      ],
+      "specFields": [
+        "Material",
+        "Work area",
+        "Testing"
+      ]
+    },
+    "products/fire-equipment": {
+      "selection": [
+        "Review the site’s fire protection design",
+        "Verify model numbers and supporting documents",
+        "Confirm inspection and maintenance intervals"
+      ],
+      "specFields": [
+        "Site type",
+        "Specified model",
+        "Inspection documents"
+      ]
+    },
+    "products/protective-clothing": {
+      "selection": [
+        "Match the protection category to the workplace risk",
+        "Review the relevant test reports",
+        "Check sizing and compatibility with other equipment"
+      ],
+      "specFields": [
+        "Protection type",
+        "Size",
+        "Testing requirements"
+      ]
+    },
+    "products/alarms": {
+      "selection": [
+        "Identify what must be detected",
+        "Compare standalone and networked alerts",
+        "Check power and maintenance requirements"
+      ],
+      "specFields": [
+        "Detection target",
+        "Alert type",
+        "Power"
+      ]
+    },
+    "products/alkaline-earth-metals": {
+      "selection": [
+        "Confirm the element’s name and symbol",
+        "Review impurity limits on the batch test report",
+        "Check the label and safety data sheet"
+      ],
+      "specFields": [
+        "Element",
+        "Nominal purity",
+        "Form"
+      ]
+    },
+    "products/rare-earth-salts": {
+      "selection": [
+        "Confirm the chemical name and formula",
+        "Distinguish anhydrous and hydrated forms",
+        "Check whether content is stated as salt or element"
+      ],
+      "specFields": [
+        "Chemical name",
+        "Hydration",
+        "Assay basis"
+      ]
+    },
+    "products/nuclear-reactor-fuel": {
+      "selection": [
+        "The listed term is “Fuel for nuclear reactors”",
+        "Reactor equipment is classified separately",
+        "The model cooling tower illustrates the field of use"
+      ],
+      "specFields": []
+    },
+    "products/motor-fuel-additives": {
+      "selection": [
+        "Review the stated fuel category",
+        "Check the manufacturer's compatibility information",
+        "Check the package label and safety data sheet"
+      ],
+      "specFields": [
+        "Fuel type",
+        "Equipment model",
+        "Pack volume"
+      ]
+    },
+    "products/scientific-preparations": {
+      "selection": [
+        "Check the reagent name against the specified method",
+        "Review analytical grade and impurity limits",
+        "Match the batch number to the test report"
+      ],
+      "specFields": [
+        "Name",
+        "Grade",
+        "Pack size"
+      ]
+    },
+    "products/photographic-reducers": {
+      "selection": [
+        "Distinguish film and paper applications",
+        "Confirm the compatible photographic material",
+        "Check the shelf life on the label"
+      ],
+      "specFields": [
+        "Medium",
+        "Form",
+        "Pack volume"
+      ]
+    },
+    "products/unprocessed-synthetic-resins": {
+      "selection": [
+        "Match the resin family to the finished product",
+        "Check the grade against the material data sheet",
+        "Confirm whether supplied as pellets, powder or liquid"
+      ],
+      "specFields": [
+        "Type",
+        "Grade",
+        "Form"
+      ]
+    },
+    "products/fertilizers": {
+      "selection": [
+        "Review soil test results for nutrient needs",
+        "Compare labelled nitrogen, phosphorus and potassium content",
+        "Distinguish pack units for granular and liquid products"
+      ],
+      "specFields": [
+        "Crop",
+        "Nutrient ratio",
+        "Net quantity"
+      ]
+    },
+    "products/flame-retardants": {
+      "selection": [
+        "Identify the substrate",
+        "Distinguish surface treatments from material additives",
+        "Match test reports to the finished product and test standard"
+      ],
+      "specFields": [
+        "Substrate",
+        "Process",
+        "Test standard"
+      ]
+    },
+    "products/quenching-agents": {
+      "selection": [
+        "Check the grade of the workpiece material",
+        "Compare cooling curves under the same test conditions",
+        "Review equipment compatibility"
+      ],
+      "specFields": [
+        "Workpiece",
+        "Medium",
+        "Equipment requirements"
+      ]
+    },
+    "products/soldering-fluxes": {
+      "selection": [
+        "Check compatibility with the solder and base material",
+        "Distinguish pastes from liquids",
+        "Review cleaning requirements for residues"
+      ],
+      "specFields": [
+        "Solder",
+        "Form",
+        "Cleaning"
+      ]
+    },
+    "products/beer-clarifiers-preservatives": {
+      "selection": [
+        "Check the declared purpose",
+        "Check ingredients and intended uses on the label",
+        "Check the conditions in the applicable local food standards"
+      ],
+      "specFields": [
+        "Purpose",
+        "Ingredients",
+        "Standard"
+      ]
+    },
+    "products/leather-currying-preparations": {
+      "selection": [
+        "Identify hide source and processing stage",
+        "Specify the colour and softness of the finished leather",
+        "Compare changes in feel and colour on samples"
+      ],
+      "specFields": [
+        "Hide",
+        "Stage",
+        "Finished leather requirements"
+      ]
+    },
+    "products/industrial-adhesives": {
+      "selection": [
+        "List both surfaces",
+        "Distinguish fixture time from full cure time",
+        "Check the temperature and humidity range at the joint"
+      ],
+      "specFields": [
+        "Materials",
+        "Curing method",
+        "Environment"
+      ]
+    },
+    "products/paper-pulp": {
+      "selection": [
+        "Compare fibre lengths for the intended paper use",
+        "Review bleaching and brightness measurements",
+        "Check the moisture basis for the quoted weight"
+      ],
+      "specFields": [
+        "Source",
+        "Brightness",
+        "Delivery form"
+      ]
+    },
+    "products/hand-abrasives": {
+      "selection": [
+        "Match the abrasive to the workpiece material",
+        "Compare grits for rough or fine finishing",
+        "Check that the block shape fits the workpiece"
+      ],
+      "specFields": [
+        "Material",
+        "Grit",
+        "Tool size"
+      ]
+    },
+    "products/hand-operated-tools": {
+      "selection": [
+        "List individual tools for frequent tasks",
+        "Check working end sizes and metric or imperial markings",
+        "Check that the set includes the required sizes"
+      ],
+      "specFields": [
+        "Type",
+        "Working end size",
+        "Set count"
+      ]
+    },
+    "products/hand-garden-tools": {
+      "selection": [
+        "Match blade width to the pot opening",
+        "Compare handle length and grip comfort",
+        "Check metal surfaces for rust protection"
+      ],
+      "specFields": [
+        "Use",
+        "Blade width",
+        "Handle length"
+      ]
+    },
+    "products/skinning-tools": {
+      "selection": [
+        "Confirm the material type",
+        "Compare working widths and curvature",
+        "Review handle materials and cleaning needs"
+      ],
+      "specFields": [
+        "Hide type",
+        "Working width",
+        "Handle material"
+      ]
+    },
+    "products/harpoons": {
+      "selection": [
+        "The listed term is “Harpoons”",
+        "It refers to a complete fishing implement",
+        "The illustration shows its traditional appearance"
+      ],
+      "specFields": []
+    },
+    "products/razors": {
+      "selection": [
+        "Compare the grip of manual and electric razors",
+        "Check replacement head compatibility",
+        "Check cleaning instructions and which parts are washable"
+      ],
+      "specFields": [
+        "Method",
+        "Head type",
+        "Cleaning"
+      ]
+    },
+    "products/hand-reamers": {
+      "selection": [
+        "Check the finished bore and tolerance on the drawing",
+        "Distinguish through holes from blind holes",
+        "Match shank shape to the tool holder"
+      ],
+      "specFields": [
+        "Bore",
+        "Tolerance",
+        "Shank"
+      ]
+    },
+    "products/manual-jacks": {
+      "selection": [
+        "Check the load requirements in the equipment manual",
+        "Compare minimum height with available clearance",
+        "Distinguish lifting tools from separate supports"
+      ],
+      "specFields": [
+        "Rated load",
+        "Minimum height",
+        "Maximum height"
+      ]
+    },
+    "products/tweezers": {
+      "selection": [
+        "Choose pointed or flat tips for the shape of the object",
+        "Check tip alignment when closed",
+        "Check material and antistatic requirements"
+      ],
+      "specFields": [
+        "Tip",
+        "Length",
+        "Material"
+      ]
+    },
+    "products/scissors": {
+      "selection": [
+        "Match the blade style to the material",
+        "Compare blade length with overall length",
+        "Check finger loop size and handedness"
+      ],
+      "specFields": [
+        "Material",
+        "Blade length",
+        "Handle"
+      ]
+    },
+    "products/side-arms": {
+      "selection": [
+        "The listed term is “Side arms, other than firearms”",
+        "Firearms are explicitly excluded",
+        "The image shows a historical object for reference only"
+      ],
+      "specFields": []
+    },
+    "products/table-cutlery": {
+      "selection": [
+        "Check the number and combination of pieces per set",
+        "Compare utensil lengths and handle weights",
+        "Check materials and dishwasher suitability"
+      ],
+      "specFields": [
+        "Number of diners",
+        "Set contents",
+        "Material"
+      ]
+    },
+    "products/knife-handles": {
+      "selection": [
+        "Confirm the utensil model",
+        "Compare how the grip contours fit your palm",
+        "Check the finish and cleaning requirements"
+      ],
+      "specFields": [
+        "Model",
+        "Grip material",
+        "Length"
+      ]
+    },
+    "services/hydraulic-fracturing": {
+      "selection": [
+        "Provide the well site location and available records",
+        "List site facilities and responsibilities",
+        "Confirm work records and acceptance requirements"
+      ],
+      "specFields": [
+        "Area",
+        "Well interval summary",
+        "Site facilities"
+      ]
+    },
+    "services/chip-equipment-maintenance": {
+      "selection": [
+        "Identify the stage where the fault occurs",
+        "Gather alarm logs and service history",
+        "Agree on downtime and restart checks"
+      ],
+      "specFields": [
+        "Model",
+        "Symptoms",
+        "Scope"
+      ]
+    },
+    "services/power-installation": {
+      "selection": [
+        "List existing equipment and units to install",
+        "Describe room dimensions and site access",
+        "Assign responsibilities for installation, commissioning and acceptance"
+      ],
+      "specFields": [
+        "Unit type",
+        "Rated output",
+        "Site"
+      ]
+    },
+    "services/electronics-repair": {
+      "selection": [
+        "Describe when the fault occurs",
+        "List accessories sent with the device",
+        "Agree on how to approve replacement parts after diagnosis"
+      ],
+      "specFields": [
+        "Brand and model",
+        "Symptoms",
+        "Repair history"
+      ]
+    },
+    "services/vehicle-maintenance": {
+      "selection": [
+        "Describe use and operating conditions",
+        "List recent service work and faults",
+        "Confirm downtime and the handover location"
+      ],
+      "specFields": [
+        "Vehicle type",
+        "Usage",
+        "Service items"
+      ]
+    },
+    "services/land-vehicle-repair": {
+      "selection": [
+        "Supply the model and mileage",
+        "Record unusual sounds and fault warnings",
+        "Confirm replacement parts and checks at handover"
+      ],
+      "specFields": [
+        "Model",
+        "Mileage",
+        "Service needs"
+      ]
+    },
+    "services/aircraft-maintenance": {
+      "selection": [
+        "Describe the aircraft type and operations",
+        "Check outstanding work orders and technical documents",
+        "Confirm provider qualifications and responsibility for release"
+      ],
+      "specFields": [
+        "Aircraft type",
+        "Scope",
+        "Ground time"
+      ]
+    },
+    "services/camera-repair": {
+      "selection": [
+        "Describe shooting conditions and fault frequency",
+        "Provide sample images that show the issue",
+        "Record the parts sent for service and their condition"
+      ],
+      "specFields": [
+        "Model",
+        "Image issue",
+        "Accessories"
+      ]
+    },
+    "services/watch-repair": {
+      "selection": [
+        "Identify a mechanical or quartz movement",
+        "Record timekeeping errors and usage",
+        "Decide whether to keep replaced parts"
+      ],
+      "specFields": [
+        "Type",
+        "Symptoms",
+        "Preservation requests"
+      ]
+    },
+    "services/phone-repair": {
+      "selection": [
+        "Describe use before and after the fault",
+        "Confirm backup and privacy arrangements",
+        "Agree on parts and checks at collection"
+      ],
+      "specFields": [
+        "Model",
+        "Fault",
+        "Parts preference"
+      ]
+    },
+    "services/laser-processing": {
+      "selection": [
+        "Mark the working face and reference points",
+        "Confirm the drawing scale and units",
+        "Agree on edge finish and sample approval"
+      ],
+      "specFields": [
+        "Stock thickness",
+        "Process",
+        "Tolerances"
+      ]
+    },
+    "services/metal-casting": {
+      "selection": [
+        "Describe the intended use and material grade",
+        "Mark critical dimensions and machining allowances",
+        "Confirm sample inspection and batch requirements"
+      ],
+      "specFields": [
+        "Alloy",
+        "Part dimensions",
+        "Batch size"
+      ]
+    },
+    "services/fabric-treatment": {
+      "selection": [
+        "Describe fibre content and existing finishes",
+        "Specify the feel and colour after treatment",
+        "Agree on test criteria and washing conditions"
+      ],
+      "specFields": [
+        "Composition",
+        "Performance",
+        "Quantity"
+      ]
+    },
+    "services/woodworking": {
+      "selection": [
+        "Check finished dimensions against the installation space",
+        "Choose wood species, grain and finish",
+        "Specify joints and hardware"
+      ],
+      "specFields": [
+        "Species",
+        "Dimensions",
+        "Finish"
+      ]
+    },
+    "services/paper-processing": {
+      "selection": [
+        "Provide paper weight per unit area and roll width",
+        "Mark cutting direction and fold lines",
+        "Confirm count and packing"
+      ],
+      "specFields": [
+        "Paper",
+        "Process",
+        "Quantity"
+      ]
+    },
+    "services/glass-blowing": {
+      "selection": [
+        "Specify opening diameter, height and capacity",
+        "Choose transparency and colour",
+        "Agree on acceptable variation in handmade pieces"
+      ],
+      "specFields": [
+        "Shape",
+        "Capacity",
+        "Colour"
+      ]
+    },
+    "services/ceramics": {
+      "selection": [
+        "Provide dimensions or a sample",
+        "Specify glaze texture and decoration placement",
+        "Agree on size and colour tolerances after firing"
+      ],
+      "specFields": [
+        "Body",
+        "Finished dimensions",
+        "Glaze"
+      ]
+    },
+    "services/oil-processing": {
+      "selection": [
+        "Identify raw material source and batch",
+        "Confirm the end use and processing method",
+        "Agree on packaging and handover of by-products"
+      ],
+      "specFields": [
+        "Crop",
+        "Raw material weight",
+        "Finished product requirements"
+      ]
+    },
+    "services/garment-making": {
+      "selection": [
+        "Check patterns against the size chart",
+        "List fabrics, trims and stitching details",
+        "Agree on sample revisions and acceptance of the full batch"
+      ],
+      "specFields": [
+        "Style",
+        "Sizes",
+        "Quantity"
+      ]
+    },
+    "services/printing": {
+      "selection": [
+        "Check the file’s page count and bleed dimensions",
+        "Choose paper, colours and binding",
+        "Agree on proofing and proofreading"
+      ],
+      "specFields": [
+        "Trim size",
+        "Paper",
+        "Print run"
+      ]
+    },
+    "services/recycling": {
+      "selection": [
+        "List materials and note any mixtures",
+        "Confirm accepted materials and handover conditions",
+        "Agree on weighing and recycling receipts"
+      ],
+      "specFields": [
+        "Materials",
+        "Estimated weight",
+        "Collection area"
+      ]
+    },
+    "services/air-purification": {
+      "selection": [
+        "Describe room volume and current ventilation",
+        "List pollutants of concern",
+        "Agree on sampling locations and how to assess results"
+      ],
+      "specFields": [
+        "Venue",
+        "Area",
+        "Goal"
+      ]
+    },
+    "services/water-treatment": {
+      "selection": [
+        "Describe the source and available test results",
+        "Estimate volumes and peak demand",
+        "Agree on treated water specifications and sampling"
+      ],
+      "specFields": [
+        "Source",
+        "Volume",
+        "End use"
+      ]
+    },
+    "services/energy-production": {
+      "selection": [
+        "Describe resources and available sites",
+        "Summarise load changes and times of use",
+        "Clarify how energy will be used and metered"
+      ],
+      "specFields": [
+        "Energy type",
+        "Site conditions",
+        "Demand"
+      ]
+    },
+    "services/drone-survey": {
+      "selection": [
+        "Mark site boundaries and terrain features",
+        "Confirm site access and flight permissions",
+        "Agree on resolution, coordinate system and file format"
+      ],
+      "specFields": [
+        "Area",
+        "Survey type",
+        "Output format"
+      ]
+    },
+    "services/product-testing": {
+      "selection": [
+        "Identify the sample version and operating environment",
+        "List tests and pass criteria",
+        "Confirm the format of raw records and reports"
+      ],
+      "specFields": [
+        "Sample type",
+        "Metrics",
+        "Sample count"
+      ]
+    },
+    "services/prototyping": {
+      "selection": [
+        "Choose the questions this prototype should answer",
+        "Mark dimensions, interfaces and moving parts",
+        "Agree on model precision and how to make changes"
+      ],
+      "specFields": [
+        "Use",
+        "Test goal",
+        "Prototype format"
+      ]
+    },
+    "services/architecture": {
+      "selection": [
+        "Gather site records and existing plans",
+        "List space uses and floor area requirements",
+        "Agree on design stages and the level of drawing detail"
+      ],
+      "specFields": [
+        "Project",
+        "Floor area",
+        "Design stage"
+      ]
+    },
+    "services/fashion-design": {
+      "selection": [
+        "Describe who will wear the garments and in which season",
+        "Share references for silhouettes, colours and fabrics",
+        "Agree on design drawings and production notes"
+      ],
+      "specFields": [
+        "Category",
+        "Style",
+        "Design count"
+      ]
+    },
+    "services/art-appraisal": {
+      "selection": [
+        "Provide dimensions, materials and detailed photos",
+        "Gather provenance and existing records",
+        "Clarify how the work will be inspected and how the opinion will be used"
+      ],
+      "specFields": [
+        "Work type",
+        "Records",
+        "Purpose"
+      ]
+    },
+    "services/graphic-design": {
+      "selection": [
+        "Specify placement and audience",
+        "Provide copy and assets cleared for use",
+        "Confirm dimensions, colour mode and source file requirements"
+      ],
+      "specFields": [
+        "Use",
+        "Dimensions",
+        "Formats"
+      ]
+    },
+    "services/meeting-rooms": {
+      "selection": [
+        "Confirm the date, time and setup period",
+        "Choose seating for the group",
+        "List projection, sound and video conferencing needs"
+      ],
+      "specFields": [
+        "Time",
+        "Participants",
+        "Equipment"
+      ]
+    },
+    "services/childcare": {
+      "selection": [
+        "Check age limits and enrolment requirements",
+        "Ask about routines, meals and activity areas",
+        "Check provider qualifications and pickup procedures"
+      ],
+      "specFields": [
+        "Age group",
+        "Hours",
+        "Area"
+      ]
+    },
+    "services/pet-boarding": {
+      "selection": [
+        "Describe species, size and habits",
+        "Check admission and health record requirements",
+        "Agree on feeding and how to report any concerns"
+      ],
+      "specFields": [
+        "Animal",
+        "Dates",
+        "Care requirements"
+      ]
+    },
+    "services/office-furniture-rental": {
+      "selection": [
+        "Measure the space and access route",
+        "List furniture specifications and quantities",
+        "Agree on delivery, installation and returns"
+      ],
+      "specFields": [
+        "Furniture",
+        "Workstations",
+        "Rental period"
+      ]
+    },
+    "services/nursing": {
+      "selection": [
+        "Distinguish daily assistance from professional nursing care",
+        "Confirm the location and hours",
+        "Check staff qualifications and handover arrangements"
+      ],
+      "specFields": [
+        "Setting",
+        "Type of care",
+        "Hours"
+      ]
+    },
+    "services/medical-information": {
+      "selection": [
+        "Define the information sought",
+        "Specify a preferred format",
+        "Check the source and last update"
+      ],
+      "specFields": [
+        "Topic",
+        "Region",
+        "Reading preferences"
+      ]
+    },
+    "services/beauty": {
+      "selection": [
+        "Identify the area of care",
+        "Ask about products and the steps in each session",
+        "Confirm service scope and staff qualifications"
+      ],
+      "specFields": [
+        "Area",
+        "Service preference",
+        "Time"
+      ]
+    },
+    "services/veterinary-information": {
+      "selection": [
+        "Identify the species and age group",
+        "Distinguish everyday care from information about vet visits",
+        "Review the source and scope of the information"
+      ],
+      "specFields": [
+        "Species",
+        "Topic",
+        "Format"
+      ]
+    },
+    "services/gardening-information": {
+      "selection": [
+        "Identify the plant",
+        "Describe the region, season and light conditions",
+        "Choose a planting guide or care calendar"
+      ],
+      "specFields": [
+        "Plants",
+        "Environment",
+        "Topic"
+      ]
+    },
+    "services/garden-consulting": {
+      "selection": [
+        "Record site dimensions and orientation",
+        "Describe existing plants and desired improvements",
+        "Consider maintenance time and water availability"
+      ],
+      "specFields": [
+        "Site",
+        "Sunlight",
+        "Goals"
+      ]
+    },
+    "services/eyewear": {
+      "selection": [
+        "Explain everyday use",
+        "Confirm prescription details and try-on arrangements",
+        "Ask about frame size and adjustments at collection"
+      ],
+      "specFields": [
+        "Use",
+        "Frame preference",
+        "Lens needs"
+      ]
+    },
+    "services/security-monitoring": {
+      "selection": [
+        "Define the authorised monitoring area",
+        "Agree on coverage hours and alert methods",
+        "Set record retention and access permissions"
+      ],
+      "specFields": [
+        "Premises",
+        "Scope",
+        "Hours"
+      ]
+    },
+    "services/security-consulting": {
+      "selection": [
+        "Describe site use and expected foot traffic",
+        "Agree on priorities and responsibilities",
+        "Confirm on-site communication and the format of the plan"
+      ],
+      "specFields": [
+        "Setting",
+        "Number of people",
+        "Focus"
+      ]
+    },
+    "services/companionship": {
+      "selection": [
+        "Choose conversation, walks or cultural activities",
+        "Agree on a time and public meeting place",
+        "Set boundaries and agree on how to change plans"
+      ],
+      "specFields": [
+        "Activities",
+        "Area",
+        "Times"
+      ]
+    },
+    "services/personal-styling": {
+      "selection": [
+        "Describe the event and dress code",
+        "Pick the pieces to keep",
+        "Confirm colours, comfort and number of outfits"
+      ],
+      "specFields": [
+        "Occasion",
+        "Preferences",
+        "Wardrobe"
+      ]
+    },
+    "services/funeral": {
+      "selection": [
+        "Discuss customs and ceremony format",
+        "Confirm the venue and number of attendees",
+        "Review the schedule and on-site responsibilities"
+      ],
+      "specFields": [
+        "Format",
+        "Area",
+        "Attendance"
+      ]
+    },
+    "services/online-matching": {
+      "selection": [
+        "Identify your goals and interests",
+        "Check who can see your profile",
+        "Review privacy settings and blocking options"
+      ],
+      "specFields": [
+        "Purpose",
+        "Interests",
+        "Interaction"
+      ]
+    },
+    "services/domain-rental": {
+      "selection": [
+        "List preferred domain names or extensions",
+        "Confirm permitted uses and DNS permissions",
+        "Agree on term, renewal and handover"
+      ],
+      "specFields": [
+        "Names",
+        "Use",
+        "Term"
+      ]
+    },
+    "services/software-licensing": {
+      "selection": [
+        "Identify the product and version",
+        "List users and deployment environments",
+        "Confirm licence scope and renewal needs"
+      ],
+      "specFields": [
+        "Version",
+        "Scale",
+        "Purpose"
+      ]
+    },
+    "services/ip-licensing": {
+      "selection": [
+        "Identify the rights and owner",
+        "List the territories and products covered",
+        "Specify the licence type and term"
+      ],
+      "specFields": [
+        "Rights",
+        "Scope",
+        "Licence type"
+      ]
+    },
+    "services/copyright-management": {
+      "selection": [
+        "Catalogue works and versions",
+        "Gather existing licences and expiry dates",
+        "Identify distribution channels and what to track"
+      ],
+      "specFields": [
+        "Work type",
+        "Count",
+        "Management needs"
+      ]
+    },
+    "projects/audit": {
+      "typicalWindow": "Usually 1–3 weeks",
+      "deliverables": [
+        "Review agreed pages, source code and live behaviour",
+        "Document user experience, content and technical issues",
+        "Review findings together and prioritise recommendations"
+      ],
+      "prepare": "Pages, key workflows and known issues",
+      "quote": "Written quote after we agree on scope",
+      "exclusions": "Implementation, external testing, travel and paid tools unless agreed in writing."
+    },
+    "projects/sprint": {
+      "typicalWindow": "Usually 4–10 weeks",
+      "deliverables": [
+        "Agree on the changes and acceptance criteria",
+        "Design, implement and review in the agreed environment",
+        "Provide quality check results and handover records"
+      ],
+      "prepare": "Desired outcome, current environment and acceptance criteria",
+      "quote": "Written quote after we agree on scope",
+      "exclusions": "New product areas, ongoing operations, licence fees, data migration and support beyond the agreed scope."
+    },
+    "projects/ongoing": {
+      "typicalWindow": "Monthly, usually starting with three months",
+      "deliverables": [
+        "Agree on team availability and priorities each month",
+        "Iterate on design, implementation and testing",
+        "Review progress regularly and support releases"
+      ],
+      "prepare": "Upcoming tasks, release schedule and preferred ways of working",
+      "quote": "Written quote after we agree on scope",
+      "exclusions": "Carrying unused hours forward, vendor costs, round-the-clock support, hardware, travel and unplanned large projects."
+    }
+  }
+}

@@ -83,6 +83,11 @@ function portablePath(path) {
   return path.replaceAll("\\", "/");
 }
 
+/** Restrict the Shop snapshot to the selected instance in a shared build job. */
+export function shopEnabledForDomain(domain, shopDomain) {
+  return Boolean(shopDomain?.trim()) && normalizeDomain(shopDomain) === domain;
+}
+
 export function normalizeDomain(value) {
   const domain = value.trim().toLowerCase().replace(/\.$/, "");
   if (domain.length > 253 || !domain.includes(".")) {
@@ -437,6 +442,9 @@ export function createInstanceConfigs({
   tokenAdminHttps,
   tokenProxyService,
   tokenProxyHttps,
+  shopDomain,
+  shopService,
+  shopStoreOrigin,
   flagshipAppId,
   productAnalyticsStreamId,
   aiGateway,
@@ -514,8 +522,19 @@ export function createInstanceConfigs({
   } else if (tokenEnabled && [tokenAdminService, tokenProxyService].some(name => name?.endsWith("-staging"))) {
     throw new Error("Staging services require CINASEEK_TOKEN_STAGING_PROXY");
   }
+  const shopEnabled = shopEnabledForDomain(domain, shopDomain);
+  const shopProductsEnabled = shopEnabled && Boolean(shopService);
+  if (shopService && !shopDomain?.trim()) throw new Error("CINASEEK_SHOP_SERVICE requires CINASEEK_SHOP_DOMAIN");
+  if (shopProductsEnabled && (!access || !/^cinashop-api(?:-[a-z0-9]+)*$/.test(shopService) || shopService.length > 63)) {
+    throw new Error("Shop products require Access and a valid cinashop-api Worker name");
+  }
   const slug = instanceSlug(domain);
   const publicBaseUrl = `https://${domain}`;
+  const shopBuyerEnabled = shopProductsEnabled && Boolean(shopStoreOrigin);
+  if (shopStoreOrigin && (!shopService || !shopDomain || !shopStoreOrigin.startsWith("https://") ||
+      new URL(shopStoreOrigin).origin !== shopStoreOrigin || shopStoreOrigin === publicBaseUrl)) {
+    throw new Error("Shop buyer access requires a distinct HTTPS store origin, Shop service and domain");
+  }
   const stateDir = stateDirInput ?? join(root, ".wrangler", "production", slug);
   const configPaths = Object.fromEntries(
       CORE_PACKAGES.map((name) => [name, join(stateDir, `${name}.jsonc`)]));
@@ -706,6 +725,7 @@ export function createInstanceConfigs({
     ...(tokenStaging && tokenAccountEnabled ? { CINATOKEN_STAGING: "true" } : {}),
     ...(tokenChatEnabled && tokenProxyHttps ? { CINATOKEN_PROXY_HTTPS: tokenProxyHttps } : {}),
     ...(tokenAccountEnabled && tokenAdminHttps ? { CINATOKEN_ADMIN_HTTPS: tokenAdminHttps } : {}),
+    ...(shopBuyerEnabled ? { SHOP_STORE_ORIGIN: shopStoreOrigin } : {}),
     ...(admin
       ? { ADMINS: [admin] }
       : clearAdmins || previousBackend.vars?.ADMINS === undefined
@@ -775,6 +795,10 @@ export function createInstanceConfigs({
   backend.services = [
     ...(tokenChatEnabled && tokenProxyService ? [{ binding: "CINATOKEN_PROXY", service: tokenProxyService }] : []),
     ...(tokenAccountEnabled && tokenAdminService ? [{ binding: "CINATOKEN_ADMIN", service: tokenAdminService }] : []),
+    ...(shopProductsEnabled ? [{
+      binding: "SHOP_BUYER", service: shopService, entrypoint: "SeekBuyer",
+      props: { sharingDomain: publicBaseUrl },
+    }] : []),
     {
       binding: "GATEKEEPER_CONTEXT",
       service: names.context,
@@ -892,6 +916,11 @@ export function createInstanceConfigs({
     tokenStaging,
     tokenAccountEnabled,
     tokenChatEnabled,
+    shopEnabled,
+    shopProductsEnabled,
+    shopBuyerEnabled,
+    // Staging IDs belong to another catalog. Never interpolate them into production URLs.
+    shopStoreLinks: shopProductsEnabled && shopService === "cinashop-api",
     aiGatewayEnabled: Boolean(gateway),
     slug,
     stateDir,
@@ -1220,6 +1249,9 @@ async function main() {
     tokenProxyService: process.env.CINASEEK_TOKEN_PROXY_SERVICE,
     tokenProxyHttps: process.env.CINASEEK_TOKEN_PROXY_HTTPS,
     tokenAdminHttps: process.env.CINASEEK_TOKEN_ADMIN_HTTPS,
+    shopDomain: process.env.CINASEEK_SHOP_DOMAIN,
+    shopService: process.env.CINASEEK_SHOP_SERVICE,
+    shopStoreOrigin: process.env.CINASEEK_SHOP_STORE_ORIGIN,
     flagshipAppId: args.flagshipAppId,
     productAnalyticsStreamId: args.productAnalyticsStreamId,
     aiGateway: args.aiGateway,
@@ -1291,6 +1323,10 @@ async function main() {
       VITE_CINATOKEN_ENABLED: String(instance.tokenEnabled),
       VITE_CINATOKEN_STAGING_ORIGIN: instance.tokenStaging ? instance.publicBaseUrl : "",
       VITE_CINATOKEN_ACCOUNT_ENABLED: String(instance.tokenAccountEnabled),
+      VITE_SHOP_ENABLED: String(instance.shopEnabled),
+      VITE_SHOP_PRODUCTS_ENABLED: String(instance.shopProductsEnabled),
+      VITE_SHOP_BUYER_ENABLED: String(instance.shopBuyerEnabled),
+      VITE_SHOP_STORE_LINKS: String(instance.shopStoreLinks),
     },
   });
 

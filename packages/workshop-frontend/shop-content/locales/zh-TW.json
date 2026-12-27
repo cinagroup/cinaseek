@@ -1,0 +1,4599 @@
+{
+  "schema": 1,
+  "sourceRevision": "485d28d9cbfe7adf0cdd",
+  "classes": {
+    "10": "醫療器械",
+    "11": "燈具與空調",
+    "12": "運輸工具",
+    "13": "軍火煙火",
+    "14": "珠寶鐘錶",
+    "15": "樂器",
+    "16": "辦公用品",
+    "17": "橡膠製品",
+    "18": "皮革皮具",
+    "19": "建築材料",
+    "20": "家具與家飾",
+    "21": "廚房用具",
+    "22": "繩網袋篷",
+    "23": "紗線絲線",
+    "24": "布料床單",
+    "25": "服裝鞋帽",
+    "26": "紐扣拉鍊",
+    "27": "地毯席墊",
+    "28": "玩具與體育用品",
+    "29": "食品",
+    "30": "加工穀物",
+    "31": "農林生鮮",
+    "32": "啤酒飲料",
+    "33": "含酒精飲料",
+    "34": "煙草煙具",
+    "35": "廣告商業",
+    "36": "金融保險",
+    "37": "建築修理",
+    "38": "通訊服務",
+    "39": "運輸與倉儲",
+    "40": "材料加工",
+    "41": "教育娛樂",
+    "42": "科技設計",
+    "43": "餐飲住宿",
+    "44": "醫療園藝",
+    "45": "法律與保全",
+    "01": "化學原料",
+    "02": "顏料塗料",
+    "03": "個人清潔與日用品",
+    "04": "油脂燃料",
+    "05": "醫藥用品",
+    "06": "金屬材料",
+    "07": "機械設備",
+    "08": "手工器械",
+    "09": "科學儀器"
+  },
+  "items": {
+    "products/towels": {
+      "name": "毛巾",
+      "usage": "洗臉、擦手或運動後擦汗。",
+      "aliases": [
+        "海內運動毛巾",
+        "超細纖維",
+        "面巾",
+        "擦汗巾",
+        "35 × 75 cm",
+        "105 g",
+        "紡織品毛巾"
+      ]
+    },
+    "products/quilts": {
+      "name": "被子",
+      "usage": "依季節搭配寢具，睡覺時保持舒適溫度。",
+      "aliases": []
+    },
+    "products/tablecloths": {
+      "name": "桌布",
+      "usage": "鋪在餐桌或茶几上，襯托器物與餐具。",
+      "aliases": [
+        "桌布（非紙製）"
+      ]
+    },
+    "products/bedspreads": {
+      "name": "床罩",
+      "usage": "覆蓋床面，讓鋪好的寢具保持整齊。",
+      "aliases": []
+    },
+    "products/cushions": {
+      "name": "靠墊",
+      "usage": "坐在沙發或椅子上時支撐腰背。",
+      "aliases": [
+        "墊枕",
+        "抱枕"
+      ]
+    },
+    "products/mattress-toppers": {
+      "name": "床墊加厚墊",
+      "usage": "鋪在床墊上，調整接觸面的軟硬度。",
+      "aliases": [
+        "床用墊褥（床用織品除外）",
+        "床墊褥"
+      ]
+    },
+    "products/household-linens": {
+      "name": "家用紡織品",
+      "usage": "搭配浴室、餐廳與臥室的日用織物。",
+      "aliases": []
+    },
+    "products/decorative-fabric": {
+      "name": "裝飾織品",
+      "usage": "用織紋和色彩點綴窗邊或牆面。",
+      "aliases": []
+    },
+    "products/tapestries": {
+      "name": "織物掛毯",
+      "usage": "用織物圖案裝飾沙發或床頭上方的牆面。",
+      "aliases": [
+        "紡織品製壁毯"
+      ]
+    },
+    "products/rugs": {
+      "name": "地毯",
+      "usage": "劃分客廳活動區或鋪設床邊落腳處。",
+      "aliases": []
+    },
+    "products/sleeping-mats": {
+      "name": "涼席",
+      "usage": "鋪在床面或榻上，增添清涼觸感。",
+      "aliases": []
+    },
+    "products/furniture": {
+      "name": "家具",
+      "usage": "佈置起居、用餐與收納空間。",
+      "aliases": []
+    },
+    "products/mirrors": {
+      "name": "鏡子",
+      "usage": "在玄關、衣帽間或梳妝台前整理儀容。",
+      "aliases": [
+        "鏡子（玻璃鏡）"
+      ]
+    },
+    "products/rattan-storage": {
+      "name": "藤編收納用品",
+      "usage": "用藤編籃筐分放衣物和隨手小物。",
+      "aliases": [
+        "藤編製品（不包括鞋、帽、席、墊）"
+      ]
+    },
+    "products/woven-baskets": {
+      "name": "草編收納用品",
+      "usage": "以天然編織紋理裝點桌面或收納角。",
+      "aliases": [
+        "草編織物（草席除外）"
+      ]
+    },
+    "products/resin-art": {
+      "name": "樹脂工藝品",
+      "usage": "在書架或邊桌陳列立體擺件。",
+      "aliases": []
+    },
+    "products/artificial-flowers": {
+      "name": "人造花",
+      "usage": "製作花束、櫥窗花藝與桌面陳設。",
+      "aliases": []
+    },
+    "products/candles": {
+      "name": "蠟燭",
+      "usage": "為餐桌、節慶與室內陳設增添燭光。",
+      "aliases": []
+    },
+    "products/music-boxes": {
+      "name": "音樂盒",
+      "usage": "作為桌面陳設或紀念贈禮播放旋律。",
+      "aliases": [
+        "八音盒"
+      ]
+    },
+    "products/pianos": {
+      "name": "鋼琴",
+      "usage": "用於日常練習、教學和室內演奏。",
+      "aliases": []
+    },
+    "products/tuners": {
+      "name": "電子樂器調音器",
+      "usage": "在排練或演出前校對音高。",
+      "aliases": [
+        "電子樂器用調音器"
+      ]
+    },
+    "products/silk-art": {
+      "name": "絲織美術品",
+      "usage": "用絲線光澤和紋理呈現裝飾畫面。",
+      "aliases": []
+    },
+    "products/amber": {
+      "name": "黃琥珀",
+      "usage": "用於飾件設計或小件陳列。",
+      "aliases": []
+    },
+    "products/metal-statues": {
+      "name": "普通金屬塑像",
+      "usage": "用於庭院、門廳或展台陳列。",
+      "aliases": []
+    },
+    "products/stone-sculptures": {
+      "name": "石材與混凝土雕塑",
+      "usage": "為庭院或公共空間佈置雕塑和小品。",
+      "aliases": [
+        "石材、混凝土或大理石製藝術品"
+      ]
+    },
+    "products/headbands": {
+      "name": "髮帶",
+      "usage": "束起額前碎髮，搭配運動或日常造型。",
+      "aliases": []
+    },
+    "products/hair-clips": {
+      "name": "髮夾",
+      "usage": "固定瀏海、側髮或盤髮造型。",
+      "aliases": [
+        "髮卡"
+      ]
+    },
+    "products/hat-trims": {
+      "name": "帽用飾物",
+      "usage": "裝飾帽簷、帽圍或帽身。",
+      "aliases": []
+    },
+    "products/buttons": {
+      "name": "紐扣",
+      "usage": "用於襯衣、外套與包袋的開合和點綴。",
+      "aliases": [
+        "扣子"
+      ]
+    },
+    "products/lace": {
+      "name": "花邊",
+      "usage": "為衣擺、袖口和布藝邊緣增添紋樣。",
+      "aliases": []
+    },
+    "products/shoulder-pads": {
+      "name": "服裝墊肩",
+      "usage": "塑造西裝、大衣的肩部輪廓。",
+      "aliases": []
+    },
+    "products/wigs": {
+      "name": "假髮",
+      "usage": "變換髮長、髮色和捲度。",
+      "aliases": []
+    },
+    "products/adhesive-bra-pads": {
+      "name": "提胸貼",
+      "usage": "搭配露肩或露背服裝調整穿著輪廓。",
+      "aliases": [
+        "提胸貼片",
+        "胸貼"
+      ]
+    },
+    "products/eyewear": {
+      "name": "眼鏡",
+      "usage": "配合日常穿搭與不同視野需求。",
+      "aliases": []
+    },
+    "products/khata": {
+      "name": "哈達",
+      "usage": "用於禮儀敬獻與迎賓。",
+      "aliases": []
+    },
+    "products/burial-garments": {
+      "name": "壽衣",
+      "usage": "為告別儀式準備衣物套裝。",
+      "aliases": []
+    },
+    "products/coffee-makers": {
+      "name": "電動咖啡機",
+      "usage": "在家中或辦公室沖煮咖啡。",
+      "aliases": [
+        "意式咖啡機",
+        "滴濾咖啡機"
+      ]
+    },
+    "products/air-purifiers": {
+      "name": "空氣清淨機",
+      "usage": "用於臥室、客廳和辦公空間的空氣循環與過濾。",
+      "aliases": [
+        "空氣淨化裝置"
+      ]
+    },
+    "products/kitchen-water-filters": {
+      "name": "家用淨水器",
+      "usage": "為廚房或飲水區設置獨立淨水點。",
+      "aliases": [
+        "淨水器"
+      ]
+    },
+    "products/space-heaters": {
+      "name": "電暖器",
+      "usage": "為書房、臥室等局部空間補充熱量。",
+      "aliases": [
+        "取暖器"
+      ]
+    },
+    "products/light-bulbs": {
+      "name": "燈泡",
+      "usage": "更換吊燈、壁燈或檯燈的光源。",
+      "aliases": []
+    },
+    "products/body-scales": {
+      "name": "身體成分分析秤",
+      "usage": "在家記錄體重和身體組成的變化趨勢。",
+      "aliases": [
+        "體脂秤",
+        "體重秤",
+        "帶身體質量分析儀的秤"
+      ]
+    },
+    "products/cooling-packs": {
+      "name": "非醫用個人降溫冰袋",
+      "usage": "在通勤和戶外活動中提供局部涼感。",
+      "aliases": []
+    },
+    "products/fabric": {
+      "name": "布料",
+      "usage": "用於服裝打版、家飾布裁剪和手作。",
+      "aliases": []
+    },
+    "products/nonwovens": {
+      "name": "不織布",
+      "usage": "製作包裝內襯、罩袋或隔層。",
+      "aliases": [
+        "無紡布"
+      ]
+    },
+    "products/fusible-fabric": {
+      "name": "熱黏合織物",
+      "usage": "用於衣領襯、袋口與布藝定型。",
+      "aliases": []
+    },
+    "products/felt": {
+      "name": "毛氈",
+      "usage": "製作軟墊、內襯及裁切工藝品。",
+      "aliases": []
+    },
+    "products/yarn": {
+      "name": "紗",
+      "usage": "供針織、機織和紡織打樣使用。",
+      "aliases": []
+    },
+    "products/thread": {
+      "name": "線",
+      "usage": "用於機縫、拷克與手工縫合。",
+      "aliases": []
+    },
+    "products/knitting-yarn": {
+      "name": "毛線",
+      "usage": "編織圍巾、毛衣及家居小物。",
+      "aliases": []
+    },
+    "products/needles": {
+      "name": "針",
+      "usage": "用於手縫、刺繡與織物修補。",
+      "aliases": []
+    },
+    "products/darning-frames": {
+      "name": "織補架",
+      "usage": "撐開衣物破損處，便於補織和刺繡。",
+      "aliases": []
+    },
+    "products/iron-on-patches": {
+      "name": "熱黏合補衣貼",
+      "usage": "覆蓋衣物或布包的小面積磨損處。",
+      "aliases": [
+        "修補紡織品用熱黏合補片"
+      ]
+    },
+    "products/linen-labels": {
+      "name": "亞麻織品字母與數字標",
+      "usage": "標示織品的歸屬、尺寸和批次。",
+      "aliases": [
+        "亞麻織品標記用數字或字母"
+      ]
+    },
+    "products/textile-fibres": {
+      "name": "纖維紡織原料",
+      "usage": "用於紡紗、填充與非織造加工。",
+      "aliases": []
+    },
+    "products/down": {
+      "name": "羽絨",
+      "usage": "用作被芯或服裝的蓬鬆填充物。",
+      "aliases": []
+    },
+    "products/rope": {
+      "name": "繩索",
+      "usage": "用於日常綑綁、編結與包裝。",
+      "aliases": []
+    },
+    "products/netting-twine": {
+      "name": "編網用線",
+      "usage": "用於編網、修網和網具製作。",
+      "aliases": [
+        "網線"
+      ]
+    },
+    "products/woven-bags": {
+      "name": "編織袋",
+      "usage": "分裝、集中和搬運散裝物品。",
+      "aliases": []
+    },
+    "products/waterproof-packaging": {
+      "name": "防水包裝物",
+      "usage": "為運輸或收納中的物品增添防潮外層。",
+      "aliases": []
+    },
+    "products/nonmetal-containers": {
+      "name": "非金屬週轉容器",
+      "usage": "在貨架、倉庫和配送環節週轉物料。",
+      "aliases": [
+        "儲存和運輸用非金屬容器"
+      ]
+    },
+    "products/metal-containers": {
+      "name": "金屬週轉容器",
+      "usage": "用於零件、原料與成品的倉儲週轉。",
+      "aliases": [
+        "儲存和運輸用金屬容器"
+      ]
+    },
+    "products/flowers": {
+      "name": "鮮花",
+      "usage": "用於瓶插、花束和活動佈置。",
+      "aliases": []
+    },
+    "products/plant-cages": {
+      "name": "金屬植物籠",
+      "usage": "支撐盆栽和攀緣植物的枝蔓。",
+      "aliases": []
+    },
+    "products/seeds": {
+      "name": "植物種子",
+      "usage": "用於花園、菜園和農田播種。",
+      "aliases": []
+    },
+    "products/irrigation": {
+      "name": "農業灌溉裝置",
+      "usage": "為溫室、果園和田塊分區供水。",
+      "aliases": []
+    },
+    "products/animal-shelters": {
+      "name": "動物巢箱",
+      "usage": "為不同習性的動物佈置棲息空間。",
+      "aliases": []
+    },
+    "products/pet-beds": {
+      "name": "寵物床",
+      "usage": "為貓狗設置固定的休息位置。",
+      "aliases": [
+        "貓窩",
+        "狗窩",
+        "家養寵物用床"
+      ]
+    },
+    "products/cat-litter": {
+      "name": "貓砂",
+      "usage": "配合貓砂盆收集和清理排泄物。",
+      "aliases": [
+        "貓沙"
+      ]
+    },
+    "products/animal-food": {
+      "name": "動物食品",
+      "usage": "按動物種類和生長階段安排餵養。",
+      "aliases": []
+    },
+    "products/animal-bells": {
+      "name": "動物掛鈴",
+      "usage": "從鈴聲判斷動物所在的位置。",
+      "aliases": []
+    },
+    "products/grain": {
+      "name": "未加工穀類",
+      "usage": "用於碾磨、分級和糧食加工。",
+      "aliases": []
+    },
+    "products/fruit": {
+      "name": "新鮮水果",
+      "usage": "用於鮮果陳列、果籃搭配或後續加工。",
+      "aliases": [
+        "未加工水果"
+      ]
+    },
+    "products/vegetables": {
+      "name": "新鮮蔬菜",
+      "usage": "按菜品需求組合時令鮮蔬。",
+      "aliases": [
+        "未加工的蔬菜"
+      ]
+    },
+    "products/fish": {
+      "name": "冷藏與冷凍魚類",
+      "usage": "用於家庭烹飪與餐飲備料。",
+      "aliases": [
+        "魚（非活）"
+      ]
+    },
+    "products/shellfish": {
+      "name": "冷藏與冷凍貝類",
+      "usage": "為湯品、麵食及海鮮拼盤備料。",
+      "aliases": [
+        "貝殼類動物（非活）"
+      ]
+    },
+    "products/crustaceans": {
+      "name": "冷藏與冷凍蝦蟹",
+      "usage": "供餐飲廚房準備蝦蟹類菜餚。",
+      "aliases": [
+        "甲殼動物（非活）"
+      ]
+    },
+    "products/malt": {
+      "name": "釀酒麥芽",
+      "usage": "為釀造提供穀物風味與色澤。",
+      "aliases": []
+    },
+    "products/beer": {
+      "name": "啤酒",
+      "usage": "供成年消費者按風味選擇佐餐飲品。",
+      "aliases": []
+    },
+    "products/beverage-ingredients": {
+      "name": "無酒精飲品配料",
+      "usage": "用於調配冷飲、果飲和風味飲品。",
+      "aliases": [
+        "製作飲料用無酒精配料"
+      ]
+    },
+    "products/food-colouring": {
+      "name": "食用色素",
+      "usage": "用於食品加工中的色彩調整。",
+      "aliases": []
+    },
+    "products/cake-toppers": {
+      "name": "食品用塑膠裝飾品",
+      "usage": "點綴蛋糕、甜點和節慶餐盤。",
+      "aliases": []
+    },
+    "products/display-boards": {
+      "name": "展示板",
+      "usage": "陳列海報、樣品或會議資料。",
+      "aliases": []
+    },
+    "products/advertising-boards": {
+      "name": "非金屬廣告欄",
+      "usage": "集中展示社區通知或活動海報。",
+      "aliases": []
+    },
+    "products/metal-signs": {
+      "name": "金屬標誌牌",
+      "usage": "用於樓層導向、設備編號和門牌標識。",
+      "aliases": []
+    },
+    "products/nonmetal-signs": {
+      "name": "非金屬標示牌",
+      "usage": "標示貨架、櫃檯與房間的用途。",
+      "aliases": [
+        "非金屬標識牌"
+      ]
+    },
+    "products/banners": {
+      "name": "布製與塑膠橫幅",
+      "usage": "展示活動主題、會場資訊與歡迎語。",
+      "aliases": [
+        "紡織品製或塑膠製橫幅"
+      ]
+    },
+    "products/fabric-flags": {
+      "name": "布製旗幟",
+      "usage": "用於團隊活動、場館佈置與方向引導。",
+      "aliases": []
+    },
+    "products/brocade-flags": {
+      "name": "錦緞旗幟",
+      "usage": "用於慶典、紀念和榮譽展示。",
+      "aliases": []
+    },
+    "products/wristbands": {
+      "name": "非金屬識別手環",
+      "usage": "區分入場批次、團隊或活動區域。",
+      "aliases": [
+        "非金屬製身分識別手環"
+      ]
+    },
+    "products/metal-wristbands": {
+      "name": "金屬識別手環",
+      "usage": "用於佩戴式編號和人員識別。",
+      "aliases": [
+        "金屬製身分識別手環"
+      ]
+    },
+    "products/exercise-mats": {
+      "name": "體操墊",
+      "usage": "為地面訓練和伸展活動劃分練習區域。",
+      "aliases": []
+    },
+    "products/artificial-turf": {
+      "name": "人工草皮",
+      "usage": "用於庭院景觀和活動場地鋪設。",
+      "aliases": []
+    },
+    "products/torches": {
+      "name": "火炬",
+      "usage": "用於典禮、展示和主題活動。",
+      "aliases": []
+    },
+    "products/cabinet-doors": {
+      "name": "家具門板",
+      "usage": "用於衣櫃、櫥櫃與收納櫃的門面更新。",
+      "aliases": []
+    },
+    "products/furniture-fittings": {
+      "name": "家具用非金屬配件",
+      "usage": "用於櫃體收口、支腳和連接處裝配。",
+      "aliases": []
+    },
+    "products/metal-doors": {
+      "name": "金屬門",
+      "usage": "分隔建築入口、通道和室內空間。",
+      "aliases": []
+    },
+    "products/hardware": {
+      "name": "五金器具",
+      "usage": "用於固定、連接和開關等組裝作業。",
+      "aliases": []
+    },
+    "products/metal-window-fittings": {
+      "name": "窗用金屬附件",
+      "usage": "協助窗扇開關和定位。",
+      "aliases": [
+        "窗五金"
+      ]
+    },
+    "products/nonmetal-window-fittings": {
+      "name": "窗用非金屬附件",
+      "usage": "用於窗框限位、遮蓋和緩衝。",
+      "aliases": []
+    },
+    "products/padlocks": {
+      "name": "機械掛鎖",
+      "usage": "為櫃門、箱體或圍欄提供機械閉鎖。",
+      "aliases": [
+        "金屬掛鎖（非電子）"
+      ]
+    },
+    "products/safes": {
+      "name": "電子保險櫃",
+      "usage": "分類保管文件、憑證和貴重物品。",
+      "aliases": []
+    },
+    "products/timber": {
+      "name": "木材",
+      "usage": "用於家具製作、木作飾面和室內裝修。",
+      "aliases": []
+    },
+    "products/raw-cork": {
+      "name": "未加工軟木",
+      "usage": "用於軟木片材、墊材與工藝加工。",
+      "aliases": []
+    },
+    "products/stone-slabs": {
+      "name": "石板",
+      "usage": "鋪設地面、階梯或牆面。",
+      "aliases": []
+    },
+    "products/plasterboard": {
+      "name": "石膏板",
+      "usage": "用於室內隔間與天花板飾面。",
+      "aliases": []
+    },
+    "products/cement": {
+      "name": "水泥",
+      "usage": "用於砂漿、混凝土及預製構件生產。",
+      "aliases": []
+    },
+    "products/precast-concrete": {
+      "name": "混凝土建築構件",
+      "usage": "用於預鑄建築與公共工程。",
+      "aliases": []
+    },
+    "products/roof-tiles": {
+      "name": "屋面瓦",
+      "usage": "覆蓋屋面並形成連續的外觀紋理。",
+      "aliases": []
+    },
+    "products/firebricks": {
+      "name": "耐火磚",
+      "usage": "用於工業窯爐等高溫設備的內襯。",
+      "aliases": []
+    },
+    "products/bitumen": {
+      "name": "柏油",
+      "usage": "用於路面及建築防水工程選材。",
+      "aliases": []
+    },
+    "products/building-materials": {
+      "name": "非金屬建築材料",
+      "usage": "用於圍護、分隔和飾面工程。",
+      "aliases": []
+    },
+    "products/architectural-glass": {
+      "name": "建築用玻璃",
+      "usage": "用於門窗、隔間與採光立面。",
+      "aliases": []
+    },
+    "products/architectural-coatings": {
+      "name": "塗層（建築材料）",
+      "usage": "形成牆面或建築構件的表面飾層。",
+      "aliases": []
+    },
+    "products/brick-binders": {
+      "name": "製磚用黏合料",
+      "usage": "配合磚坯成型和原料黏結。",
+      "aliases": []
+    },
+    "products/wallpaper": {
+      "name": "壁紙",
+      "usage": "更新臥室、客廳或展示牆的表面紋樣。",
+      "aliases": []
+    },
+    "products/monuments": {
+      "name": "紀念碑石",
+      "usage": "用於紀念場所的題刻和立碑。",
+      "aliases": []
+    },
+    "products/urns": {
+      "name": "骨灰盒",
+      "usage": "用於安放和紀念逝者。",
+      "aliases": []
+    },
+    "products/alloy-steel": {
+      "name": "合金鋼",
+      "usage": "用於機械零件與結構件加工。",
+      "aliases": []
+    },
+    "products/metal-pipes": {
+      "name": "金屬管",
+      "usage": "用於管路、框架與配套構件。",
+      "aliases": []
+    },
+    "products/welding-wire": {
+      "name": "金屬焊絲",
+      "usage": "為焊接加工提供填充材料。",
+      "aliases": []
+    },
+    "products/ores": {
+      "name": "金屬礦石",
+      "usage": "用於選礦及冶煉原料評估。",
+      "aliases": []
+    },
+    "products/natural-rubber": {
+      "name": "天然橡膠",
+      "usage": "用於彈性製品和橡膠零件加工。",
+      "aliases": []
+    },
+    "products/hard-rubber": {
+      "name": "硬橡膠",
+      "usage": "製作硬質襯板、支承件和成型配件。",
+      "aliases": []
+    },
+    "products/gaskets": {
+      "name": "密封墊片",
+      "usage": "配合設備連接面填補間隙。",
+      "aliases": []
+    },
+    "products/hoses": {
+      "name": "塑膠軟管",
+      "usage": "用於柔性連接與流體輸送。",
+      "aliases": []
+    },
+    "products/pipe-clips": {
+      "name": "非金屬繩管夾",
+      "usage": "整理並固定纜繩與管路走向。",
+      "aliases": [
+        "纜繩和管道用非金屬夾"
+      ]
+    },
+    "products/insulation": {
+      "name": "絕緣、隔熱與隔音材料",
+      "usage": "用於電氣隔離、建築保溫或噪音控制。",
+      "aliases": [
+        "絕緣、隔熱、隔音用材料"
+      ]
+    },
+    "products/sound-insulation": {
+      "name": "隔音材料",
+      "usage": "用於牆體、樓板和設備間的聲音隔離。",
+      "aliases": []
+    },
+    "products/solar-films": {
+      "name": "太陽能轉光膜",
+      "usage": "用於太陽能模組的光譜轉換研究與選材。",
+      "aliases": [
+        "太陽能電池用轉光塑膠膜",
+        "光伏轉光膜"
+      ]
+    },
+    "products/natural-resins": {
+      "name": "天然樹脂",
+      "usage": "用於塗飾、黏結和工藝材料選配。",
+      "aliases": []
+    },
+    "products/mordants": {
+      "name": "媒染劑",
+      "usage": "用於紡織染色的配套工序。",
+      "aliases": []
+    },
+    "products/pigments": {
+      "name": "顏料",
+      "usage": "為塗料、油墨和工藝品提供色彩。",
+      "aliases": []
+    },
+    "products/printing-inks": {
+      "name": "印刷油墨",
+      "usage": "在紙張、薄膜或包裝表面印製圖文。",
+      "aliases": []
+    },
+    "products/paint": {
+      "name": "油漆",
+      "usage": "用於木作或金屬表面的著色和塗飾。",
+      "aliases": []
+    },
+    "products/corrosion-inhibitors": {
+      "name": "防腐蝕劑",
+      "usage": "用於金屬加工與儲運環節的表面防護。",
+      "aliases": []
+    },
+    "products/lubricants": {
+      "name": "潤滑油",
+      "usage": "用於機械活動零件的日常潤滑保養。",
+      "aliases": []
+    },
+    "products/paraffin": {
+      "name": "石蠟",
+      "usage": "用於製蠟燭、塗覆及工藝成型。",
+      "aliases": []
+    },
+    "products/dust-control": {
+      "name": "除塵製劑",
+      "usage": "用於場地清潔與工業揚塵管理。",
+      "aliases": []
+    },
+    "products/battery-machinery": {
+      "name": "電池機械",
+      "usage": "用於電池製造中的加工、裝配或檢測工位。",
+      "aliases": []
+    },
+    "products/steam-turbines": {
+      "name": "蒸汽渦輪機",
+      "usage": "將蒸汽能量轉換為發電或驅動設備所需的機械能。",
+      "aliases": [
+        "汽輪機"
+      ]
+    },
+    "products/gas-turbines": {
+      "name": "燃氣渦輪機（陸上車輛用除外）",
+      "usage": "用於固定式動力或船舶動力系統。",
+      "aliases": []
+    },
+    "products/wind-turbines": {
+      "name": "風力渦輪機",
+      "usage": "利用場地風資源帶動發電設備。",
+      "aliases": []
+    },
+    "products/water-turbines": {
+      "name": "水輪機",
+      "usage": "為水電專案提供旋轉動力。",
+      "aliases": []
+    },
+    "products/electronics-machinery": {
+      "name": "電子工業設備",
+      "usage": "用於電子元件的加工、組裝或產線檢測。",
+      "aliases": []
+    },
+    "products/pumps": {
+      "name": "工業用泵浦",
+      "usage": "輸送液體或維持管路循環。",
+      "aliases": [
+        "泵（機器）",
+        "工業泵"
+      ]
+    },
+    "products/solenoid-valves": {
+      "name": "電磁閥",
+      "usage": "在自動化系統中控制流體通斷。",
+      "aliases": []
+    },
+    "products/compressors": {
+      "name": "渦輪壓縮機",
+      "usage": "為工業流程提供連續的壓縮氣體。",
+      "aliases": []
+    },
+    "products/industrial-filters": {
+      "name": "過濾機",
+      "usage": "分離製程物料中的固體顆粒與液體。",
+      "aliases": []
+    },
+    "products/belt-fasteners": {
+      "name": "傳動帶金屬扣",
+      "usage": "連接傳動帶端部以形成連續帶面。",
+      "aliases": [
+        "機器傳動帶用金屬扣"
+      ]
+    },
+    "products/cold-rooms": {
+      "name": "步入式冷藏間",
+      "usage": "為餐飲或倉儲場地提供集中冷藏空間。",
+      "aliases": []
+    },
+    "products/electric-heating": {
+      "name": "電加熱裝置",
+      "usage": "為設備工序或空間提供電熱源。",
+      "aliases": []
+    },
+    "products/solar-collectors": {
+      "name": "太陽能集熱器",
+      "usage": "收集日照熱量供熱水或供暖系統使用。",
+      "aliases": []
+    },
+    "products/igniters": {
+      "name": "氣體引燃器",
+      "usage": "為燃氣設備點火。",
+      "aliases": []
+    },
+    "products/water-treatment": {
+      "name": "水淨化裝置",
+      "usage": "為樓宇或生產線集中處理來水。",
+      "aliases": []
+    },
+    "products/reverse-osmosis": {
+      "name": "逆滲透設備",
+      "usage": "透過膜分離降低水中溶解鹽的含量。",
+      "aliases": [
+        "反滲透裝置"
+      ]
+    },
+    "products/fuels": {
+      "name": "燃料",
+      "usage": "為相容的工業設備提供熱源。",
+      "aliases": []
+    },
+    "products/coal": {
+      "name": "煤",
+      "usage": "供工業能源和原料專案評估。",
+      "aliases": []
+    },
+    "products/electricity": {
+      "name": "電能",
+      "usage": "規劃企業生產與場所營運的用電需求。",
+      "aliases": []
+    },
+    "products/mooring-buoys": {
+      "name": "金屬繫船浮標",
+      "usage": "為水上繫泊設施提供浮動連接點。",
+      "aliases": []
+    },
+    "products/weather-vanes": {
+      "name": "金屬風向標",
+      "usage": "觀察戶外場地的即時風向。",
+      "aliases": []
+    },
+    "products/biometric-scanners": {
+      "name": "生物辨識掃描器",
+      "usage": "在獲授權的情況下用於身分驗證。",
+      "aliases": [
+        "生物識別掃描儀"
+      ]
+    },
+    "products/plotters": {
+      "name": "電子繪圖機",
+      "usage": "輸出工程圖紙、版型和大幅面圖樣。",
+      "aliases": []
+    },
+    "products/measuring-tools": {
+      "name": "量具",
+      "usage": "檢查零部件尺寸與加工偏差。",
+      "aliases": []
+    },
+    "products/signal-lights": {
+      "name": "號誌燈",
+      "usage": "顯示設備狀態或提示通行條件。",
+      "aliases": [
+        "信號燈"
+      ]
+    },
+    "products/communication-cables": {
+      "name": "通訊電纜",
+      "usage": "連接通訊終端、機櫃和佈線節點。",
+      "aliases": []
+    },
+    "products/industrial-remotes": {
+      "name": "工業遙控設備",
+      "usage": "在工業現場遠端操控相容的機械設備。",
+      "aliases": [
+        "工業遙控操作用電氣設備"
+      ]
+    },
+    "products/static-control": {
+      "name": "工業靜電消除設備",
+      "usage": "用於工業工序中的靜電管理。",
+      "aliases": [
+        "非空氣或水處理用的游離設備"
+      ]
+    },
+    "products/fire-equipment": {
+      "name": "滅火設備",
+      "usage": "供建築和生產場所配置消防設施。",
+      "aliases": []
+    },
+    "products/protective-clothing": {
+      "name": "專用防護服",
+      "usage": "依工作環境選擇具特定防護功能的服裝。",
+      "aliases": [
+        "防事故、防輻射、防火用服裝"
+      ]
+    },
+    "products/alarms": {
+      "name": "警報器",
+      "usage": "偵測指定的異常狀態並發出警報。",
+      "aliases": [
+        "報警器"
+      ]
+    },
+    "products/alkaline-earth-metals": {
+      "name": "鹼土金屬",
+      "usage": "供材料研究與工業原料比選，按元素和純度區分。",
+      "aliases": [
+        "鹼土金屬單質",
+        "鎂金屬",
+        "鈣金屬"
+      ]
+    },
+    "products/rare-earth-salts": {
+      "name": "稀土金屬鹽",
+      "usage": "用於材料製備與分析，依稀土元素和鹽的種類區分。",
+      "aliases": [
+        "稀土鹽",
+        "稀土鹽類"
+      ]
+    },
+    "products/nuclear-reactor-fuel": {
+      "name": "核反應爐用燃料",
+      "usage": "核能領域的專用燃料，歸入第 01 類化學原料。",
+      "aliases": [
+        "核燃料",
+        "反應爐燃料",
+        "核反應堆用燃料"
+      ]
+    },
+    "products/motor-fuel-additives": {
+      "name": "易燃製劑（引擎燃料用化學添加劑）",
+      "usage": "用於引擎燃料的化學添加劑，依適用燃料區分。",
+      "aliases": [
+        "引擎燃料用化學添加劑",
+        "燃料添加劑",
+        "燃油添加劑"
+      ]
+    },
+    "products/scientific-preparations": {
+      "name": "科學用化學製劑（非醫療及獸醫用途）",
+      "usage": "供科研實驗與分析檢測使用，排除醫療和獸醫用途。",
+      "aliases": [
+        "研究用試劑",
+        "實驗室試劑",
+        "科學用化學製劑",
+        "非醫療及獸醫用途"
+      ]
+    },
+    "products/photographic-reducers": {
+      "name": "攝影用還原劑",
+      "usage": "用於傳統攝影暗房的影像密度調整。",
+      "aliases": [
+        "攝影還原劑",
+        "暗房還原劑",
+        "底片減薄劑"
+      ]
+    },
+    "products/unprocessed-synthetic-resins": {
+      "name": "未加工合成樹脂",
+      "usage": "作為成型加工的原料，可按樹脂種類和牌號查找。",
+      "aliases": [
+        "未加工的人造樹脂",
+        "合成樹脂原料",
+        "樹脂顆粒"
+      ]
+    },
+    "products/fertilizers": {
+      "name": "肥料",
+      "usage": "為農作物和園藝植物補充生長所需的養分。",
+      "aliases": [
+        "植物肥料",
+        "園藝肥料",
+        "化肥"
+      ]
+    },
+    "products/flame-retardants": {
+      "name": "阻燃劑",
+      "usage": "用於提升材料的阻燃性能，參考基本號依防火製劑列出。",
+      "aliases": [
+        "阻燃製劑",
+        "防火製劑",
+        "阻燃添加劑"
+      ]
+    },
+    "products/quenching-agents": {
+      "name": "淬火劑",
+      "usage": "用於金屬熱處理，參考基本號依金屬硬化製劑列出。",
+      "aliases": [
+        "金屬淬火劑",
+        "淬火介質",
+        "金屬硬化製劑"
+      ]
+    },
+    "products/soldering-fluxes": {
+      "name": "助焊劑",
+      "usage": "用於焊接時改善焊料對接合面的潤濕性。",
+      "aliases": [
+        "焊錫助焊劑",
+        "焊劑"
+      ]
+    },
+    "products/beer-clarifiers-preservatives": {
+      "name": "啤酒澄清劑和防腐劑",
+      "usage": "啤酒澄清劑用於改善清亮度，防腐劑用於保存，兩者分別編號。",
+      "aliases": [
+        "啤酒澄清劑",
+        "啤酒防腐劑",
+        "啤酒保藏劑"
+      ]
+    },
+    "products/leather-currying-preparations": {
+      "name": "皮革鞣劑",
+      "usage": "用於皮革加工，按皮料種類和成革手感要求選擇。",
+      "aliases": [
+        "鞣革製劑",
+        "皮革鞣製劑",
+        "製革鞣劑"
+      ]
+    },
+    "products/industrial-adhesives": {
+      "name": "工業用黏合劑",
+      "usage": "用於工業裝配中相同或不同材料的接合。",
+      "aliases": [
+        "工業用接著劑",
+        "工業膠",
+        "工業膠黏劑"
+      ]
+    },
+    "products/paper-pulp": {
+      "name": "紙漿",
+      "usage": "供造紙與紙製品加工使用，按纖維來源和漿料形態區分。",
+      "aliases": [
+        "造紙紙漿",
+        "造紙漿料",
+        "木漿"
+      ]
+    },
+    "products/hand-abrasives": {
+      "name": "磨具（手工具）",
+      "usage": "手工修整工件表面或邊角。",
+      "aliases": [
+        "手動磨具",
+        "手磨塊",
+        "砂磨塊"
+      ]
+    },
+    "products/hand-operated-tools": {
+      "name": "手工具",
+      "usage": "供日常裝配和維修時手動緊固、夾持或敲擊。",
+      "aliases": [
+        "手動工具",
+        "手工具套組"
+      ]
+    },
+    "products/hand-garden-tools": {
+      "name": "手動園藝工具",
+      "usage": "為盆栽移植、鬆土和花壇整理選擇手工具。",
+      "aliases": [
+        "園藝鏟",
+        "移植鏟"
+      ]
+    },
+    "products/skinning-tools": {
+      "name": "動物剝皮用器具和工具",
+      "usage": "用於皮張初加工，按工序和工具結構區分。",
+      "aliases": [
+        "皮張處理工具",
+        "剝皮工具",
+        "皮革刮刀"
+      ]
+    },
+    "products/harpoons": {
+      "name": "魚叉",
+      "usage": "傳統漁具中的叉形工具，歸入第 08 類手工器械。",
+      "aliases": [
+        "漁叉",
+        "捕魚叉"
+      ]
+    },
+    "products/razors": {
+      "name": "刮鬍刀",
+      "usage": "用於臉部刮鬍，可分為手動和電動款式。",
+      "aliases": [
+        "剃鬚刀",
+        "手動刮鬍刀",
+        "電動刮鬍刀"
+      ]
+    },
+    "products/hand-reamers": {
+      "name": "鉸刀",
+      "usage": "用於已有孔的手工精加工，修整孔徑和孔壁。",
+      "aliases": [
+        "手用鉸刀",
+        "手動鉸刀"
+      ]
+    },
+    "products/manual-jacks": {
+      "name": "手動千斤頂",
+      "usage": "用於維修場景的手動頂升，按額定載荷和高度範圍區分。",
+      "aliases": [
+        "手搖千斤頂",
+        "剪式千斤頂",
+        "手動起重器"
+      ]
+    },
+    "products/tweezers": {
+      "name": "鑷子",
+      "usage": "用於夾取和擺放小件，按尖端形狀與精度選擇。",
+      "aliases": [
+        "尖頭鑷子",
+        "平頭鑷子",
+        "夾鑷"
+      ]
+    },
+    "products/scissors": {
+      "name": "剪刀",
+      "usage": "用於紙張、織物等材料的日常裁剪。",
+      "aliases": [
+        "手工剪",
+        "裁剪刀",
+        "家用剪刀"
+      ]
+    },
+    "products/side-arms": {
+      "name": "隨身武器（火器除外）",
+      "usage": "第 08 類中的歷史兵器分類條目，圖中為帶鞘藏品。",
+      "aliases": [
+        "非火器類隨身武器",
+        "隨身武器（火器除外）"
+      ]
+    },
+    "products/table-cutlery": {
+      "name": "餐具（刀、叉和匙）",
+      "usage": "按用餐人數搭配餐刀、餐叉和餐匙。",
+      "aliases": [
+        "刀叉勺",
+        "刀叉匙",
+        "西餐餐具",
+        "餐刀",
+        "餐叉",
+        "餐匙"
+      ]
+    },
+    "products/knife-handles": {
+      "name": "刀柄",
+      "usage": "刀具的握持部件，可按材質和外形區分。",
+      "aliases": [
+        "刀把",
+        "刀具握柄",
+        "木製刀柄"
+      ]
+    },
+    "services/hydraulic-fracturing": {
+      "name": "水力壓裂服務",
+      "usage": "圍繞井場條件與作業範圍整理壓裂需求。",
+      "aliases": []
+    },
+    "services/chip-equipment-maintenance": {
+      "name": "積體電路製造設備維修與保養",
+      "usage": "梳理晶圓製造設備的故障檢修或例行維護需求。",
+      "aliases": []
+    },
+    "services/power-installation": {
+      "name": "電力和發電設備的安裝",
+      "usage": "按場地和用電需求規劃電力或發電設備安裝。",
+      "aliases": []
+    },
+    "services/electronics-repair": {
+      "name": "電子設備修理",
+      "usage": "針對無法開機、顯示異常或連接埠故障等問題諮詢維修。",
+      "aliases": []
+    },
+    "services/vehicle-maintenance": {
+      "name": "運輸工具保養與維修",
+      "usage": "依運輸工具的類型與使用紀錄安排保養或檢修。",
+      "aliases": []
+    },
+    "services/land-vehicle-repair": {
+      "name": "陸地車輛保養和修理",
+      "usage": "依里程、車況和行駛表現確認車輛保養項目。",
+      "aliases": []
+    },
+    "services/aircraft-maintenance": {
+      "name": "飛機保養與修理",
+      "usage": "整理飛機定期檢查、故障排除及維修紀錄的需求。",
+      "aliases": []
+    },
+    "services/camera-repair": {
+      "name": "攝影器材維修與保養",
+      "usage": "依機身、鏡頭或配件的異常狀況諮詢維修保養。",
+      "aliases": []
+    },
+    "services/watch-repair": {
+      "name": "鐘錶修理服務",
+      "usage": "針對走時偏差、停走或外觀損傷整理鐘錶維修需求。",
+      "aliases": []
+    },
+    "services/phone-repair": {
+      "name": "智慧型手機的修理和維護",
+      "usage": "依螢幕、電池或連接埠等零件的狀況諮詢手機檢修。",
+      "aliases": []
+    },
+    "services/laser-processing": {
+      "name": "雷射加工",
+      "usage": "依圖樣與材料需求討論雷射切割、標記或雕刻。",
+      "aliases": [
+        "雷射切割",
+        "雷射雕刻",
+        "激光"
+      ]
+    },
+    "services/metal-casting": {
+      "name": "金屬鑄造",
+      "usage": "根據零件圖或實物樣件梳理鑄件加工要求。",
+      "aliases": []
+    },
+    "services/fabric-treatment": {
+      "name": "織物耐火處理",
+      "usage": "按織物用途和目標性能溝通耐火處理。",
+      "aliases": []
+    },
+    "services/woodworking": {
+      "name": "木器製作",
+      "usage": "依空間尺寸和用途訂製木製器具或零件。",
+      "aliases": []
+    },
+    "services/paper-processing": {
+      "name": "紙張加工",
+      "usage": "根據後續用途選擇紙張分切、壓紋或折疊方式。",
+      "aliases": []
+    },
+    "services/glass-blowing": {
+      "name": "玻璃器皿吹製",
+      "usage": "依器形草圖和用途討論玻璃器皿的吹製需求。",
+      "aliases": []
+    },
+    "services/ceramics": {
+      "name": "陶瓷加工",
+      "usage": "圍繞器形、坯料和釉色整理陶瓷加工需求。",
+      "aliases": []
+    },
+    "services/oil-processing": {
+      "name": "油料加工",
+      "usage": "依油料品種與成品用途諮詢榨油和後續加工。",
+      "aliases": []
+    },
+    "services/garment-making": {
+      "name": "服裝製作",
+      "usage": "將款式圖或樣衣轉化為打樣與批量製作需求。",
+      "aliases": []
+    },
+    "services/printing": {
+      "name": "印刷",
+      "usage": "根據印品用途確定開本、紙材和印後工藝。",
+      "aliases": []
+    },
+    "services/recycling": {
+      "name": "廢棄物回收再利用",
+      "usage": "按廢棄物種類和數量瞭解分類回收安排。",
+      "aliases": []
+    },
+    "services/air-purification": {
+      "name": "空氣淨化",
+      "usage": "依空間用途和空氣品質目標討論淨化需求。",
+      "aliases": []
+    },
+    "services/water-treatment": {
+      "name": "水處理和淨化",
+      "usage": "依水源和用水情境整理水處理與淨化需求。",
+      "aliases": []
+    },
+    "services/energy-production": {
+      "name": "能源生產",
+      "usage": "圍繞當地資源與用能需求比較能源生產方案。",
+      "aliases": []
+    },
+    "services/drone-survey": {
+      "name": "無人機製圖與熱影像測量",
+      "usage": "按測區範圍與用途選擇航拍製圖或熱成像測量。",
+      "aliases": []
+    },
+    "services/product-testing": {
+      "name": "產品測試",
+      "usage": "針對樣品性能、耐用性或使用表現擬定測試需求。",
+      "aliases": []
+    },
+    "services/prototyping": {
+      "name": "產品原型設計",
+      "usage": "用外觀模型或功能樣機驗證產品構想。",
+      "aliases": []
+    },
+    "services/architecture": {
+      "name": "建築設計服務",
+      "usage": "圍繞場地、空間佈局和使用需求溝通建築設計。",
+      "aliases": []
+    },
+    "services/fashion-design": {
+      "name": "服裝設計",
+      "usage": "依穿著場合和風格偏好規劃服裝款式與系列。",
+      "aliases": []
+    },
+    "services/art-appraisal": {
+      "name": "藝術品鑑定",
+      "usage": "依作品類型和鑑定目的準備藝術品資料。",
+      "aliases": []
+    },
+    "services/graphic-design": {
+      "name": "平面設計",
+      "usage": "為海報、包裝或數位頁面規劃圖像與版面。",
+      "aliases": []
+    },
+    "services/meeting-rooms": {
+      "name": "會議室租借",
+      "usage": "依與會人數和會議形式選擇會議室及所需設備。",
+      "aliases": []
+    },
+    "services/childcare": {
+      "name": "托育服務",
+      "usage": "瞭解適齡範圍、托育時段與日常照護安排。",
+      "aliases": []
+    },
+    "services/pet-boarding": {
+      "name": "動物寄養",
+      "usage": "根據動物習性和寄養時長瞭解住宿照料條件。",
+      "aliases": []
+    },
+    "services/office-furniture-rental": {
+      "name": "辦公家具出租",
+      "usage": "依座位數量和場地配置租用辦公桌椅。",
+      "aliases": []
+    },
+    "services/nursing": {
+      "name": "護理服務",
+      "usage": "依照護環境與日常作息瞭解護理服務範圍。",
+      "aliases": []
+    },
+    "services/medical-information": {
+      "name": "線上醫療資訊服務",
+      "usage": "按主題查找醫療科普資料與就醫流程資訊。",
+      "aliases": []
+    },
+    "services/beauty": {
+      "name": "美容服務",
+      "usage": "依護理部位和個人偏好瞭解美容服務項目。",
+      "aliases": []
+    },
+    "services/veterinary-information": {
+      "name": "線上獸醫資訊服務",
+      "usage": "按動物種類瞭解日常養護與獸醫公開資訊。",
+      "aliases": []
+    },
+    "services/gardening-information": {
+      "name": "提供園藝資訊",
+      "usage": "查找植物品種、季節養護和種植環境資料。",
+      "aliases": []
+    },
+    "services/garden-consulting": {
+      "name": "園藝諮詢",
+      "usage": "針對庭院、陽台等具體空間討論植物搭配。",
+      "aliases": []
+    },
+    "services/eyewear": {
+      "name": "配鏡服務",
+      "usage": "依日常用眼需求與配鏡資料瞭解鏡框和鏡片的選擇。",
+      "aliases": []
+    },
+    "services/security-monitoring": {
+      "name": "安全系統監控",
+      "usage": "依場所與現有保全系統確認監控值班需求。",
+      "aliases": []
+    },
+    "services/security-consulting": {
+      "name": "安全防護諮詢",
+      "usage": "按場地或活動特點討論人員組織與安全保衛安排。",
+      "aliases": []
+    },
+    "services/companionship": {
+      "name": "社交陪伴",
+      "usage": "按興趣和活動偏好瞭解社交陪伴安排。",
+      "aliases": []
+    },
+    "services/personal-styling": {
+      "name": "個人穿搭諮詢",
+      "usage": "結合衣櫥單品與出席場合討論穿搭方案。",
+      "aliases": []
+    },
+    "services/funeral": {
+      "name": "殯儀服務",
+      "usage": "按家屬意願瞭解告別儀式和場地安排。",
+      "aliases": []
+    },
+    "services/online-matching": {
+      "name": "線上交友服務",
+      "usage": "瞭解線上交友的興趣匹配和互動方式。",
+      "aliases": []
+    },
+    "services/domain-rental": {
+      "name": "網域名稱租用",
+      "usage": "按網站用途瞭解網域名稱租用和到期交接安排。",
+      "aliases": []
+    },
+    "services/software-licensing": {
+      "name": "電腦軟體授權（法律服務）",
+      "usage": "整理軟體使用、部署和散布相關的授權事項。",
+      "aliases": []
+    },
+    "services/ip-licensing": {
+      "name": "智慧財產權授權",
+      "usage": "針對商標、專利等權利整理授權合作需求。",
+      "aliases": [
+        "知識產權許可"
+      ]
+    },
+    "services/copyright-management": {
+      "name": "著作權管理",
+      "usage": "依作品與使用管道整理著作權清冊與授權紀錄。",
+      "aliases": [
+        "版權管理"
+      ]
+    },
+    "projects/audit": {
+      "name": "專項審計",
+      "usage": "適合需要釐清現有產品問題、決定優先改善事項的團隊。",
+      "aliases": []
+    },
+    "projects/sprint": {
+      "name": "短期開發專案",
+      "usage": "以明確的目標為核心，完成設計、實作與交付驗證。",
+      "aliases": [
+        "實施衝刺"
+      ]
+    },
+    "projects/ongoing": {
+      "name": "長期工程支援",
+      "usage": "適合需要持續改版、系統整合與版本發布支援的團隊。",
+      "aliases": [
+        "持續工程"
+      ]
+    }
+  },
+  "details": {
+    "products/towels": {
+      "selection": [
+        "依用途選擇洗臉巾或運動長巾",
+        "比較纖維成分與毛圈手感",
+        "核對單條重量及洗滌方式"
+      ],
+      "specFields": [
+        "成品尺寸",
+        "纖維成分",
+        "單條克重"
+      ]
+    },
+    "products/quilts": {
+      "selection": [
+        "量好被套內側的長寬",
+        "分清填充物重量與整條被子的重量",
+        "按臥室溫度選擇厚薄"
+      ],
+      "specFields": [
+        "被芯尺寸",
+        "填充材料",
+        "填充重量"
+      ]
+    },
+    "products/tablecloths": {
+      "selection": [
+        "沿桌面最寬處量尺寸",
+        "兩側分別預留垂邊",
+        "按清洗頻率選擇面料"
+      ],
+      "specFields": [
+        "桌面長寬",
+        "垂邊長度",
+        "面料"
+      ]
+    },
+    "products/bedspreads": {
+      "selection": [
+        "量取床面長寬",
+        "按床沿高度留垂邊",
+        "比較包角與直邊款"
+      ],
+      "specFields": [
+        "床面長寬",
+        "垂邊高度",
+        "包角樣式"
+      ]
+    },
+    "products/cushions": {
+      "selection": [
+        "依座椅深度選擇厚度",
+        "比較枕芯回彈感",
+        "確認外套能否拆洗"
+      ],
+      "specFields": [
+        "枕芯尺寸",
+        "填充材料",
+        "厚度"
+      ]
+    },
+    "products/mattress-toppers": {
+      "selection": [
+        "與床墊長寬對齊",
+        "確認加厚後床包的深度是否足夠",
+        "查看四角固定方式"
+      ],
+      "specFields": [
+        "床墊尺寸",
+        "鋪墊厚度",
+        "固定方式"
+      ]
+    },
+    "products/household-linens": {
+      "selection": [
+        "按房間列出套件",
+        "比對各件尺寸與數量",
+        "確認同色織物的洗滌與保養方式"
+      ],
+      "specFields": [
+        "使用空間",
+        "套件明細",
+        "面料"
+      ]
+    },
+    "products/decorative-fabric": {
+      "selection": [
+        "迎光觀察透光度",
+        "按鋪陳方向確認紋樣",
+        "為摺痕預留布寬"
+      ],
+      "specFields": [
+        "成品幅寬",
+        "紋樣方向",
+        "透光需求"
+      ]
+    },
+    "products/tapestries": {
+      "selection": [
+        "測量牆面淨寬",
+        "對照掛桿長度",
+        "查看背面掛耳間距"
+      ],
+      "specFields": [
+        "牆面淨寬",
+        "圖案",
+        "掛桿長度"
+      ]
+    },
+    "products/rugs": {
+      "selection": [
+        "依家具位置決定地毯形狀",
+        "確認開門時門板與地面的間隙",
+        "按清潔習慣選絨高"
+      ],
+      "specFields": [
+        "鋪設面積",
+        "絨高",
+        "材質"
+      ]
+    },
+    "products/sleeping-mats": {
+      "selection": [
+        "按床面選整張或拼接",
+        "試觸編織紋理",
+        "確認能否捲起或摺疊收納"
+      ],
+      "specFields": [
+        "床面尺寸",
+        "編織材料",
+        "收納方式"
+      ]
+    },
+    "products/furniture": {
+      "selection": [
+        "測量擺放空間和搬運動線",
+        "為開門和拉椅留出距離",
+        "確認送貨時是成品還是零件"
+      ],
+      "specFields": [
+        "家具類型",
+        "擺放空間",
+        "交付方式"
+      ]
+    },
+    "products/mirrors": {
+      "selection": [
+        "按視距確定鏡面大小",
+        "比較邊框與磨邊處理",
+        "核對安裝位置和掛點"
+      ],
+      "specFields": [
+        "鏡面尺寸",
+        "邊框材質",
+        "安裝方式"
+      ]
+    },
+    "products/rattan-storage": {
+      "selection": [
+        "測量櫃格內部尺寸",
+        "查看提手與包邊",
+        "留意有無內襯"
+      ],
+      "specFields": [
+        "櫃格尺寸",
+        "提手形式",
+        "內襯"
+      ]
+    },
+    "products/woven-baskets": {
+      "selection": [
+        "比較草材色澤",
+        "檢查籃口是否平整",
+        "核對底部形狀與尺寸"
+      ],
+      "specFields": [
+        "底部尺寸",
+        "編織材料",
+        "包邊"
+      ]
+    },
+    "products/resin-art": {
+      "selection": [
+        "按層高選擇造型",
+        "觀察細節著色",
+        "確認底座接觸面積"
+      ],
+      "specFields": [
+        "造型",
+        "擺件高度",
+        "表面效果"
+      ]
+    },
+    "products/artificial-flowers": {
+      "selection": [
+        "按花器高度選擇枝長",
+        "核對單枝花頭數",
+        "比較花瓣材質和色澤"
+      ],
+      "specFields": [
+        "花型",
+        "枝長",
+        "每枝花頭數"
+      ]
+    },
+    "products/candles": {
+      "selection": [
+        "區分杯蠟與柱蠟",
+        "核對燭台口徑",
+        "選擇有香或無香款"
+      ],
+      "specFields": [
+        "蠟燭形狀",
+        "直徑與高度",
+        "香型"
+      ]
+    },
+    "products/music-boxes": {
+      "selection": [
+        "試聽曲目片段",
+        "比較手搖式與發條式",
+        "量取盒體與開蓋高度"
+      ],
+      "specFields": [
+        "曲目",
+        "機芯形式",
+        "盒體尺寸"
+      ]
+    },
+    "products/pianos": {
+      "selection": [
+        "比較直立式與平台式鋼琴所需的空間",
+        "試彈不同音區",
+        "確認搬運與調音安排"
+      ],
+      "specFields": [
+        "琴型",
+        "擺放空間",
+        "調音需求"
+      ]
+    },
+    "products/tuners": {
+      "selection": [
+        "核對樂器音域",
+        "選擇夾式或接線拾音",
+        "確認基準音可調範圍"
+      ],
+      "specFields": [
+        "樂器類型",
+        "音域",
+        "拾音方式"
+      ]
+    },
+    "products/silk-art": {
+      "selection": [
+        "區分織造與刺繡效果",
+        "查看裝裱後的外框尺寸",
+        "在不同角度核對色澤"
+      ],
+      "specFields": [
+        "畫面尺寸",
+        "織繡工藝",
+        "裝裱形式"
+      ]
+    },
+    "products/amber": {
+      "selection": [
+        "查看透光與內含物",
+        "核對單件尺寸和重量",
+        "查閱材質與處理紀錄"
+      ],
+      "specFields": [
+        "形狀",
+        "單件重量",
+        "材質文件"
+      ]
+    },
+    "products/metal-statues": {
+      "selection": [
+        "確認金屬種類",
+        "比較表面處理樣板",
+        "核對基座尺寸與重量"
+      ],
+      "specFields": [
+        "金屬材質",
+        "造型尺寸",
+        "表面處理"
+      ]
+    },
+    "products/stone-sculptures": {
+      "selection": [
+        "比對石材紋理與樣塊",
+        "標示成品尺寸",
+        "確認搬運與安放條件"
+      ],
+      "specFields": [
+        "石材類型",
+        "整體尺寸",
+        "基座要求"
+      ]
+    },
+    "products/headbands": {
+      "selection": [
+        "按頭圍選鬆緊",
+        "比較帶寬和包覆範圍",
+        "查看接縫與內側觸感"
+      ],
+      "specFields": [
+        "頭圍",
+        "帶寬",
+        "面料"
+      ]
+    },
+    "products/hair-clips": {
+      "selection": [
+        "依髮量選擇夾口大小",
+        "檢查彈簧開合手感",
+        "留意夾齒間距"
+      ],
+      "specFields": [
+        "夾口長度",
+        "夾齒形式",
+        "顏色"
+      ]
+    },
+    "products/hat-trims": {
+      "selection": [
+        "按帽型選擇比例",
+        "核對固定方式",
+        "比較配件重量"
+      ],
+      "specFields": [
+        "帽型",
+        "飾物尺寸",
+        "固定方式"
+      ]
+    },
+    "products/buttons": {
+      "selection": [
+        "與扣眼比對直徑",
+        "按布厚核對扣腳高度",
+        "選擇孔數與表面質感"
+      ],
+      "specFields": [
+        "直徑",
+        "孔數或扣腳",
+        "材質"
+      ]
+    },
+    "products/lace": {
+      "selection": [
+        "量取成品邊長",
+        "核對花型循環長度",
+        "比較底網彈性"
+      ],
+      "specFields": [
+        "花邊寬度",
+        "花型",
+        "用量"
+      ]
+    },
+    "products/shoulder-pads": {
+      "selection": [
+        "比對肩寬與袖孔尺寸",
+        "試穿確認厚度是否合適",
+        "依布料的軟硬度挑選"
+      ],
+      "specFields": [
+        "肩寬",
+        "厚度",
+        "面料"
+      ]
+    },
+    "products/wigs": {
+      "selection": [
+        "按頭圍選網帽",
+        "在自然光下比較髮色",
+        "確認髮絲材質與保養方式"
+      ],
+      "specFields": [
+        "頭圍",
+        "髮長",
+        "髮色"
+      ]
+    },
+    "products/adhesive-bra-pads": {
+      "selection": [
+        "對照領口與貼片形狀",
+        "查閱接觸面材質",
+        "核對尺碼和使用說明"
+      ],
+      "specFields": [
+        "款式",
+        "尺碼",
+        "接觸面材質"
+      ]
+    },
+    "products/eyewear": {
+      "selection": [
+        "核對鏡框總寬",
+        "試戴鼻托與鏡腿",
+        "按使用場合比較鏡片"
+      ],
+      "specFields": [
+        "鏡框寬度",
+        "鼻托類型",
+        "鏡片用途"
+      ]
+    },
+    "products/khata": {
+      "selection": [
+        "按場合選顏色",
+        "核對展開長度",
+        "查看織紋與穗邊"
+      ],
+      "specFields": [
+        "長度",
+        "顏色",
+        "織紋"
+      ]
+    },
+    "products/burial-garments": {
+      "selection": [
+        "按穿著尺寸選碼",
+        "核對套裝件數",
+        "依習俗確認款式與用色"
+      ],
+      "specFields": [
+        "服裝尺碼",
+        "套裝件數",
+        "款式"
+      ]
+    },
+    "products/coffee-makers": {
+      "selection": [
+        "按口味比較滴濾與意式",
+        "根據杯數核對水箱容量",
+        "確認清潔與耗材要求"
+      ],
+      "specFields": [
+        "沖煮方式",
+        "單次杯數",
+        "檯面尺寸"
+      ]
+    },
+    "products/air-purifiers": {
+      "selection": [
+        "按房間面積比較適用範圍",
+        "確認常用風速下的噪音",
+        "查看濾材更換成本"
+      ],
+      "specFields": [
+        "房間面積",
+        "噪音要求",
+        "濾材類型"
+      ]
+    },
+    "products/kitchen-water-filters": {
+      "selection": [
+        "核對進水條件",
+        "量取櫥櫃和管線空間",
+        "比較出水量和濾芯更換週期"
+      ],
+      "specFields": [
+        "安裝空間",
+        "進水條件",
+        "出水量"
+      ]
+    },
+    "products/space-heaters": {
+      "selection": [
+        "比較對流與輻射方式",
+        "按房間大小核對功率",
+        "留意運轉噪音和擺放空間"
+      ],
+      "specFields": [
+        "房間面積",
+        "供電條件",
+        "取暖方式"
+      ]
+    },
+    "products/light-bulbs": {
+      "selection": [
+        "先對照燈頭型號",
+        "按流明比較亮度",
+        "按空間氛圍選色溫"
+      ],
+      "specFields": [
+        "燈頭規格",
+        "光通量",
+        "色溫"
+      ]
+    },
+    "products/body-scales": {
+      "selection": [
+        "確認秤面尺寸和秤重範圍",
+        "區分直測值與估算值",
+        "確認多人使用者設定和資料儲存方式"
+      ],
+      "specFields": [
+        "秤面尺寸",
+        "秤重範圍",
+        "顯示與記錄方式"
+      ]
+    },
+    "products/cooling-packs": {
+      "selection": [
+        "按攜帶空間選大小",
+        "區分拋棄式與可重複使用款",
+        "查看外套和收納要求"
+      ],
+      "specFields": [
+        "產品尺寸",
+        "是否需重複使用",
+        "外套材質"
+      ]
+    },
+    "products/fabric": {
+      "selection": [
+        "按版型核對有效幅寬",
+        "查看經緯向與彈性",
+        "預留縮水和對花餘量"
+      ],
+      "specFields": [
+        "幅寬",
+        "纖維成分",
+        "採購米數"
+      ]
+    },
+    "products/nonwovens": {
+      "selection": [
+        "比較纖維種類",
+        "按挺度選單位面積重量",
+        "核對布捲寬度和長度"
+      ],
+      "specFields": [
+        "單位面積重量",
+        "布捲寬度",
+        "布捲長度"
+      ]
+    },
+    "products/fusible-fabric": {
+      "selection": [
+        "比對底布和膠點分布",
+        "確認適用的布料",
+        "以小樣檢查黏合後手感"
+      ],
+      "specFields": [
+        "底布",
+        "膠點類型",
+        "成品手感"
+      ]
+    },
+    "products/felt": {
+      "selection": [
+        "按造型選擇厚度",
+        "比較密度與回彈",
+        "查看切邊效果"
+      ],
+      "specFields": [
+        "厚度",
+        "密度",
+        "裁切尺寸"
+      ]
+    },
+    "products/yarn": {
+      "selection": [
+        "核對纖維配比",
+        "區分紗支和股數",
+        "確認筒裝規格及批次"
+      ],
+      "specFields": [
+        "紗支與股數",
+        "纖維配比",
+        "筒裝規格"
+      ]
+    },
+    "products/thread": {
+      "selection": [
+        "匹配面料與針號",
+        "對照實物色卡",
+        "按用量核對每軸長度"
+      ],
+      "specFields": [
+        "線徑",
+        "每軸長度",
+        "色號"
+      ]
+    },
+    "products/knitting-yarn": {
+      "selection": [
+        "試織小樣確認密度",
+        "核對每團米數與重量",
+        "同一件作品使用相同染批的毛線"
+      ],
+      "specFields": [
+        "纖維成分",
+        "單團重量",
+        "染批編號"
+      ]
+    },
+    "products/needles": {
+      "selection": [
+        "按面料選擇針尖",
+        "按線徑比較針眼",
+        "核對針長與粗細"
+      ],
+      "specFields": [
+        "針尖類型",
+        "針長",
+        "針眼大小"
+      ]
+    },
+    "products/darning-frames": {
+      "selection": [
+        "量取待補面積",
+        "比較弧面與平面支撐",
+        "核對夾持厚度"
+      ],
+      "specFields": [
+        "工作區域尺寸",
+        "支撐面形狀",
+        "織物厚度"
+      ]
+    },
+    "products/iron-on-patches": {
+      "selection": [
+        "按破損範圍留出搭邊",
+        "確認底布能否熨燙",
+        "查看洗後附著效果"
+      ],
+      "specFields": [
+        "補片尺寸",
+        "底布材質",
+        "圖案"
+      ]
+    },
+    "products/linen-labels": {
+      "selection": [
+        "列出所需字元",
+        "依觀看距離選擇字級",
+        "核對固定方法與洗護條件"
+      ],
+      "specFields": [
+        "字元清單",
+        "字級",
+        "固定方式"
+      ]
+    },
+    "products/textile-fibres": {
+      "selection": [
+        "區分纖維來源",
+        "對照長度和細度",
+        "核對批次含水與雜質指標"
+      ],
+      "specFields": [
+        "纖維來源",
+        "長度",
+        "細度"
+      ]
+    },
+    "products/down": {
+      "selection": [
+        "辨別絨種與絨子含量",
+        "以相同的測試方法比較蓬鬆度",
+        "核對批次檢測資料"
+      ],
+      "specFields": [
+        "絨種",
+        "絨子含量",
+        "蓬鬆度"
+      ]
+    },
+    "products/rope": {
+      "selection": [
+        "按用途選纖維材質",
+        "核對繩徑與長度",
+        "比較編織結構與伸長特性"
+      ],
+      "specFields": [
+        "繩徑",
+        "繩長",
+        "材質"
+      ]
+    },
+    "products/netting-twine": {
+      "selection": [
+        "按網目選線徑",
+        "比較單絲與多股線",
+        "確認每捲長度和打結後的表現"
+      ],
+      "specFields": [
+        "線徑",
+        "股數",
+        "每捲長度"
+      ]
+    },
+    "products/woven-bags": {
+      "selection": [
+        "核對袋口寬和有效高度",
+        "比較覆膜與內袋",
+        "確認封口及印刷區域"
+      ],
+      "specFields": [
+        "袋口寬度",
+        "有效高度",
+        "印刷要求"
+      ]
+    },
+    "products/waterproof-packaging": {
+      "selection": [
+        "量取包裹外形",
+        "確認封口結構",
+        "查看適用環境與測試條件"
+      ],
+      "specFields": [
+        "包裹尺寸",
+        "封口結構",
+        "使用環境"
+      ]
+    },
+    "products/nonmetal-containers": {
+      "selection": [
+        "依儲位確認外部尺寸",
+        "依內部可用尺寸計算容量",
+        "檢查堆疊與套疊方式"
+      ],
+      "specFields": [
+        "內部可用尺寸",
+        "儲位尺寸",
+        "堆疊方式"
+      ]
+    },
+    "products/metal-containers": {
+      "selection": [
+        "按內容物選擇金屬與內襯",
+        "核對容積和自重",
+        "確認能否搭配搬運設備"
+      ],
+      "specFields": [
+        "容積",
+        "金屬種類",
+        "內襯"
+      ]
+    },
+    "products/flowers": {
+      "selection": [
+        "按花期選開放程度",
+        "確認枝長與每束枝數",
+        "確認到貨日期"
+      ],
+      "specFields": [
+        "花材",
+        "枝長",
+        "到貨日期"
+      ]
+    },
+    "products/plant-cages": {
+      "selection": [
+        "對照花盆口徑",
+        "按植株高度選支架",
+        "查看表面防鏽處理"
+      ],
+      "specFields": [
+        "花盆口徑",
+        "支架高度",
+        "表面處理"
+      ]
+    },
+    "products/seeds": {
+      "selection": [
+        "對照品種與適宜地區",
+        "查看批次發芽率",
+        "確認包裝量和有效期"
+      ],
+      "specFields": [
+        "品種",
+        "種植地區",
+        "包裝量"
+      ]
+    },
+    "products/irrigation": {
+      "selection": [
+        "按種植佈局選灌溉方式",
+        "核對水源流量",
+        "確認分區控制需求"
+      ],
+      "specFields": [
+        "灌溉面積",
+        "水源流量",
+        "分區數量"
+      ]
+    },
+    "products/animal-shelters": {
+      "selection": [
+        "按體型選入口",
+        "查看通風與遮蔽設計",
+        "確認清潔用的開口位置"
+      ],
+      "specFields": [
+        "適用動物",
+        "巢箱尺寸",
+        "入口大小"
+      ]
+    },
+    "products/pet-beds": {
+      "selection": [
+        "按伸展身長選內徑",
+        "比較圍邊和入口高度",
+        "核對墊套拆洗方式"
+      ],
+      "specFields": [
+        "休息區內徑",
+        "圍邊高度",
+        "清洗方式"
+      ]
+    },
+    "products/cat-litter": {
+      "selection": [
+        "比較顆粒大小和材質",
+        "確認是否適用於現有的貓砂盆",
+        "查看結團和清理方式"
+      ],
+      "specFields": [
+        "材料",
+        "顆粒大小",
+        "包裝淨重"
+      ]
+    },
+    "products/animal-food": {
+      "selection": [
+        "區分主糧與補充食品",
+        "核對配料和適用階段",
+        "查看開封後儲存說明"
+      ],
+      "specFields": [
+        "適用動物",
+        "生長階段",
+        "食品類型"
+      ]
+    },
+    "products/animal-bells": {
+      "selection": [
+        "確認項圈的連接方式",
+        "比較鈴體重量",
+        "試聽音量與音色"
+      ],
+      "specFields": [
+        "項圈連接方式",
+        "鈴體重量",
+        "音色"
+      ]
+    },
+    "products/grain": {
+      "selection": [
+        "核對品種與產季",
+        "比較水分和雜質指標",
+        "確認散裝或袋裝"
+      ],
+      "specFields": [
+        "穀物品種",
+        "產季",
+        "包裝規格"
+      ]
+    },
+    "products/fruit": {
+      "selection": [
+        "按食用時間選成熟度",
+        "核對果徑等級",
+        "區分淨重與整箱重量"
+      ],
+      "specFields": [
+        "品種",
+        "果徑等級",
+        "單箱淨重"
+      ]
+    },
+    "products/vegetables": {
+      "selection": [
+        "確認品種與採收批次",
+        "比較整株和分級包裝",
+        "核對運輸與保存條件"
+      ],
+      "specFields": [
+        "品種",
+        "採收日期",
+        "包裝規格"
+      ]
+    },
+    "products/fish": {
+      "selection": [
+        "區分整魚與分切形式",
+        "核對魚種和來源",
+        "查看冷藏或冷凍標識"
+      ],
+      "specFields": [
+        "魚種",
+        "分切形式",
+        "儲運方式"
+      ]
+    },
+    "products/shellfish": {
+      "selection": [
+        "區分帶殼與淨肉",
+        "核對每份規格",
+        "查看產地與保存條件"
+      ],
+      "specFields": [
+        "貝類品種",
+        "帶殼或淨肉",
+        "每份重量"
+      ]
+    },
+    "products/crustaceans": {
+      "selection": [
+        "依品種和隻數分級",
+        "區分帶殼與去殼淨重",
+        "核對加工與冷鏈紀錄"
+      ],
+      "specFields": [
+        "品種",
+        "隻數規格",
+        "儲運方式"
+      ]
+    },
+    "products/malt": {
+      "selection": [
+        "查看麥芽類型",
+        "核對批次色度",
+        "比較浸出物指標"
+      ],
+      "specFields": [
+        "麥芽類型",
+        "色度",
+        "包裝量"
+      ]
+    },
+    "products/beer": {
+      "selection": [
+        "比較麥芽與酒花風味",
+        "查看酒精度和容量",
+        "留意包裝日期與儲存條件"
+      ],
+      "specFields": [
+        "風味",
+        "酒精度",
+        "容量"
+      ]
+    },
+    "products/beverage-ingredients": {
+      "selection": [
+        "區分濃縮液與粉料",
+        "查閱配料和過敏原資訊",
+        "核對建議稀釋比例"
+      ],
+      "specFields": [
+        "配料形態",
+        "風味",
+        "包裝量"
+      ]
+    },
+    "products/food-colouring": {
+      "selection": [
+        "核對品種名稱",
+        "查閱適用食品範圍",
+        "核對批次與規格文件"
+      ],
+      "specFields": [
+        "品種",
+        "食品用途",
+        "包裝量"
+      ]
+    },
+    "products/cake-toppers": {
+      "selection": [
+        "按擺盤選尺寸",
+        "核對食品接觸資料",
+        "與可食用裝飾分開"
+      ],
+      "specFields": [
+        "裝飾主題",
+        "尺寸",
+        "材質"
+      ]
+    },
+    "products/display-boards": {
+      "selection": [
+        "按版面確定淨展示區",
+        "比較磁吸與夾持方式",
+        "核對支架佔地"
+      ],
+      "specFields": [
+        "淨展示區",
+        "固定方式",
+        "支架形式"
+      ]
+    },
+    "products/advertising-boards": {
+      "selection": [
+        "核對可視面積",
+        "比較開啟和更換海報的方式",
+        "確認室內外使用條件"
+      ],
+      "specFields": [
+        "可視面積",
+        "使用場地",
+        "海報更換方式"
+      ]
+    },
+    "products/metal-signs": {
+      "selection": [
+        "按觀看距離定字高",
+        "確認金屬板面工藝",
+        "標示孔位與邊距"
+      ],
+      "specFields": [
+        "牌面尺寸",
+        "金屬材質",
+        "安裝孔位"
+      ]
+    },
+    "products/nonmetal-signs": {
+      "selection": [
+        "比較板材透光性",
+        "選擇懸掛式或桌立式",
+        "確認資訊能否更換"
+      ],
+      "specFields": [
+        "版面尺寸",
+        "板材",
+        "擺放方式"
+      ]
+    },
+    "products/banners": {
+      "selection": [
+        "測量懸掛跨度",
+        "核對畫面比例",
+        "預留穿繩或打孔位置"
+      ],
+      "specFields": [
+        "畫面尺寸",
+        "材質",
+        "懸掛方式"
+      ]
+    },
+    "products/fabric-flags": {
+      "selection": [
+        "按旗桿選擇尺寸",
+        "確認旗套方向",
+        "比較單面與雙面印刷"
+      ],
+      "specFields": [
+        "旗面尺寸",
+        "旗套方向",
+        "印刷面數"
+      ]
+    },
+    "products/brocade-flags": {
+      "selection": [
+        "比對緞面底色",
+        "確認文字繡印方式",
+        "核對流蘇和掛桿"
+      ],
+      "specFields": [
+        "緞面底色",
+        "旗面尺寸",
+        "繡印方式"
+      ]
+    },
+    "products/wristbands": {
+      "selection": [
+        "按腕圍選扣位",
+        "確認印字或編號區域",
+        "區分拋棄式與可重複使用款"
+      ],
+      "specFields": [
+        "腕圍",
+        "材料",
+        "編號方式"
+      ]
+    },
+    "products/metal-wristbands": {
+      "selection": [
+        "核對環身長度",
+        "選擇銘牌刻印位置",
+        "查看邊緣與扣合方式"
+      ],
+      "specFields": [
+        "環身長度",
+        "銘牌尺寸",
+        "扣合方式"
+      ]
+    },
+    "products/exercise-mats": {
+      "selection": [
+        "按動作範圍選長度",
+        "比較厚度和回彈",
+        "確認折疊與收納尺寸"
+      ],
+      "specFields": [
+        "展開尺寸",
+        "厚度",
+        "折疊方式"
+      ]
+    },
+    "products/artificial-turf": {
+      "selection": [
+        "區分景觀與運動用途",
+        "比較草高和針織密度",
+        "確認背襯與排水條件"
+      ],
+      "specFields": [
+        "場地用途",
+        "鋪設面積",
+        "草高"
+      ]
+    },
+    "products/torches": {
+      "selection": [
+        "區分靜態陳列與活動用途",
+        "核對外形和重量",
+        "確認場地使用要求"
+      ],
+      "specFields": [
+        "活動場合",
+        "外形尺寸",
+        "展示要求"
+      ]
+    },
+    "products/cabinet-doors": {
+      "selection": [
+        "測量櫃體開口",
+        "核對門板厚度",
+        "標明開門方向和鉸鏈孔位"
+      ],
+      "specFields": [
+        "櫃體開口",
+        "板材厚度",
+        "鉸鏈孔位"
+      ]
+    },
+    "products/furniture-fittings": {
+      "selection": [
+        "核對家具型號",
+        "依孔徑與卡榫位置選擇配件",
+        "比對飾面顏色"
+      ],
+      "specFields": [
+        "家具型號",
+        "配件尺寸",
+        "飾面顏色"
+      ]
+    },
+    "products/metal-doors": {
+      "selection": [
+        "測量門洞淨尺寸",
+        "標示開門方向與門框形式",
+        "核對鎖具和五金清單"
+      ],
+      "specFields": [
+        "門洞尺寸",
+        "開門方向",
+        "門框形式"
+      ]
+    },
+    "products/hardware": {
+      "selection": [
+        "按連接部位選類型",
+        "核對孔距或螺紋",
+        "匹配基材與表面處理"
+      ],
+      "specFields": [
+        "裝配位置",
+        "孔距或螺紋",
+        "表面處理"
+      ]
+    },
+    "products/metal-window-fittings": {
+      "selection": [
+        "核對窗型和槽口",
+        "確認窗扇重量範圍",
+        "比對安裝孔距"
+      ],
+      "specFields": [
+        "窗型",
+        "窗扇重量",
+        "安裝孔距"
+      ]
+    },
+    "products/nonmetal-window-fittings": {
+      "selection": [
+        "按型材截面選配",
+        "量取卡槽寬度",
+        "比對顏色與彈性"
+      ],
+      "specFields": [
+        "型材截面",
+        "卡槽寬度",
+        "材料"
+      ]
+    },
+    "products/padlocks": {
+      "selection": [
+        "量取鎖孔直徑",
+        "確認鎖梁淨空",
+        "選擇鑰匙管理方式"
+      ],
+      "specFields": [
+        "鎖孔直徑",
+        "鎖梁淨空",
+        "鑰匙配置"
+      ]
+    },
+    "products/safes": {
+      "selection": [
+        "按文件尺寸核對內腔",
+        "預留開門空間",
+        "確認供電和售後方式"
+      ],
+      "specFields": [
+        "內腔尺寸",
+        "安裝空間",
+        "供電方式"
+      ]
+    },
+    "products/timber": {
+      "selection": [
+        "核對樹種與等級",
+        "查看含水率紀錄",
+        "區分毛料和刨光尺寸"
+      ],
+      "specFields": [
+        "樹種",
+        "材料等級",
+        "成品尺寸"
+      ]
+    },
+    "products/raw-cork": {
+      "selection": [
+        "觀察孔隙和紋理",
+        "對比原片厚度",
+        "核對雜質及分級"
+      ],
+      "specFields": [
+        "軟木等級",
+        "原片厚度",
+        "用途"
+      ]
+    },
+    "products/stone-slabs": {
+      "selection": [
+        "對照整批色差",
+        "核對板厚和邊角處理",
+        "按位置比較表面紋理"
+      ],
+      "specFields": [
+        "板面尺寸",
+        "厚度",
+        "表面處理"
+      ]
+    },
+    "products/plasterboard": {
+      "selection": [
+        "按環境選板型",
+        "核對長寬與厚度",
+        "確認接縫邊型"
+      ],
+      "specFields": [
+        "板型",
+        "長寬",
+        "厚度"
+      ]
+    },
+    "products/cement": {
+      "selection": [
+        "核對工程指定品種",
+        "查閱強度等級",
+        "確認生產日期與批號"
+      ],
+      "specFields": [
+        "品種",
+        "強度等級",
+        "包裝形式"
+      ]
+    },
+    "products/precast-concrete": {
+      "selection": [
+        "對照構件圖號",
+        "確認預留位置和尺寸",
+        "核對出廠檢驗文件"
+      ],
+      "specFields": [
+        "構件圖號",
+        "外形尺寸",
+        "預留孔位"
+      ]
+    },
+    "products/roof-tiles": {
+      "selection": [
+        "按屋面設計選瓦型",
+        "核對有效覆蓋面積",
+        "配齊脊瓦與邊瓦"
+      ],
+      "specFields": [
+        "瓦型",
+        "覆蓋面積",
+        "配套瓦件"
+      ]
+    },
+    "products/firebricks": {
+      "selection": [
+        "按設計核對材質",
+        "確認磚型與尺寸公差",
+        "查閱溫度等級資料"
+      ],
+      "specFields": [
+        "材料",
+        "磚型",
+        "溫度等級"
+      ]
+    },
+    "products/bitumen": {
+      "selection": [
+        "核對設計用途",
+        "區分材料牌號",
+        "查閱批次性能資料"
+      ],
+      "specFields": [
+        "工程用途",
+        "材料牌號",
+        "品質文件"
+      ]
+    },
+    "products/building-materials": {
+      "selection": [
+        "確認所在構造層",
+        "按圖核對規格",
+        "查看專案要求的檢測文件"
+      ],
+      "specFields": [
+        "構造部位",
+        "規格",
+        "檢驗要求"
+      ]
+    },
+    "products/architectural-glass": {
+      "selection": [
+        "按部位核對玻璃構造",
+        "確認分片尺寸和厚度",
+        "查看採光與隔熱參數"
+      ],
+      "specFields": [
+        "玻璃構造",
+        "分片尺寸",
+        "厚度"
+      ]
+    },
+    "products/architectural-coatings": {
+      "selection": [
+        "核對基層種類",
+        "按環境選體系",
+        "以樣板確認顏色和光澤"
+      ],
+      "specFields": [
+        "基層種類",
+        "使用環境",
+        "表面色澤"
+      ]
+    },
+    "products/brick-binders": {
+      "selection": [
+        "確認磚坯原料類型",
+        "查閱適用的成型方式",
+        "對比試樣檢測結果"
+      ],
+      "specFields": [
+        "磚坯原料",
+        "成型方式",
+        "驗收要求"
+      ]
+    },
+    "products/wallpaper": {
+      "selection": [
+        "量取牆面淨高",
+        "按花距計算損耗",
+        "確認同批色號"
+      ],
+      "specFields": [
+        "牆面尺寸",
+        "紋樣花距",
+        "色號"
+      ]
+    },
+    "products/monuments": {
+      "selection": [
+        "比對石材底色",
+        "確認碑面尺寸",
+        "複核刻字版面"
+      ],
+      "specFields": [
+        "碑體尺寸",
+        "石材",
+        "版面要求"
+      ]
+    },
+    "products/urns": {
+      "selection": [
+        "核對安放格位淨空",
+        "確認盒體與底座的外部尺寸",
+        "複核銘牌文字"
+      ],
+      "specFields": [
+        "外形尺寸",
+        "材質",
+        "底座形式"
+      ]
+    },
+    "products/alloy-steel": {
+      "selection": [
+        "核對材料牌號",
+        "區分棒材和板材",
+        "索取該爐批的材質證明"
+      ],
+      "specFields": [
+        "材料牌號",
+        "型材規格",
+        "交付狀態"
+      ]
+    },
+    "products/metal-pipes": {
+      "selection": [
+        "區分外徑和公稱尺寸",
+        "核對壁厚和管長",
+        "確認端部連接形式"
+      ],
+      "specFields": [
+        "管徑",
+        "壁厚",
+        "連接方式"
+      ]
+    },
+    "products/welding-wire": {
+      "selection": [
+        "按工藝文件匹配母材",
+        "核對絲徑與盤型",
+        "查驗材料批次"
+      ],
+      "specFields": [
+        "焊絲型號",
+        "絲徑",
+        "盤型"
+      ]
+    },
+    "products/ores": {
+      "selection": [
+        "核對礦種和品位",
+        "比較粒度與含水量",
+        "查閱取樣檢驗報告"
+      ],
+      "specFields": [
+        "礦種",
+        "品位",
+        "粒度"
+      ]
+    },
+    "products/natural-rubber": {
+      "selection": [
+        "區分膠種與等級",
+        "查閱雜質和揮發分指標",
+        "確認包裝及儲存條件"
+      ],
+      "specFields": [
+        "膠種",
+        "等級",
+        "包裝形式"
+      ]
+    },
+    "products/hard-rubber": {
+      "selection": [
+        "比對硬度範圍",
+        "核對板棒尺寸",
+        "預留機械加工餘量"
+      ],
+      "specFields": [
+        "材料硬度",
+        "板棒尺寸",
+        "加工餘量"
+      ]
+    },
+    "products/gaskets": {
+      "selection": [
+        "對照內外徑和厚度",
+        "確認接觸介質",
+        "核對適用工況文件"
+      ],
+      "specFields": [
+        "內外徑",
+        "厚度",
+        "接觸介質"
+      ]
+    },
+    "products/hoses": {
+      "selection": [
+        "核對內徑和接頭",
+        "查看彎曲半徑",
+        "確認介質相容性"
+      ],
+      "specFields": [
+        "內徑",
+        "接頭規格",
+        "介質"
+      ]
+    },
+    "products/pipe-clips": {
+      "selection": [
+        "按外徑配夾口",
+        "確認支承面形式",
+        "查看材質適用環境"
+      ],
+      "specFields": [
+        "夾口直徑",
+        "支承面",
+        "材質"
+      ]
+    },
+    "products/insulation": {
+      "selection": [
+        "按主要功能區分材料",
+        "核對厚度和鋪設空間",
+        "分別查看對應檢測指標"
+      ],
+      "specFields": [
+        "主要功能",
+        "材料厚度",
+        "檢測指標"
+      ]
+    },
+    "products/sound-insulation": {
+      "selection": [
+        "確認噪音來源",
+        "比較完整構造的隔聲資料",
+        "核對單位面積重量"
+      ],
+      "specFields": [
+        "使用部位",
+        "目標隔聲量",
+        "可用厚度"
+      ]
+    },
+    "products/solar-films": {
+      "selection": [
+        "比對光譜響應曲線",
+        "核對膜厚與幅寬",
+        "查看模組相容性資料"
+      ],
+      "specFields": [
+        "模組類型",
+        "膜厚",
+        "幅寬"
+      ]
+    },
+    "products/natural-resins": {
+      "selection": [
+        "核對樹脂來源",
+        "觀察色級與形態",
+        "查看軟化點資料"
+      ],
+      "specFields": [
+        "樹脂類型",
+        "色級",
+        "軟化點"
+      ]
+    },
+    "products/mordants": {
+      "selection": [
+        "核對纖維種類",
+        "確認染料體系",
+        "比較色樣與牢度報告"
+      ],
+      "specFields": [
+        "纖維類型",
+        "染料體系",
+        "色樣要求"
+      ]
+    },
+    "products/pigments": {
+      "selection": [
+        "按載體核對相容性",
+        "比較色號與遮蓋力",
+        "確認樣板觀察光源"
+      ],
+      "specFields": [
+        "載體類型",
+        "顏色",
+        "遮蓋力"
+      ]
+    },
+    "products/printing-inks": {
+      "selection": [
+        "匹配承印材料",
+        "核對印刷方式",
+        "以打樣確認色差"
+      ],
+      "specFields": [
+        "承印材料",
+        "印刷方式",
+        "色號"
+      ]
+    },
+    "products/paint": {
+      "selection": [
+        "確認基材與使用環境",
+        "對照光澤度及色卡",
+        "確認適用的底漆"
+      ],
+      "specFields": [
+        "基材",
+        "使用環境",
+        "色號與光澤"
+      ]
+    },
+    "products/corrosion-inhibitors": {
+      "selection": [
+        "匹配基材類型",
+        "明確防護環境和期限",
+        "查閱相容性紀錄"
+      ],
+      "specFields": [
+        "基材",
+        "防護環境",
+        "防護期限"
+      ]
+    },
+    "products/lubricants": {
+      "selection": [
+        "查閱設備手冊建議的油品規格",
+        "核對黏度等級",
+        "確認包裝容量和批次"
+      ],
+      "specFields": [
+        "設備型號",
+        "黏度等級",
+        "包裝容量"
+      ]
+    },
+    "products/paraffin": {
+      "selection": [
+        "依用途核對精製程度",
+        "查看熔點範圍",
+        "確認含油量與包裝形態"
+      ],
+      "specFields": [
+        "精製程度",
+        "熔點範圍",
+        "包裝形態"
+      ]
+    },
+    "products/dust-control": {
+      "selection": [
+        "確認粉塵和地面類型",
+        "核對使用場所",
+        "查閱殘留及材料相容性說明"
+      ],
+      "specFields": [
+        "使用場所",
+        "粉塵類型",
+        "接觸材料"
+      ]
+    },
+    "products/battery-machinery": {
+      "selection": [
+        "明確電池形態和工序",
+        "確認產線週期時間",
+        "確認上下游設備的介面"
+      ],
+      "specFields": [
+        "設備工序",
+        "電池形態",
+        "產線週期時間"
+      ]
+    },
+    "products/steam-turbines": {
+      "selection": [
+        "區分背壓與凝汽用途",
+        "對照專案蒸汽條件",
+        "核對額定出力"
+      ],
+      "specFields": [
+        "用途",
+        "額定出力",
+        "配套條件"
+      ]
+    },
+    "products/gas-turbines": {
+      "selection": [
+        "確認使用平台",
+        "核對負荷曲線",
+        "評估檢修與配套條件"
+      ],
+      "specFields": [
+        "應用平台",
+        "負荷要求",
+        "配套系統"
+      ]
+    },
+    "products/wind-turbines": {
+      "selection": [
+        "對照場址風況",
+        "核對機組功率曲線",
+        "確認運輸和維護空間"
+      ],
+      "specFields": [
+        "場址條件",
+        "機組容量",
+        "運轉與維護條件"
+      ]
+    },
+    "products/water-turbines": {
+      "selection": [
+        "對照水頭與流量資料",
+        "核對運轉範圍",
+        "確認與發電機搭配的條件"
+      ],
+      "specFields": [
+        "設計水頭",
+        "流量",
+        "發電機型號"
+      ]
+    },
+    "products/electronics-machinery": {
+      "selection": [
+        "明確工序與工件尺寸",
+        "核對定位精度",
+        "確認資料介面"
+      ],
+      "specFields": [
+        "工序",
+        "工件尺寸",
+        "資料介面"
+      ]
+    },
+    "products/pumps": {
+      "selection": [
+        "說明介質性質",
+        "核對流量與揚程曲線",
+        "確認管路接頭"
+      ],
+      "specFields": [
+        "輸送介質",
+        "流量",
+        "揚程"
+      ]
+    },
+    "products/solenoid-valves": {
+      "selection": [
+        "核對介質與口徑",
+        "區分常開和常閉",
+        "確認控制電源"
+      ],
+      "specFields": [
+        "介質與口徑",
+        "開閉類型",
+        "控制電源"
+      ]
+    },
+    "products/compressors": {
+      "selection": [
+        "確認氣體組成",
+        "核對設計流量與壓比",
+        "對照負荷變化範圍"
+      ],
+      "specFields": [
+        "氣體種類",
+        "設計流量",
+        "壓比"
+      ]
+    },
+    "products/industrial-filters": {
+      "selection": [
+        "查看物料粒徑分布",
+        "按處理量選擇形式",
+        "確認濾材更換方式"
+      ],
+      "specFields": [
+        "物料類型",
+        "處理能力",
+        "過濾精度"
+      ]
+    },
+    "products/belt-fasteners": {
+      "selection": [
+        "量取帶寬和帶厚",
+        "核對帶體材質",
+        "核對適用的皮帶輪規格"
+      ],
+      "specFields": [
+        "帶寬",
+        "帶厚",
+        "帶體材質"
+      ]
+    },
+    "products/cold-rooms": {
+      "selection": [
+        "計算可用容積時扣除貨架和走道空間",
+        "明確貨物溫區",
+        "確認裝卸頻率"
+      ],
+      "specFields": [
+        "淨容積",
+        "溫區",
+        "每日周轉量"
+      ]
+    },
+    "products/electric-heating": {
+      "selection": [
+        "明確受熱對象",
+        "核對溫度控制範圍",
+        "確認結構與電源需求"
+      ],
+      "specFields": [
+        "受熱對象",
+        "控溫範圍",
+        "電源需求"
+      ]
+    },
+    "products/solar-collectors": {
+      "selection": [
+        "按熱水需求評估面積",
+        "核對場地日照",
+        "匹配儲熱設備"
+      ],
+      "specFields": [
+        "熱水需求",
+        "集熱面積",
+        "儲熱方式"
+      ]
+    },
+    "products/igniters": {
+      "selection": [
+        "按主機型號查配件",
+        "核對原廠相容清單",
+        "確認專業安裝與維護安排"
+      ],
+      "specFields": [
+        "適用主機",
+        "原廠型號",
+        "維護需求"
+      ]
+    },
+    "products/water-treatment": {
+      "selection": [
+        "比對進出水要求",
+        "估算尖峰用水量",
+        "確認設備佔地和維護空間"
+      ],
+      "specFields": [
+        "原水來源",
+        "用水量",
+        "出水要求"
+      ]
+    },
+    "products/reverse-osmosis": {
+      "selection": [
+        "查閱原水分析報告",
+        "核對產水量與回收率",
+        "確認膜元件的維護計畫"
+      ],
+      "specFields": [
+        "進水條件",
+        "產水量",
+        "回收率"
+      ]
+    },
+    "products/fuels": {
+      "selection": [
+        "依據設備文件核對燃料類別",
+        "比較計量口徑",
+        "查驗批次品質資料"
+      ],
+      "specFields": [
+        "設備用途",
+        "燃料類別",
+        "計量單位"
+      ]
+    },
+    "products/coal": {
+      "selection": [
+        "核對煤種",
+        "比較同基準下的熱值",
+        "查看灰分和硫分報告"
+      ],
+      "specFields": [
+        "煤種",
+        "熱值基準",
+        "檢驗要求"
+      ]
+    },
+    "products/electricity": {
+      "selection": [
+        "整理週期用電量",
+        "比較尖峰和離峰負載",
+        "確認計量邊界"
+      ],
+      "specFields": [
+        "用電場所",
+        "週期用電量",
+        "計量範圍"
+      ]
+    },
+    "products/mooring-buoys": {
+      "selection": [
+        "核對設計水域",
+        "查閱繫泊系統設計資料",
+        "確認檢驗及維護紀錄"
+      ],
+      "specFields": [
+        "設計水域",
+        "繫泊用途",
+        "檢驗文件"
+      ]
+    },
+    "products/weather-vanes": {
+      "selection": [
+        "按視距選擇箭體長度",
+        "確認方位標記",
+        "核對支座形式"
+      ],
+      "specFields": [
+        "觀察距離",
+        "箭體長度",
+        "支座類型"
+      ]
+    },
+    "products/biometric-scanners": {
+      "selection": [
+        "選擇辨識方式",
+        "確認終端設備與系統的相容性",
+        "查明資料留存與刪除機制"
+      ],
+      "specFields": [
+        "辨識方式",
+        "終端環境",
+        "資料保留要求"
+      ]
+    },
+    "products/plotters": {
+      "selection": [
+        "按圖幅選擇介質寬度",
+        "核對線條精度",
+        "確認檔案格式和驅動程式"
+      ],
+      "specFields": [
+        "輸出幅寬",
+        "介質類型",
+        "檔案格式"
+      ]
+    },
+    "products/measuring-tools": {
+      "selection": [
+        "根據被測部位選結構",
+        "區分量測範圍和解析度",
+        "查看校正紀錄"
+      ],
+      "specFields": [
+        "被測尺寸",
+        "量測範圍",
+        "解析度"
+      ]
+    },
+    "products/signal-lights": {
+      "selection": [
+        "按觀察距離確定尺寸",
+        "確認顏色和顯示邏輯",
+        "核對安裝環境"
+      ],
+      "specFields": [
+        "觀察距離",
+        "燈號顏色",
+        "安裝環境"
+      ]
+    },
+    "products/communication-cables": {
+      "selection": [
+        "依連線類型選擇線材",
+        "核對傳輸等級",
+        "確認接頭與敷設環境"
+      ],
+      "specFields": [
+        "連線類型",
+        "傳輸等級",
+        "佈線長度"
+      ]
+    },
+    "products/industrial-remotes": {
+      "selection": [
+        "確認受控設備型號",
+        "核對控制功能清單",
+        "查閱現場驗收要求"
+      ],
+      "specFields": [
+        "受控設備",
+        "控制功能",
+        "驗收文件"
+      ]
+    },
+    "products/static-control": {
+      "selection": [
+        "確認處理對象",
+        "核對工位覆蓋範圍",
+        "查看靜電消散測試條件"
+      ],
+      "specFields": [
+        "處理對象",
+        "工位範圍",
+        "檢測要求"
+      ]
+    },
+    "products/fire-equipment": {
+      "selection": [
+        "對照場所消防設計",
+        "核驗產品型號與證明文件",
+        "確認檢查與維護週期"
+      ],
+      "specFields": [
+        "場所類型",
+        "設計型號",
+        "檢驗文件"
+      ]
+    },
+    "products/protective-clothing": {
+      "selection": [
+        "依工作風險區分防護類型",
+        "核對對應檢測報告",
+        "確認尺寸和其他穿戴裝備的相容性"
+      ],
+      "specFields": [
+        "防護類型",
+        "服裝尺碼",
+        "檢測要求"
+      ]
+    },
+    "products/alarms": {
+      "selection": [
+        "明確探測對象",
+        "區分獨立與連網警報",
+        "查看供電與維護要求"
+      ],
+      "specFields": [
+        "探測對象",
+        "提示方式",
+        "供電條件"
+      ]
+    },
+    "products/alkaline-earth-metals": {
+      "selection": [
+        "確認所需元素的名稱和符號",
+        "對照批次檢測單中的雜質限值",
+        "核對包裝標識和安全資料表"
+      ],
+      "specFields": [
+        "元素名稱",
+        "標稱純度",
+        "材料形態"
+      ]
+    },
+    "products/rare-earth-salts": {
+      "selection": [
+        "核對鹽的化學名稱與分子式",
+        "區分無水物和水合物",
+        "確認含量按鹽還是按元素計"
+      ],
+      "specFields": [
+        "化學名稱",
+        "水合狀態",
+        "含量基準"
+      ]
+    },
+    "products/nuclear-reactor-fuel": {
+      "selection": [
+        "英文條目為 Fuel for nuclear reactors",
+        "此條目指燃料，反應爐設備另行分類",
+        "配圖是發電廠冷卻塔模型，僅供說明應用領域"
+      ],
+      "specFields": []
+    },
+    "products/motor-fuel-additives": {
+      "selection": [
+        "核對產品標示的燃料類型",
+        "查閱設備手冊中的適配說明",
+        "檢查包裝標籤和安全資料表"
+      ],
+      "specFields": [
+        "燃料類型",
+        "適用機型",
+        "包裝容量"
+      ]
+    },
+    "products/scientific-preparations": {
+      "selection": [
+        "依據實驗方法核對試劑名稱",
+        "確認分析等級與雜質限度",
+        "查看批號和檢測報告是否一致"
+      ],
+      "specFields": [
+        "試劑名稱",
+        "試劑等級",
+        "包裝規格"
+      ]
+    },
+    "products/photographic-reducers": {
+      "selection": [
+        "區分底片和相紙用途",
+        "核對適用的感光材料",
+        "查看包裝上註明的保存期限"
+      ],
+      "specFields": [
+        "感光材料",
+        "製劑形態",
+        "包裝容量"
+      ]
+    },
+    "products/unprocessed-synthetic-resins": {
+      "selection": [
+        "根據成品用途確認樹脂種類",
+        "對照牌號與材料資料表",
+        "核對顆粒、粉末或液體形態"
+      ],
+      "specFields": [
+        "樹脂種類",
+        "材料牌號",
+        "原料形態"
+      ]
+    },
+    "products/fertilizers": {
+      "selection": [
+        "結合土壤檢測結果瞭解養分需求",
+        "對比標籤上的氮磷鉀含量",
+        "區分顆粒肥與液體肥的包裝單位"
+      ],
+      "specFields": [
+        "適用作物",
+        "養分配比",
+        "淨含量"
+      ]
+    },
+    "products/flame-retardants": {
+      "selection": [
+        "確認適用的基材種類",
+        "區分表面處理與材料添加用途",
+        "核對檢測報告對應的成品與測試標準"
+      ],
+      "specFields": [
+        "基材種類",
+        "加工方式",
+        "測試標準"
+      ]
+    },
+    "products/quenching-agents": {
+      "selection": [
+        "核對工件的材料牌號",
+        "對比同一測試條件下的冷卻曲線",
+        "確認與現有熱處理設備的相容性"
+      ],
+      "specFields": [
+        "工件材料",
+        "介質類型",
+        "設備要求"
+      ]
+    },
+    "products/soldering-fluxes": {
+      "selection": [
+        "對照焊料與基材的適配範圍",
+        "區分膏狀和液態產品",
+        "核對焊後殘留物的清洗要求"
+      ],
+      "specFields": [
+        "焊料類型",
+        "製劑形態",
+        "清洗要求"
+      ]
+    },
+    "products/beer-clarifiers-preservatives": {
+      "selection": [
+        "先區分澄清與保存兩種用途",
+        "核對標籤中的成分和適用範圍",
+        "依據使用地食品標準確認適用條件"
+      ],
+      "specFields": [
+        "製劑用途",
+        "主要成分",
+        "適用標準"
+      ]
+    },
+    "products/leather-currying-preparations": {
+      "selection": [
+        "確認皮料來源與處理階段",
+        "說明成革的色澤和柔軟度要求",
+        "對照小樣的手感與顏色變化"
+      ],
+      "specFields": [
+        "皮料種類",
+        "加工階段",
+        "成革要求"
+      ]
+    },
+    "products/industrial-adhesives": {
+      "selection": [
+        "列明接合兩面的材質",
+        "區分定位時間與完全固化時間",
+        "核對接合部位的溫濕度範圍"
+      ],
+      "specFields": [
+        "接合材料",
+        "固化方式",
+        "使用環境"
+      ]
+    },
+    "products/paper-pulp": {
+      "selection": [
+        "按紙張用途比較纖維長短",
+        "查看漂白程度和白度指標",
+        "核對報價重量所依據的含水率"
+      ],
+      "specFields": [
+        "纖維來源",
+        "白度要求",
+        "交付形態"
+      ]
+    },
+    "products/hand-abrasives": {
+      "selection": [
+        "按工件材質選擇磨料",
+        "根據粗磨或精修要求比較粒度",
+        "檢查磨塊形狀能否貼合工件"
+      ],
+      "specFields": [
+        "工件材質",
+        "磨料粒度",
+        "磨具尺寸"
+      ]
+    },
+    "products/hand-operated-tools": {
+      "selection": [
+        "按常用任務列出單件工具",
+        "核對工作端尺寸和公制或英制標記",
+        "檢查套裝清單中是否包含所需規格"
+      ],
+      "specFields": [
+        "工具種類",
+        "工作端尺寸",
+        "套裝件數"
+      ]
+    },
+    "products/hand-garden-tools": {
+      "selection": [
+        "按盆口寬度選擇鏟面",
+        "比較手柄長度與握持感",
+        "查看金屬表面的防鏽處理"
+      ],
+      "specFields": [
+        "工具用途",
+        "鏟面寬度",
+        "手柄長度"
+      ]
+    },
+    "products/skinning-tools": {
+      "selection": [
+        "核對適用的皮張種類",
+        "比較工具工作面的寬度與弧度",
+        "確認手柄材質和清潔要求"
+      ],
+      "specFields": [
+        "皮張種類",
+        "工作面寬度",
+        "手柄材質"
+      ]
+    },
+    "products/harpoons": {
+      "selection": [
+        "英文條目為 Harpoons",
+        "此處收錄完整漁具的名稱",
+        "配圖展示傳統漁具的外觀"
+      ],
+      "specFields": []
+    },
+    "products/razors": {
+      "selection": [
+        "比較手動和電動款式的握持感",
+        "確認刀頭與替換零件的相容性",
+        "核對清潔方式和水洗範圍"
+      ],
+      "specFields": [
+        "刮鬍方式",
+        "刀頭類型",
+        "清潔方式"
+      ]
+    },
+    "products/hand-reamers": {
+      "selection": [
+        "根據圖紙核對成品孔徑和公差",
+        "區分通孔與盲孔",
+        "確認柄部形狀與夾持工具適配"
+      ],
+      "specFields": [
+        "成品孔徑",
+        "孔徑公差",
+        "柄部規格"
+      ]
+    },
+    "products/manual-jacks": {
+      "selection": [
+        "核對設備手冊中的載荷要求",
+        "對照最低高度與可用空間",
+        "區分頂升工具和獨立支撐裝置"
+      ],
+      "specFields": [
+        "額定載荷",
+        "最低高度",
+        "最大頂升高度"
+      ]
+    },
+    "products/tweezers": {
+      "selection": [
+        "根據物件形狀選尖頭或平頭",
+        "檢查閉合時兩端的對齊程度",
+        "核對材質及防靜電要求"
+      ],
+      "specFields": [
+        "尖端形狀",
+        "鑷身長度",
+        "材質要求"
+      ]
+    },
+    "products/scissors": {
+      "selection": [
+        "按裁剪材料選擇刃型",
+        "對比剪刃長度和整剪長度",
+        "確認指圈大小和慣用手方向"
+      ],
+      "specFields": [
+        "裁剪材料",
+        "剪刃長度",
+        "手柄款式"
+      ]
+    },
+    "products/side-arms": {
+      "selection": [
+        "英文條目為 Side arms, other than firearms",
+        "該名稱明確排除火器",
+        "配圖僅展示歷史藏品的外觀"
+      ],
+      "specFields": []
+    },
+    "products/table-cutlery": {
+      "selection": [
+        "確認每套餐具的件數和組合",
+        "比較單件長度與握柄重量",
+        "查看材質和洗碗機適用說明"
+      ],
+      "specFields": [
+        "用餐人數",
+        "套裝組合",
+        "餐具材質"
+      ]
+    },
+    "products/knife-handles": {
+      "selection": [
+        "確認對應的刀具型號",
+        "比較握柄輪廓與手掌貼合度",
+        "查看表面處理和日常清潔要求"
+      ],
+      "specFields": [
+        "適配型號",
+        "握柄材質",
+        "握柄長度"
+      ]
+    },
+    "services/hydraulic-fracturing": {
+      "selection": [
+        "說明井場位置及現有資料",
+        "列明現場配套與分工",
+        "確認作業記錄和驗收要求"
+      ],
+      "specFields": [
+        "作業區域",
+        "井段概況",
+        "配套條件"
+      ]
+    },
+    "services/chip-equipment-maintenance": {
+      "selection": [
+        "標明異常所在的工序",
+        "整理警報紀錄與維護歷程",
+        "約定停機時段與復機檢查項目"
+      ],
+      "specFields": [
+        "設備型號",
+        "異常現象",
+        "維護範圍"
+      ]
+    },
+    "services/power-installation": {
+      "selection": [
+        "列出現有設備與待裝機組",
+        "說明機房空間和進場條件",
+        "確認安裝、試運轉與驗收的分工"
+      ],
+      "specFields": [
+        "機組類型",
+        "額定功率",
+        "安裝場地"
+      ]
+    },
+    "services/electronics-repair": {
+      "selection": [
+        "記錄故障出現的條件",
+        "列出隨設備送修的配件",
+        "約定檢測後如何確認更換零件"
+      ],
+      "specFields": [
+        "品牌型號",
+        "故障表現",
+        "維修紀錄"
+      ]
+    },
+    "services/vehicle-maintenance": {
+      "selection": [
+        "說明用途與使用環境",
+        "列出近期保養項目和異常狀況",
+        "確認停用安排與交接地點"
+      ],
+      "specFields": [
+        "運輸工具類型",
+        "使用情況",
+        "檢修項目"
+      ]
+    },
+    "services/land-vehicle-repair": {
+      "selection": [
+        "說明車型與行駛里程",
+        "記錄異常聲響或故障提示",
+        "核對更換零件清單與交車檢查項目"
+      ],
+      "specFields": [
+        "車輛型號",
+        "目前里程",
+        "保養需求"
+      ]
+    },
+    "services/aircraft-maintenance": {
+      "selection": [
+        "列出機型與運作概況",
+        "核對待辦工單及技術文件",
+        "確認維修單位的資格與放行分工"
+      ],
+      "specFields": [
+        "機型",
+        "檢查範圍",
+        "停場安排"
+      ]
+    },
+    "services/camera-repair": {
+      "selection": [
+        "說明拍攝條件和故障頻率",
+        "準備能反映問題的樣片",
+        "記錄送修部件和外觀狀態"
+      ],
+      "specFields": [
+        "器材型號",
+        "成像問題",
+        "隨附部件"
+      ]
+    },
+    "services/watch-repair": {
+      "selection": [
+        "區分機械或石英機芯",
+        "記錄走時偏差與使用情況",
+        "確認是否保留更換下來的零件"
+      ],
+      "specFields": [
+        "鐘錶類型",
+        "異常情況",
+        "保留要求"
+      ]
+    },
+    "services/phone-repair": {
+      "selection": [
+        "說明故障前後的使用情況",
+        "確認資料備份與隱私保護安排",
+        "約定零件選用和取機檢查項目"
+      ],
+      "specFields": [
+        "手機型號",
+        "故障部位",
+        "配件偏好"
+      ]
+    },
+    "services/laser-processing": {
+      "selection": [
+        "標明加工面與定位基準",
+        "核對圖面比例與尺寸單位",
+        "約定邊緣效果和樣件確認方式"
+      ],
+      "specFields": [
+        "材質厚度",
+        "加工方式",
+        "尺寸公差"
+      ]
+    },
+    "services/metal-casting": {
+      "selection": [
+        "說明鑄件用途與材料牌號",
+        "標示關鍵尺寸和加工餘量",
+        "確認樣件檢驗與批次要求"
+      ],
+      "specFields": [
+        "合金牌號",
+        "單件尺寸",
+        "批量"
+      ]
+    },
+    "services/fabric-treatment": {
+      "selection": [
+        "說明纖維成分與已有整理工藝",
+        "確認處理後手感及顏色要求",
+        "約定測試依據與洗滌條件"
+      ],
+      "specFields": [
+        "織物成分",
+        "目標性能",
+        "處理數量"
+      ]
+    },
+    "services/woodworking": {
+      "selection": [
+        "核對成品與安裝空間尺寸",
+        "選擇木種、紋理和表面效果",
+        "明確連接方式和五金配件"
+      ],
+      "specFields": [
+        "木材種類",
+        "成品尺寸",
+        "表面處理"
+      ]
+    },
+    "services/paper-processing": {
+      "selection": [
+        "說明原紙克重和幅寬",
+        "標示裁切方向與摺線位置",
+        "確認成品包裝和計數方式"
+      ],
+      "specFields": [
+        "紙張規格",
+        "加工工序",
+        "成品數量"
+      ]
+    },
+    "services/glass-blowing": {
+      "selection": [
+        "標明口徑、器高和容量",
+        "選擇透明度與顏色",
+        "約定手工成形允許的差異"
+      ],
+      "specFields": [
+        "器形",
+        "目標容量",
+        "色澤要求"
+      ]
+    },
+    "services/ceramics": {
+      "selection": [
+        "提供器形尺寸或參考樣品",
+        "確認釉面質感與裝飾位置",
+        "約定燒成後尺寸及色差範圍"
+      ],
+      "specFields": [
+        "坯料",
+        "成品尺寸",
+        "釉面效果"
+      ]
+    },
+    "services/oil-processing": {
+      "selection": [
+        "說明原料來源與批次",
+        "明確成品用途與加工方式",
+        "確認包裝及副產物交接安排"
+      ],
+      "specFields": [
+        "油料品種",
+        "原料重量",
+        "成品要求"
+      ]
+    },
+    "services/garment-making": {
+      "selection": [
+        "核對紙樣與尺碼表",
+        "列出面輔料和縫製細節",
+        "確認樣衣修改與量產成品的驗收方式"
+      ],
+      "specFields": [
+        "服裝款式",
+        "尺碼分布",
+        "製作數量"
+      ]
+    },
+    "services/printing": {
+      "selection": [
+        "核對檔案頁數與出血尺寸",
+        "選定用紙、色彩和裝訂方式",
+        "確認打樣及校稿流程"
+      ],
+      "specFields": [
+        "成品開本",
+        "紙張類型",
+        "印量"
+      ]
+    },
+    "services/recycling": {
+      "selection": [
+        "列明材料種類與混雜情況",
+        "確認接收範圍與交接條件",
+        "約定稱重和回收憑證要求"
+      ],
+      "specFields": [
+        "材料種類",
+        "預計重量",
+        "交接區域"
+      ]
+    },
+    "services/air-purification": {
+      "selection": [
+        "說明空間體積和通風現狀",
+        "列出關注的污染物",
+        "確認檢測位置與成效評估方式"
+      ],
+      "specFields": [
+        "場所類型",
+        "使用面積",
+        "淨化目標"
+      ]
+    },
+    "services/water-treatment": {
+      "selection": [
+        "說明原水來源與已有檢測結果",
+        "列明用水量和尖峰變化",
+        "確認出水指標與取樣方式"
+      ],
+      "specFields": [
+        "水源類型",
+        "處理水量",
+        "出水用途"
+      ]
+    },
+    "services/energy-production": {
+      "selection": [
+        "說明資源條件和可用場地",
+        "整理負荷變化和用能時段",
+        "明確能源使用方式與計量範圍"
+      ],
+      "specFields": [
+        "能源類型",
+        "場地條件",
+        "用能規模"
+      ]
+    },
+    "services/drone-survey": {
+      "selection": [
+        "標示測區邊界與地形特點",
+        "確認場地進出與飛行許可安排",
+        "約定解析度、座標系統及成果格式"
+      ],
+      "specFields": [
+        "測區面積",
+        "測量類型",
+        "成果格式"
+      ]
+    },
+    "services/product-testing": {
+      "selection": [
+        "說明樣品版本和使用環境",
+        "列出測試項目與判定依據",
+        "確認原始紀錄及報告格式"
+      ],
+      "specFields": [
+        "樣品類型",
+        "測試指標",
+        "樣品數量"
+      ]
+    },
+    "services/prototyping": {
+      "selection": [
+        "選定本輪要驗證的問題",
+        "標示尺寸、介面和活動零件",
+        "確定模型精度與修改方式"
+      ],
+      "specFields": [
+        "產品用途",
+        "驗證目標",
+        "原型形式"
+      ]
+    },
+    "services/architecture": {
+      "selection": [
+        "整理場地資料與現狀圖",
+        "列明空間功能與面積需求",
+        "確認設計階段與圖面細節"
+      ],
+      "specFields": [
+        "專案類型",
+        "建築面積",
+        "設計階段"
+      ]
+    },
+    "services/fashion-design": {
+      "selection": [
+        "說明穿著人群與季節",
+        "選取廓形、色彩和面料參考",
+        "確認款式圖與工藝說明範圍"
+      ],
+      "specFields": [
+        "服裝品類",
+        "風格方向",
+        "系列款數"
+      ]
+    },
+    "services/art-appraisal": {
+      "selection": [
+        "整理作品尺寸、材質與細節照片",
+        "整理來源與轉手紀錄",
+        "確認實物查驗方式與意見用途"
+      ],
+      "specFields": [
+        "作品類別",
+        "現有資料",
+        "鑑定目的"
+      ]
+    },
+    "services/graphic-design": {
+      "selection": [
+        "確認目標受眾及刊登場合",
+        "整理文案與獲授權的素材",
+        "確認尺寸、色彩模式和原始檔需求"
+      ],
+      "specFields": [
+        "設計用途",
+        "畫面尺寸",
+        "檔案格式"
+      ]
+    },
+    "services/meeting-rooms": {
+      "selection": [
+        "確認日期、時段和布場時間",
+        "選擇座位佈局和容納人數",
+        "確認投影、音響和視訊會議需求"
+      ],
+      "specFields": [
+        "會議時段",
+        "參會人數",
+        "設備需求"
+      ]
+    },
+    "services/childcare": {
+      "selection": [
+        "詢問收托年齡與條件",
+        "瞭解作息、餐食和活動空間",
+        "確認機構資格與接送流程"
+      ],
+      "specFields": [
+        "年齡段",
+        "托育時段",
+        "所在區域"
+      ]
+    },
+    "services/pet-boarding": {
+      "selection": [
+        "說明動物種類、體型和習性",
+        "核對寄宿條件與健康紀錄要求",
+        "約定日常餵養和異常聯絡方式"
+      ],
+      "specFields": [
+        "動物類型",
+        "寄養日期",
+        "照料需求"
+      ]
+    },
+    "services/office-furniture-rental": {
+      "selection": [
+        "測量可用空間和搬運通道",
+        "列出家具規格與數量",
+        "確認配送、安裝與退租安排"
+      ],
+      "specFields": [
+        "家具種類",
+        "座位數量",
+        "租用時段"
+      ]
+    },
+    "services/nursing": {
+      "selection": [
+        "區分日常照護與專業護理需求",
+        "確認服務地點和時段",
+        "核實人員資格與交接方式"
+      ],
+      "specFields": [
+        "照護環境",
+        "護理類別",
+        "所需時段"
+      ]
+    },
+    "services/medical-information": {
+      "selection": [
+        "明確想瞭解的主題",
+        "說明需要的資料形式",
+        "核對資料來源與更新日期"
+      ],
+      "specFields": [
+        "資訊主題",
+        "適用地區",
+        "閱讀偏好"
+      ]
+    },
+    "services/beauty": {
+      "selection": [
+        "說明希望瞭解的護理類別",
+        "瞭解使用產品和服務步驟",
+        "確認服務範圍與人員資格"
+      ],
+      "specFields": [
+        "護理部位",
+        "服務偏好",
+        "預約時段"
+      ]
+    },
+    "services/veterinary-information": {
+      "selection": [
+        "說明動物種類與年齡段",
+        "區分日常養護和就診資訊",
+        "查看資訊來源及適用範圍"
+      ],
+      "specFields": [
+        "動物種類",
+        "諮詢主題",
+        "資料形式"
+      ]
+    },
+    "services/gardening-information": {
+      "selection": [
+        "確定植物名稱或品類",
+        "說明地區、季節與光照",
+        "選擇種植圖解或養護日曆"
+      ],
+      "specFields": [
+        "植物品類",
+        "生長環境",
+        "資料主題"
+      ]
+    },
+    "services/garden-consulting": {
+      "selection": [
+        "整理場地尺寸和朝向",
+        "說明現有植物與改善目標",
+        "考慮日常維護時間和用水條件"
+      ],
+      "specFields": [
+        "場地類型",
+        "日照情況",
+        "改造目標"
+      ]
+    },
+    "services/eyewear": {
+      "selection": [
+        "列出日常使用情境",
+        "確認驗光資料與試戴安排",
+        "瞭解鏡架尺寸和取鏡調校方式"
+      ],
+      "specFields": [
+        "使用情境",
+        "鏡架偏好",
+        "鏡片需求"
+      ]
+    },
+    "services/security-monitoring": {
+      "selection": [
+        "確定授權管理的區域",
+        "確認值班時段與警報通知方式",
+        "約定紀錄保存方式與存取權限"
+      ],
+      "specFields": [
+        "場所類型",
+        "監控範圍",
+        "值班時段"
+      ]
+    },
+    "services/security-consulting": {
+      "selection": [
+        "說明場所用途和人流規模",
+        "確認諮詢重點與責任分工",
+        "確認現場溝通及方案形式"
+      ],
+      "specFields": [
+        "適用情境",
+        "人員規模",
+        "諮詢重點"
+      ]
+    },
+    "services/companionship": {
+      "selection": [
+        "選定聊天、散步或文化活動",
+        "溝通時間和公共活動地點",
+        "事先約定互動邊界與變更方式"
+      ],
+      "specFields": [
+        "活動偏好",
+        "所在區域",
+        "可用時段"
+      ]
+    },
+    "services/personal-styling": {
+      "selection": [
+        "說明場合與著裝要求",
+        "挑選希望保留的單品",
+        "確認配色、舒適度和搭配套數"
+      ],
+      "specFields": [
+        "穿著場合",
+        "風格偏好",
+        "已有單品"
+      ]
+    },
+    "services/funeral": {
+      "selection": [
+        "溝通希望遵循的習俗",
+        "確認儀式地點和參加人數",
+        "逐項核對流程與現場分工"
+      ],
+      "specFields": [
+        "儀式形式",
+        "意向地區",
+        "參加人數"
+      ]
+    },
+    "services/online-matching": {
+      "selection": [
+        "明確交友目的與興趣方向",
+        "瞭解個人資料的顯示範圍",
+        "查看隱私設定與封鎖方式"
+      ],
+      "specFields": [
+        "交友目的",
+        "興趣方向",
+        "互動偏好"
+      ]
+    },
+    "services/domain-rental": {
+      "selection": [
+        "列出想租用的網域名稱或偏好的後綴",
+        "確認使用範圍與解析權限",
+        "核對續租和到期交接條件"
+      ],
+      "specFields": [
+        "網域名稱偏好",
+        "使用情境",
+        "意向租期"
+      ]
+    },
+    "services/software-licensing": {
+      "selection": [
+        "標明軟體名稱與版本",
+        "列出使用者或使用單位及部署環境",
+        "確認授權範圍與續期需求"
+      ],
+      "specFields": [
+        "軟體版本",
+        "使用規模",
+        "授權用途"
+      ]
+    },
+    "services/ip-licensing": {
+      "selection": [
+        "梳理權利對象與權屬資料",
+        "列明使用地域和適用產品",
+        "確認授權方式與期限"
+      ],
+      "specFields": [
+        "權利類別",
+        "使用範圍",
+        "授權方式"
+      ]
+    },
+    "services/copyright-management": {
+      "selection": [
+        "建立作品清單與版本紀錄",
+        "彙整現有授權及到期日",
+        "確認使用管道與追蹤範圍"
+      ],
+      "specFields": [
+        "作品類型",
+        "作品數量",
+        "管理需求"
+      ]
+    },
+    "projects/audit": {
+      "typicalWindow": "通常 1–3 週",
+      "deliverables": [
+        "審查約定的頁面、原始碼與線上表現",
+        "整理體驗、內容和技術問題",
+        "召開檢討會議，依優先順序提出建議"
+      ],
+      "prepare": "待審頁面、關鍵流程與已知問題",
+      "quote": "確認範圍後提供書面報價",
+      "exclusions": "未另以書面約定的實作、外部測試、差旅及付費工具。"
+    },
+    "projects/sprint": {
+      "typicalWindow": "通常 4–10 週",
+      "deliverables": [
+        "確定改動範圍和驗收條件",
+        "在指定環境中完成設計、實作與審核",
+        "提交品質檢查結果和交付紀錄"
+      ],
+      "prepare": "目標成果、現有環境與驗收條件",
+      "quote": "確認範圍後提供書面報價",
+      "exclusions": "新產品領域、持續營運、授權費、資料移轉及約定範圍外的支援。"
+    },
+    "projects/ongoing": {
+      "typicalWindow": "按月合作，初期通常為 3 個月",
+      "deliverables": [
+        "每月約定團隊投入的工時與任務順序",
+        "逐步完成設計、實作與驗證",
+        "定期檢討成果並支援版本發布"
+      ],
+      "prepare": "近期任務、發布頻率與協作方式",
+      "quote": "確認範圍後提供書面報價",
+      "exclusions": "未用工時遞延、供應商費用、全天候支援、硬體、差旅及計畫外的大型專案。"
+    }
+  }
+}

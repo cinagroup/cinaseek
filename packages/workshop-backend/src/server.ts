@@ -37,6 +37,7 @@ import {
 import { handleAccessLoginRequest, handleAccessSessionRequest } from "./access-http.js";
 import { chatModels, type TokenModelEnv, type TokenSession } from "./token-models.js";
 import { handleTokenRequest, tokenPrincipal } from "./token-http.js";
+import { handleShopRequest, type ShopEnv } from "./shop-http.js";
 import { resolveUiFeatureFlags } from "./feature-flags";
 import { serveSiteLogo, SITE_LOGO_PATH } from "./site-logo.js";
 import { createWorkshopLogger } from "./observability";
@@ -146,7 +147,7 @@ export { OverseerDurableObject, GatekeeperLoopback, GatekeeperHookLoopback,
 export { ExternalMessageGateway };
 
 // Declare optional environment variables here since they may be omitted from wrangler.jsonc.
-type Env = Cloudflare.Env & TokenModelEnv & {
+type Env = Cloudflare.Env & ShopEnv & TokenModelEnv & {
   // Set these if using Cloudflare Access for authentication, otherwise username/password is used.
   CF_ACCESS_AUD?: string,  // audience
   CF_ACCESS_ISS?: string,  // team URL, i.e. https://<team>.cloudflareaccess.com
@@ -974,6 +975,11 @@ export default {
     if (url.pathname === "/api/token" || url.pathname.startsWith("/api/token/")) {
       return handleTokenRequest(req, env, email =>
         ctx.exports.UserDurableObject.getByName(email).admitTokenRequest());
+    }
+
+    if (url.pathname === "/api/shop" || url.pathname.startsWith("/api/shop/")) {
+      return handleShopRequest(req, env, (email, image) =>
+        ctx.exports.UserDurableObject.getByName(email).admitShopRead(image));
     }
 
     if (url.pathname === "/api/session") {

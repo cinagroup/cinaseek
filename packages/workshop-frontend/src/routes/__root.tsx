@@ -17,6 +17,7 @@ import { beginAccessLogin, currentReturnTo } from '../accessSession'
 import { AccessLoginComplete } from '../components/AccessLoginModal'
 import { useTranslation } from '../i18n'
 import { isPublicTokenPath } from '../features/cinatoken/navigation'
+import { isPublicShopPath, shopEnabled } from '../features/shop/navigation'
 
 export const Route = createRootRoute({
   component: RootComponent,
@@ -40,7 +41,7 @@ function RootComponent() {
   // native — sidebar and all — instead of floating on a bare page.
   const standalone = isTrustPage || (!CF_ACCESS_MODE && (isSignup || (isBlueprint && !isAuthenticated)))
   const publicGuestShell = CF_ACCESS_MODE && !isAuthenticated &&
-    (pathname === '/' || isPublicTokenPath(pathname))
+    (pathname === '/' || isPublicTokenPath(pathname) || (shopEnabled && isPublicShopPath(pathname)))
   const accessLoginComplete = CF_ACCESS_MODE && pathname === '/auth/complete'
 
   // The workspace editor renders fullscreen (no app chrome). /gadget/ is the legacy URL, kept

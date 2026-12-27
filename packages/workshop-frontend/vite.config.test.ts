@@ -1,5 +1,9 @@
 import type { ConfigEnv, UserConfig, UserConfigExport } from 'vite'
 import { describe, expect, it, vi } from 'vitest'
+import { mkdtempSync, writeFileSync, copyFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { shopContent } from './shopContent'
 
 vi.mock('vite', async (importOriginal) => {
   const actual = await importOriginal<typeof import('vite')>()
@@ -20,6 +24,21 @@ async function resolveConfig(value: UserConfigExport): Promise<UserConfig> {
   return await value(env)
 }
 
+describe('Shop content packaging', () => {
+  it('does not need a snapshot when disabled and verifies the whole pinned release when enabled', () => {
+    expect(() => shopContent(false, 'not-present')).not.toThrow()
+    expect(() => shopContent(true, 'shop-content')).not.toThrow()
+    const dir = mkdtempSync(join(tmpdir(), 'seek-catalog-'))
+    try {
+      copyFileSync('shop-content/manifest.json', join(dir, 'manifest.json'))
+      writeFileSync(join(dir, 'index.json'), '{}')
+      expect(() => shopContent(true, dir)).toThrow(/checksum mismatch/)
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
+})
+
 describe('Vite development proxy', () => {
   it('uses loaded environment values for the proxy and source maps', async () => {
     const resolved = await resolveConfig(config)
@@ -28,6 +47,7 @@ describe('Vite development proxy', () => {
       '/api/session': 'http://backend.from-env.test:9999',
       '/api/token/': 'http://backend.from-env.test:9999',
       '/token-catalog/': 'http://backend.from-env.test:9999',
+      '/api/shop/': 'http://backend.from-env.test:9999',
       '/api/client-errors': 'http://backend.from-env.test:9999',
       '/api/site-logo': 'http://backend.from-env.test:9999',
     })

@@ -4,6 +4,14 @@ interface ImportMetaEnv {
   readonly VITE_CINATOKEN_ENABLED?: string;
   readonly VITE_CINATOKEN_STAGING_ORIGIN?: string;
   readonly VITE_CINATOKEN_ACCOUNT_ENABLED?: string;
+  // Content address of the packaged Shop snapshot, empty for instances without Shop.
+  readonly SHOP_LOCALES: Readonly<Record<'en' | 'zh-TW', string>>;
+  readonly SHOP_REVISION: string;
+  readonly VITE_SHOP_PRODUCTS_ENABLED?: string;
+  readonly VITE_SHOP_BUYER_ENABLED?: string;
+  readonly VITE_SHOP_STORE_LINKS?: string;
+  readonly SHOP_INTEGRITY: Readonly<Record<string, string>>;
+
   // Override the local backend host used by Vite dev, e.g. "localhost:9000".
   readonly VITE_BACKEND_HOST?: string;
 

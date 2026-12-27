@@ -54,8 +54,9 @@ function persistLocale(locale: SupportedLocale): void {
   } catch {}
 
   const attributes = ['Path=/', 'Max-Age=31536000', 'SameSite=Lax']
-  if (window.location.hostname === 'cinaseek.ai' || window.location.hostname.endsWith('.cinaseek.ai')) {
-    attributes.push('Domain=.cinaseek.ai')
+  const host = window.location.hostname
+  for (const domain of ['cinaseek.si', 'cinaseek.ai']) {
+    if (host === domain || host.endsWith('.' + domain)) attributes.push('Domain=.' + domain)
   }
   if (window.location.protocol === 'https:') attributes.push('Secure')
   document.cookie = `${LOCALE_COOKIE_NAME}=${encodeURIComponent(locale)}; ${attributes.join('; ')}`

@@ -24,6 +24,22 @@ async function route(env: Env, path: string): Promise<string> {
 }
 
 describe('router fetch', () => {
+  it('keeps the path and query on an alias before serving assets, catalogs or API calls', async () => {
+    const env = makeEnv({
+      ASSETS: stubFetcher('assets'),
+      PUBLIC_BASE_URL: 'https://example.com',
+      REDIRECT_HOSTS: 'old.example.com,other.example.com',
+    });
+    for (const path of ['/shop/guides?q=001', '/token', '/token-catalog/v1/models', '/api/session']) {
+      const request = new Request('https://other.example.com' + path);
+      const response = await router.fetch(request, env, {} as ExecutionContext);
+      expect(response.status).toBe(308);
+      expect(response.headers.get('location')).toBe('https://example.com' + path);
+    }
+    expect(await route(env, '/shop')).toBe('assets');
+    expect(await route(env, '/api/session')).toBe('backend');
+  });
+
   it('routes the Access login trigger, /api, and screenshot prefixes to the backend', async () => {
     const env = makeEnv({ ASSETS: stubFetcher('assets') });
     expect(await route(env, '/auth/login?returnTo=%2F')).toBe('backend');
