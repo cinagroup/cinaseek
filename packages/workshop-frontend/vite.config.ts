@@ -82,6 +82,8 @@ export default defineConfig(({ mode }) => {
       proxy: {
         '/auth/login': `http://${backendHost}`,
         '/api/session': `http://${backendHost}`,
+        '/token-catalog/': `http://${backendHost}`,
+        '/api/token/': `http://${backendHost}`,
         '/api/client-errors': `http://${backendHost}`,
         '/blueprint-screenshot': `http://${backendHost}`,
         '/api/site-logo': `http://${backendHost}`,

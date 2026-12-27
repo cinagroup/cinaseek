@@ -26,6 +26,8 @@ describe('Vite development proxy', () => {
     expect(resolved.server?.proxy).toMatchObject({
       '/auth/login': 'http://backend.from-env.test:9999',
       '/api/session': 'http://backend.from-env.test:9999',
+      '/api/token/': 'http://backend.from-env.test:9999',
+      '/token-catalog/': 'http://backend.from-env.test:9999',
       '/api/client-errors': 'http://backend.from-env.test:9999',
       '/api/site-logo': 'http://backend.from-env.test:9999',
     })

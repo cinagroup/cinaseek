@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { useNavigate } from '@tanstack/react-router'
 import {
   Blueprint,
+  Cpu,
   MagnifyingGlass,
   Plus,
   SquaresFour,
@@ -13,6 +14,7 @@ import { FormatGlyph } from '../format/FormatVisuals'
 import { createFromFormat } from '../format/useOutputFormats'
 import { isImeComposing } from '../../keyboardEvent'
 import { useTranslation } from '../../i18n'
+import { tokenEnabled, tokenLinks } from '../../features/cinatoken/navigation'
 
 // A ⌘K command palette: jump to a workspace or a primary destination. Because it's keyboard-driven
 // and opened many times a day, it deliberately has *no* open/close animation (instant feels faster
@@ -257,6 +259,12 @@ export default function CommandPalette({
         icon: <Blueprint size={15} />,
         run: () => navigate({ to: '/explore' }),
       },
+      ...(tokenEnabled ? tokenLinks.map(({ to, label }) => ({
+        id: `nav-${to}`,
+        label: t(label),
+        icon: <Cpu size={15} />,
+        run: () => navigate({ to }),
+      })) : []),
     ]
 
     const wsBase: Command[] = gadgets

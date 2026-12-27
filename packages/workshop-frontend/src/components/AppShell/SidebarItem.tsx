@@ -90,6 +90,7 @@ export default function SidebarItem({
   return (
     <Link
       {...linkProps}
+      activeOptions={{ exact: !matchPrefix, includeSearch: false }}
       title={collapsed ? label : undefined}
       className={className}
     >

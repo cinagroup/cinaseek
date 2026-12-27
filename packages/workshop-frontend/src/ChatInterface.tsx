@@ -1,3 +1,7 @@
+import { RequestCharge } from "./features/cinatoken/RequestCharge";
+import { isTokenModel } from "@gadgets/workshop-shared/cinatoken";
+import { tokenAccountEnabled } from "./features/cinatoken/navigation";
+import { useCurrentModels } from "./features/cinatoken/useCurrentModels";
 import { logRpcFailure } from "./rpcErrors";
 import {
   Fragment,
@@ -2725,10 +2729,15 @@ function ChatInterface({
   const [processingConnections, setProcessingConnections] = useState<Set<string>>(
     new Set(),
   );
-  const [availableModels, setAvailableModels] = useState<AiChatAuthorInfo[]>(
+  const [initialModels, setAvailableModels] = useState<AiChatAuthorInfo[]>(
     [],
   );
-  const [selectedModel, setSelectedModel] = useState<string | null>(null);
+  const [selection, setSelectedModel] = useState<string | null>(null);
+  const paidSelection = useRef<{ chat: number | null; id: string } | null>(null);
+  const { models: availableModels, selectedModel } = useCurrentModels(overseer, initialModels, selection, () => {
+    paidSelection.current = null;
+    setSelectedModel(null);
+  });
   const [sidebarActiveTab, setSidebarActiveTab] = useState<
     "chat" | "connections"
   >("chat");
@@ -3269,26 +3278,18 @@ function ChatInterface({
     }
   }, [currentChatMetadata?.title]);
 
+  // Paid selections do not propagate from another participant or a restored transcript.
   // Update selected model when switching chats
   useEffect(() => {
     if (selectedChatId === null) {
-      setSelectedModel(getStoredSelectedModel(availableModels));
+      setSelectedModel(getStoredSelectedModel(initialModels));
     } else {
-      // For existing threads:
-      // 1. If an AI agent is currently active, use that agent's model
-      if (activeAgent) {
-        setSelectedModel(activeAgent.id);
-      } else {
-        // 2. Otherwise, derive the model from the most recent agent message or agent error.
-        setSelectedModel(
-          fallbackToStoredModelSelection(
-            inferSelectedModelFromMessages(currentMessages),
-            availableModels,
-          ),
-        );
-      }
+      const model = activeAgent?.id ?? fallbackToStoredModelSelection(
+        inferSelectedModelFromMessages(currentMessages), initialModels);
+      const paid = paidSelection.current;
+      setSelectedModel(isTokenModel(model) && (paid?.chat !== selectedChatId || paid.id !== model) ? null : model);
     }
-  }, [selectedChatId, availableModels, currentMessages, activeAgent]);
+  }, [selectedChatId, initialModels, currentMessages, activeAgent]);
 
   // Keep the ref in sync with selectedChatId state
   useEffect(() => {
@@ -3726,8 +3727,9 @@ function ChatInterface({
           // This is safe because subscription will catch any new activity
           const [chats, models] = await Promise.all([
             overseer.listChats(),
-            overseer.listModels(),
+            overseer.listModels(tokenAccountEnabled),
           ]);
+          if (!isMounted) return;
 
           chats.forEach((chat) => {
             cacheRef.current.chats.set(chat.id, chat);
@@ -3969,6 +3971,7 @@ function ChatInterface({
 
   // Handle model change
   const handleModelChange = (modelId: string | null) => {
+    paidSelection.current = modelId && isTokenModel(modelId) ? {chat: selectedChatId, id: modelId} : null;
     setSelectedModel(modelId);
     persistSelectedModel(modelId);
   };
@@ -5778,6 +5781,9 @@ function ChatInterface({
                             return (
                           <div className="min-w-0 w-full max-w-[860px] space-y-2">
                             <div className="group/agentMessage relative space-y-1.5">
+                              {tokenAccountEnabled && msg.tokenGenerationId && (
+                                <RequestCharge key={msg.tokenGenerationId} generation={msg.tokenGenerationId} />
+                              )}
                               {showReasoning && (
                                 <ThinkingTraceRow reasoning={msg.reasoning!} />
                               )}

@@ -435,12 +435,12 @@ export interface AuthenticatedApi extends RpcTarget {
   hasPasswordLogin(): Promise<boolean>;
 
   /**
-   * List the user's configured AI models.
+   * List configured models. Only interactive chat should request optional, explicitly paid CinaToken models.
    *
    * Note that the list returned here could be different from a particular gadget's Overseer,
    * especially if the gadget is owned by someone else.
    */
-  listModels(): Promise<AiChatAuthorInfo[]>;
+  listModels(includeCinaToken?: boolean): Promise<AiChatAuthorInfo[]>;
 
   /**
    * Adds a new model to the user's configured set. The ID must be unique among the user's
@@ -2147,10 +2147,10 @@ export interface Overseer extends RpcTarget {
   listChats(): Promise<AiChatMetadata[]>;
 
   /**
-   * List available models. The first listed model should be the default, unless the user has
-   * chosen something else.
+   * List available models. Only interactive chat may opt into the paid CinaToken list.
+   * Never auto-select a delegated model.
    */
-  listModels(): Promise<AiChatAuthorInfo[]>;
+  listModels(includeCinaToken?: boolean): Promise<AiChatAuthorInfo[]>;
 
   /**
    * Fetch one page of messages in the chat history for the given chat thread. If `beforeSequence`
@@ -2837,6 +2837,8 @@ export type AiChatMessage = {
 } & AiChatMessageBody;
 
 export type AiChatMessageBody = {
+  /** Gateway request reference for a paid interactive model step. No costs are inferred from tokens. */
+  tokenGenerationId?: string;
   /** A regular chat message. */
   type: "message";
   message: string;

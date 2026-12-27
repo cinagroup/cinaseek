@@ -725,3 +725,91 @@ test("adds AI Gateway vars without serializing the API token", () => {
   assert.equal(vars.CF_AI_GATEWAY_WAI_DIRECT, "");
   assert.equal(vars.CF_AI_GATEWAY_API_TOKEN, undefined);
 });
+
+test("CinaToken public catalog is opt-in and scoped to the exact target", () => {
+  const base = { root: ROOT, stateDir: join(ROOT, ".wrangler", "test-config-does-not-exist"), domain: "seek.example" };
+  const live = createInstanceConfigs({...base, tokenDomain: "SEEK.example."});
+  assert.equal(live.tokenEnabled, true);
+  assert.equal(live.configs.router.vars.CINATOKEN_CATALOG_ORIGIN, "https://seek.example");
+  for (const tokenDomain of [undefined, "", "other.seek.example"]) {
+    const other = createInstanceConfigs({...base, tokenDomain});
+    assert.equal(other.tokenEnabled, false);
+    assert.equal(other.configs.router.vars?.CINATOKEN_CATALOG_ORIGIN, undefined);
+  }
+  assert.throws(() => createInstanceConfigs({...base, tokenDomain: "*.example"}));
+});
+
+test("CinaToken accounts require an exact instance, Access and one server-only transport", () => {
+  const base = { root: ROOT, stateDir: join(ROOT, ".wrangler", "test-config-does-not-exist"), domain: "seek.example",
+    tokenDomain: "seek.example", tokenAdminService: "cinatoken-admin-test",
+    accessIssuer: "https://team.cloudflareaccess.com", accessAudience: "aud" };
+  const live = createInstanceConfigs(base);
+  assert.equal(live.tokenAccountEnabled, true);
+  assert.deepEqual(live.configs["workshop-backend"].services.find(s => s.binding === "CINATOKEN_ADMIN"),
+    { binding: "CINATOKEN_ADMIN", service: "cinatoken-admin-test" });
+  assert.equal(JSON.stringify(live.configs).includes("CINASEEK_SERVICE_SECRET"), false);
+  const other = createInstanceConfigs({...base, domain: "other.seek.example"});
+  assert.equal(other.tokenAccountEnabled, false);
+  assert.equal(other.configs["workshop-backend"].services.some(s => s.binding === "CINATOKEN_ADMIN"), false);
+  const https = { ...base, tokenAdminService: undefined, tokenAdminHttps: "https://token.cinaseek.si" };
+  assert.equal(createInstanceConfigs(https).configs["workshop-backend"].vars.CINATOKEN_ADMIN_HTTPS, https.tokenAdminHttps);
+  for (const cfg of [{...base, accessIssuer: undefined, accessAudience: undefined}, {...base, tokenDomain: ""},
+      {...base, tokenAdminService: "other"}, {...base, tokenAdminHttps: https.tokenAdminHttps},
+      {...https, tokenAdminHttps: "https://other.test"}]) assert.throws(() => createInstanceConfigs(cfg));
+});
+
+test("CinaToken inference has its own opt-in and pinned destinations", () => {
+  const account = { root:ROOT, domain:"seek.example", tokenDomain:"seek.example",
+    tokenAdminService:"cinatoken-admin", accessIssuer:"https://team.cloudflareaccess.com", accessAudience:"aud" };
+  assert.equal(createInstanceConfigs(account).tokenChatEnabled,false);
+  const live = createInstanceConfigs({...account,tokenProxyService:"cinatoken-proxy-eu"});
+  assert.equal(live.tokenChatEnabled,true);
+  assert.equal(live.configs["workshop-backend"].services.find(s=>s.binding==="CINATOKEN_PROXY").service,"cinatoken-proxy-eu");
+  const https = {...account,tokenProxyHttps:"https://api.token.cinaseek.si"};
+  assert.equal(createInstanceConfigs(https).configs["workshop-backend"].vars.CINATOKEN_PROXY_HTTPS,https.tokenProxyHttps);
+  assert.equal(createInstanceConfigs({...https,domain:"other.example"}).tokenChatEnabled,false);
+  assert.throws(()=>createInstanceConfigs({...https,tokenAdminService:undefined}));
+  assert.throws(()=>createInstanceConfigs({...https,tokenProxyService:"cinatoken-proxy"}));
+  assert.throws(()=>createInstanceConfigs({...https,tokenProxyHttps:"https://other.example"}));
+});
+
+test("isolated CinaToken catalog, portal and chat stay on matching service bindings", () => {
+  const base = { root: ROOT, domain: "seek.example", tokenDomain: "seek.example",
+    tokenStagingProxy: "cinatoken-proxy-seek-staging" };
+  const catalog = createInstanceConfigs(base);
+  assert.equal(catalog.tokenStaging, true);
+  assert.equal(catalog.tokenChatEnabled, false);
+  assert.equal(catalog.tokenAccountEnabled, false);
+  assert.equal(catalog.configs.router.vars.CINATOKEN_STAGING, "true");
+  assert.deepEqual(catalog.configs.router.services.find(s=>s.binding==="CINATOKEN_CATALOG"),
+    {binding:"CINATOKEN_CATALOG", service:base.tokenStagingProxy});
+  const account = {...base,accessIssuer:"https://team.cloudflareaccess.com",accessAudience:"aud",
+    tokenAdminService:"cinatoken-admin-seek-staging"};
+  const readonly = createInstanceConfigs(account);
+  assert.equal(readonly.tokenAccountEnabled,true);
+  assert.equal(readonly.tokenChatEnabled,false);
+  const chat = {...account,tokenProxyService:base.tokenStagingProxy};
+  const live = createInstanceConfigs(chat);
+  assert.equal(live.tokenChatEnabled,true);
+  const backend=live.configs["workshop-backend"];
+  assert.equal(backend.vars.CINATOKEN_STAGING,"true");
+  assert.equal(backend.vars.CINATOKEN_PROXY_HTTPS,undefined);
+  assert.equal(backend.vars.CINATOKEN_ADMIN_HTTPS,undefined);
+  const other = createInstanceConfigs({...chat,domain:"elsewhere.example"});
+  assert.equal(other.tokenStaging,false);
+  assert.equal(other.configs.router.vars?.CINATOKEN_STAGING,undefined);
+  assert.ok(!other.configs.router.services.some(s=>s.binding==="CINATOKEN_CATALOG"));
+  for(const overrides of [
+    {tokenStagingProxy:undefined},{tokenDomain:""},{tokenStagingProxy:"cinatoken-proxy"},
+    {tokenProxyService:"cinatoken-proxy"},{tokenAdminService:"cinatoken-admin"},
+    {tokenProxyService:undefined,tokenProxyHttps:"https://api.token.cinaseek.si"},
+    {tokenAdminService:undefined,tokenAdminHttps:"https://token.cinaseek.si"},
+    {domain:"other.example",tokenDomain:"other.example"},
+  ]) assert.throws(()=>createInstanceConfigs({...chat,...overrides}));
+  const isolated = { ...base, tokenStagingProxy: "cinatoken-proxy-integration-staging" };
+  for (const domain of ["cinaseek.ai", "cinaseek.si"]) {
+    assert.throws(() => createInstanceConfigs({ ...isolated, domain, tokenDomain: domain }), /isolated instance/);
+  }
+  const domain = "integration.example";
+  assert.equal(createInstanceConfigs({ ...isolated, domain, tokenDomain: domain }).tokenStaging, true);
+});

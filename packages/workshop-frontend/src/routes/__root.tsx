@@ -16,6 +16,7 @@ import AccountSelectionModal from '../components/billing/AccountSelectionModal'
 import { beginAccessLogin, currentReturnTo } from '../accessSession'
 import { AccessLoginComplete } from '../components/AccessLoginModal'
 import { useTranslation } from '../i18n'
+import { isPublicTokenPath } from '../features/cinatoken/navigation'
 
 export const Route = createRootRoute({
   component: RootComponent,
@@ -38,7 +39,8 @@ function RootComponent() {
   // Signed-in users get the full app chrome so public pages (esp. the blueprint detail) feel
   // native — sidebar and all — instead of floating on a bare page.
   const standalone = isTrustPage || (!CF_ACCESS_MODE && (isSignup || (isBlueprint && !isAuthenticated)))
-  const publicGuestHome = CF_ACCESS_MODE && pathname === '/' && !isAuthenticated
+  const publicGuestShell = CF_ACCESS_MODE && !isAuthenticated &&
+    (pathname === '/' || isPublicTokenPath(pathname))
   const accessLoginComplete = CF_ACCESS_MODE && pathname === '/auth/complete'
 
   // The workspace editor renders fullscreen (no app chrome). /gadget/ is the legacy URL, kept
@@ -57,7 +59,7 @@ function RootComponent() {
   }
 
   // Loading state
-  if (isLoading && !standalone && !publicGuestHome) {
+  if (isLoading && !standalone && !publicGuestShell) {
     return (
       <div className="flex min-h-full items-center justify-center flex-col gap-4 bg-kumo-base">
         <div className="w-8 h-8 border-2 border-kumo-brand border-t-transparent rounded-full animate-spin" />
@@ -69,7 +71,7 @@ function RootComponent() {
   }
 
   // Auth error
-  if (error && !standalone && !publicGuestHome) {
+  if (error && !standalone && !publicGuestShell) {
     return (
       <div className="flex min-h-full items-center justify-center flex-col gap-4 bg-kumo-base p-6">
         <p className="text-sm text-kumo-danger">{t('shell:status.authenticationError', { error })}</p>
@@ -83,9 +85,9 @@ function RootComponent() {
     )
   }
 
-  // The home shell is public in Access mode. Capability-bearing controls remain unavailable until
+  // The home and enabled catalogue pages are public in Access mode. Capability-bearing controls remain unavailable until
   // the protected session probe and RPC authentication both succeed.
-  if (publicGuestHome) {
+  if (publicGuestShell) {
     return (
       <TooltipProvider>
         <Toasty>

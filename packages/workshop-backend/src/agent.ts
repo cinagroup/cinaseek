@@ -2498,7 +2498,9 @@ export async function runAgent(
 
   // Some models charge their response to the same window as the prompt, so the reservation is both
   // withheld from the prompt's budget and sent as the response cap -- the two can't disagree.
-  let {inputBudget, maxOutputTokens} = getModelTokenLimits(compaction.modelConfig);
+  let {inputBudget, maxOutputTokens} = handle.model.provider === "cinatoken"
+      ? {inputBudget: handle.model.contextWindow - handle.model.maxTokens, maxOutputTokens: handle.model.maxTokens}
+      : getModelTokenLimits(compaction.modelConfig);
 
   let projection: CompactionProjectionMessage[] = modelMessages.map((message, index) => ({
     message, ...modelMessageSources[index],
@@ -3404,6 +3406,7 @@ export async function runAgent(
           // The model-facing snapshot rides along for the overseer to persist beside the display
           // record.
           msg.modelData = makeStoredAssistantMessage(message);
+          if (handle.lastResponse?.tokenGenerationId) msg.tokenGenerationId = handle.lastResponse.tokenGenerationId;
           msgs.push(msg);
         }
 
@@ -3446,7 +3449,7 @@ export async function runAgent(
             {changes: stepChanges, createdGadgets, createdWorktrees, addedBindings,
              worktreeCommits},
             message.usage.totalTokens, handle.lastResponse?.aiGatewayLogId,
-            handle.aiGatewayLogRoute, message.usage.cost.total)) {
+            handle.aiGatewayLogRoute, handle.model.provider === "cinatoken" ? undefined : message.usage.cost.total)) {
           ++nextChangeId;
         }
 

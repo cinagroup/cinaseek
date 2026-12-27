@@ -39,6 +39,7 @@ import { chatChangeStatuses, foldProposedChanges, isCompactionTurn,
 import { ambientGatekeeperMode } from "./provisioning-policy";
 import { listFeaturedBlueprintsFromKv, readBlueprintContent, readBlueprintKvRecord, sanitizeBlueprintOutput } from "./blueprint-archive";
 import { WebFetchEnv } from "./web-fetch";
+import { chatContext, chatModels, type TokenSession } from "./token-models.js";
 import { UserDurableObject, UserAiModelRecord, type UserChatContext, type WorkspaceOutputEntry } from "./user";
 import { AgentSpawnerBinding } from "./agent-spawner-binding";
 import { recordAnalytics } from "./analytics";
@@ -7413,7 +7414,7 @@ class OverseerImpl implements AgentHooks {
       // (This runs inside the try so the `finally` below still clears the active-agent state and
       // emits a stream "clear" — otherwise the UI would spin forever on a block.)
       let byokRouting: UserGatewayRouting | undefined;
-      if (!callbackInitiated && this.ownerId && aiModel.config.provider !== "cloudflare") {
+      if (!callbackInitiated && this.ownerId && !aiModel.token && aiModel.config.provider !== "cloudflare") {
         let ownerStub = this.users.get(this.users.idFromString(this.ownerId));
         let usage = await checkUsageAndBalance(this.env, ownerStub);
         if (!usage.allowed) {
@@ -7446,6 +7447,7 @@ class OverseerImpl implements AgentHooks {
       let chosenModel = getModel(
           this.env, aiModel.config, initiator, {
             sessionAffinity,
+            token: aiModel.token,
             userGateway: byokRouting,
             workersAiPools: this.ctx.exports.WorkersAiCredentialPool,
             metadata: { source: "chat", gadgetId: this.ctx.id.toString(), chatId },
@@ -10233,7 +10235,7 @@ export class OverseerDurableObject extends DurableObject<Cloudflare.Env> {
   async open(userId: string, profileId: string,
              notifyClosed: NativeRpcStub<() => void>,
              shareKey?: string,
-             configureObservers?: RpcStub<ObserverConfigCallback>): Promise<Overseer> {
+             configureObservers?: RpcStub<ObserverConfigCallback>, tokenSession?: TokenSession): Promise<Overseer> {
     let firstOpen = !this.impl.ownerId;
     if (firstOpen) {
       // This Overseer hasn't been initialized yet.
@@ -10365,7 +10367,7 @@ export class OverseerDurableObject extends DurableObject<Cloudflare.Env> {
 
     return new OverseerClientInterface(
         this.impl, profileId, userId, isOwner, notifyClosed.dup(),
-        ensureCapsules);
+        ensureCapsules, tokenSession);
   }
 
   #getExternalChat(externalChatKey: string): ExternalChatRecord | undefined {
@@ -11135,7 +11137,8 @@ class OverseerClientInterface extends RpcTarget implements Overseer {
               private notifyClosed: NativeRpcStub<() => void>,
               // Ambient capsule reconciliation started during open(); listSlashCommands() waits for
               // this so ambient providers are attached when possible.
-               private slashCommandsReady: Promise<void>) {
+               private slashCommandsReady: Promise<void>,
+               private tokenSession?: TokenSession) {
     super();
     this.#leaveSession = this.impl.joinSession(this.isOwner ? "owner" : "build");
     this.#leavePresence = joinSessionPresence(
@@ -12041,8 +12044,14 @@ class OverseerClientInterface extends RpcTarget implements Overseer {
         .map(meta => this.impl.chatMetaForClient(meta));
   }
 
-  async listModels(): Promise<AiChatAuthorInfo[]> {
-    return retryOnDoReset(() => this.#clientUser.listModels(), this.impl.logger);
+  async listModels(includeCinaToken?: boolean): Promise<AiChatAuthorInfo[]> {
+    const regular = retryOnDoReset(() => this.#clientUser.listModels(), this.impl.logger);
+    return includeCinaToken ? chatModels(this.impl.env, this.tokenSession, regular) : regular;
+  }
+
+  #interactiveContext(id: string | null) {
+    return chatContext(this.impl.env, this.tokenSession, id, model =>
+      retryOnDoReset(() => this.#clientUser.getChatContext(model), this.impl.logger));
   }
 
   async listSlashCommands(): Promise<SlashCommandChoice[]> {
@@ -12260,8 +12269,8 @@ class OverseerClientInterface extends RpcTarget implements Overseer {
   async newChat(initialMessage: string | SlashCommandRequest, chosenModelId: string | null,
                 capsules?: CapsuleSpecifier[], attachments?: ChatAttachmentHandle[],
                 formats?: MessageFormatRef[]): Promise<number> {
-    let userMeta = await retryOnDoReset(
-        () => this.#clientUser.getChatContext(chosenModelId), this.impl.logger);
+    let userMeta = await this.#interactiveContext(chosenModelId);
+    if (userMeta.aiModel?.token && attachments?.length) throw new Error("CinaToken chat currently requires text input.");
     return this.impl.newChat(this.#clientUser, userMeta, initialMessage, capsules, attachments,
                              undefined, undefined, formats);
   }
@@ -12270,8 +12279,8 @@ class OverseerClientInterface extends RpcTarget implements Overseer {
       chatId: number, message: string | SlashCommandRequest, chosenModelId: string | null,
       capsules?: CapsuleSpecifier[], attachments?: ChatAttachmentHandle[],
       formats?: MessageFormatRef[]): Promise<void> {
-    let userMeta = await retryOnDoReset(
-        () => this.#clientUser.getChatContext(chosenModelId), this.impl.logger);
+    let userMeta = await this.#interactiveContext(chosenModelId);
+    if (userMeta.aiModel?.token && attachments?.length) throw new Error("CinaToken chat currently requires text input.");
     return this.impl.sendChatMessage(
         this.#clientUser, userMeta, chatId, message, capsules, attachments, undefined, formats);
   }
@@ -12391,8 +12400,7 @@ class OverseerClientInterface extends RpcTarget implements Overseer {
   }
 
   async retryAgent(chatId: number, modelId: string): Promise<void> {
-    let userMeta = await retryOnDoReset(
-        () => this.#clientUser.getChatContext(modelId), this.impl.logger);
+    let userMeta = await this.#interactiveContext(modelId);
 
     let meta = this.impl.assertChatNotActive(chatId);
     if (!userMeta.aiModel) {

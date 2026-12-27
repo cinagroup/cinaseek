@@ -113,6 +113,8 @@ export const CLOUDFLARE_VENDOR_ID = "cloudflare";
 export const WORKERS_AI_VENDOR_ID = "workers_ai";
 
 export type UserAiModelRecord = {
+  /** Ephemeral routing context, never accepted by addModel or persisted. */
+  token?: import("./token-models").TokenModel;
   profile: AiChatAuthorInfo;
   config: AiModelConfig;
 }
@@ -939,6 +941,7 @@ export class UserDurableObject extends DurableObject<Cloudflare.Env> {
   }
 
   async #resolveAvailableModel(modelId: string): Promise<UserAiModelRecord | undefined> {
+    if (modelId.startsWith("cinatoken:")) return undefined;
     const stored = this.storage.aiModels.get(modelId);
     // User-supplied Workers AI credentials always override deployment AI Gateway configuration.
     if (stored?.config.provider === "cloudflare") {
@@ -988,7 +991,7 @@ export class UserDurableObject extends DurableObject<Cloudflare.Env> {
 
     // Also include user-configured models, skipping any that duplicate a gateway model.
     for (let model of storedModels) {
-      if (!protectedModelIds.has(model.profile.id)) {
+      if (!protectedModelIds.has(model.profile.id) && !model.profile.id.startsWith("cinatoken:")) {
         result.push(model.profile);
       }
     }
@@ -996,6 +999,9 @@ export class UserDurableObject extends DurableObject<Cloudflare.Env> {
   }
 
   async addModel(profile: AiChatAuthorInfo, config: AiModelConfig): Promise<void> {
+    if (profile.id.startsWith("cinatoken:") || String(config.provider) === "cinatoken") {
+      throw new Error("CinaToken models must be linked through the account page.");
+    }
     let gwConfig = getAiGatewayConfig(this.env);
     if (gwConfig && config.provider !== "cloudflare" && !gwConfig.providers.has(config.provider)) {
       throw new Error(`Provider "${config.provider}" is not available in AI Gateway mode.`);
@@ -1154,6 +1160,17 @@ export class UserDurableObject extends DurableObject<Cloudflare.Env> {
       throw new Error(`No such model: ${id}`);
     }
     this.storage.preferredModel.put(id);
+  }
+
+  // Per-user burst protection. Eviction resets the window without a storage write.
+  #tokenRequests = { until: 0, count: 0 };
+
+  /** Private, per-user admission. Requests cannot create or onboard a new account. */
+  async admitTokenRequest(): Promise<200 | 403 | 429> {
+    if (!this.storage.created.get() || !this.storage.onboardingCompleted.get()) return 403;
+    const now = Date.now();
+    if (now >= this.#tokenRequests.until) this.#tokenRequests = { until: now + 60_000, count: 0 };
+    return ++this.#tokenRequests.count <= 60 ? 200 : 429;
   }
 
   async isOnboardingCompleted(): Promise<boolean> {

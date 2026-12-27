@@ -24,6 +24,8 @@ pnpm app:electron:package:win
 
 ## iOS / Android（Capacitor）
 
+验收 CinaToken 账户关联时，请使用[隔离测试工程](cinatoken.md#android-和-ios-隔离测试工程)。该工程使用独立的应用标识，启动和断网重试都进入测试站点的算力账户页。下面的正式应用流程仍指向生产站点。
+
 同步本地启动页和 Capacitor 配置：
 
 ```powershell

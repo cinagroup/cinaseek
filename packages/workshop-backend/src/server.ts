@@ -35,6 +35,8 @@ import {
   verifyCfAccessJwt,
 } from "./access.js";
 import { handleAccessLoginRequest, handleAccessSessionRequest } from "./access-http.js";
+import { chatModels, type TokenModelEnv, type TokenSession } from "./token-models.js";
+import { handleTokenRequest, tokenPrincipal } from "./token-http.js";
 import { resolveUiFeatureFlags } from "./feature-flags";
 import { serveSiteLogo, SITE_LOGO_PATH } from "./site-logo.js";
 import { createWorkshopLogger } from "./observability";
@@ -144,7 +146,7 @@ export { OverseerDurableObject, GatekeeperLoopback, GatekeeperHookLoopback,
 export { ExternalMessageGateway };
 
 // Declare optional environment variables here since they may be omitted from wrangler.jsonc.
-type Env = Cloudflare.Env & {
+type Env = Cloudflare.Env & TokenModelEnv & {
   // Set these if using Cloudflare Access for authentication, otherwise username/password is used.
   CF_ACCESS_AUD?: string,  // audience
   CF_ACCESS_ISS?: string,  // team URL, i.e. https://<team>.cloudflareaccess.com
@@ -158,7 +160,8 @@ type Env = Cloudflare.Env & {
 class AuthenticatedApiImpl extends RpcTarget implements AuthenticatedApi {
   constructor(private ctx: ExecutionContext, private env: Env,
       userId: DurableObjectId,
-      private abortSession: (reason: Error) => void) {
+      private abortSession: (reason: Error) => void,
+      private tokenSession?: TokenSession) {
     super();
 
     this.#userId = userId;
@@ -212,8 +215,9 @@ class AuthenticatedApiImpl extends RpcTarget implements AuthenticatedApi {
   hasPasswordLogin(): Promise<boolean> {
     return retryOnDoReset(() => this.#user.hasPasswordLogin());
   }
-  listModels(): Promise<AiChatAuthorInfo[]> {
-    return retryOnDoReset(() => this.#user.listModels());
+  listModels(includeCinaToken?: boolean): Promise<AiChatAuthorInfo[]> {
+    const regular = retryOnDoReset(() => this.#user.listModels());
+    return includeCinaToken ? chatModels(this.env, this.tokenSession, regular) : regular;
   }
   addModel(profile: AiChatAuthorInfo, config: AiModelConfig): Promise<void> {
     return this.#user.addModel(profile, config);
@@ -402,7 +406,7 @@ class AuthenticatedApiImpl extends RpcTarget implements AuthenticatedApi {
 
     let result;
     try {
-      result = await overseer.open(userId, profileId, notifyClosed, shareKey, configureObservers);
+      result = await overseer.open(userId, profileId, notifyClosed, shareKey, configureObservers, this.tokenSession);
     } catch (err) {
       // A denial proves this user's listing for the workspace is stale: revocation tries to drop it
       // (refreshAffectedCollaboratorListings), but that push is best-effort. Only catches entries
@@ -800,7 +804,7 @@ class PublicApiImpl extends RpcTarget implements PublicApi {
 
   constructor(private ctx: ExecutionContext, private env: Env,
       private abortSession: (reason: Error) => void,
-      private accessIdentity?: CfAccessIdentity) {
+      private accessIdentity?: CfAccessIdentity, private tokenSession?: TokenSession) {
     super();
     this.users = this.ctx.exports.UserDurableObject;
   }
@@ -883,7 +887,7 @@ class PublicApiImpl extends RpcTarget implements PublicApi {
       user_id: userId.toString(),
       source: "cf_access",
     });
-    return new AuthenticatedApiImpl(this.ctx, this.env, userId, this.abortSession);
+    return new AuthenticatedApiImpl(this.ctx, this.env, userId, this.abortSession, this.tokenSession);
   }
 
   async login(username: string, passwordHash: Uint8Array): Promise<string | null> {
@@ -967,6 +971,11 @@ export default {
       return handleAccessLoginRequest(req, env);
     }
 
+    if (url.pathname === "/api/token" || url.pathname.startsWith("/api/token/")) {
+      return handleTokenRequest(req, env, email =>
+        ctx.exports.UserDurableObject.getByName(email).admitTokenRequest());
+    }
+
     if (url.pathname === "/api/session") {
       return handleAccessSessionRequest(req, env);
     }
@@ -1018,6 +1027,7 @@ export default {
       }
 
       let accessIdentity: CfAccessIdentity | undefined;
+      let tokenSession: TokenSession | undefined;
 
       let accessConfig: ReturnType<typeof getCfAccessConfig>;
       try {
@@ -1043,6 +1053,10 @@ export default {
         }
 
         accessIdentity = identity;
+        if (env.PUBLIC_BASE_URL === url.origin && typeof payload.exp === "number" &&
+            (env.CINATOKEN_PROXY || env.CINATOKEN_PROXY_HTTPS)) {
+          tokenSession = {principal: await tokenPrincipal(url.origin, accessConfig, identity), expiresAt: payload.exp * 1000};
+        }
       }
 
       // HACK: Implement `abortSession` callback by closing the websocket.
@@ -1055,7 +1069,7 @@ export default {
       };
 
       return await newWorkersRpcResponse(req,
-          new PublicApiImpl(ctx, env, abortSession, accessIdentity),
+          new PublicApiImpl(ctx, env, abortSession, accessIdentity, tokenSession),
           { abortSignal: abortController.signal });
     }
 
