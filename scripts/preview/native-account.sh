@@ -11,7 +11,9 @@ test -d "$project"
 cleanup_device() {
   if [[ -n "${server:-}" ]]; then kill "$server" 2>/dev/null || true; fi
   if [[ -n "${device:-}" ]]; then xcrun simctl delete "$device" || true; fi
-  if [[ -n "${emulator_pid:-}" ]]; then adb emu kill || true; fi
+  if [[ -n "${emulator_pid:-}" ]] && kill -0 "$emulator_pid" 2>/dev/null; then
+    adb emu kill || kill "$emulator_pid" || true
+  fi
   rm -f "$tmp/server.key" "$tmp/root.key"
 }
 trap cleanup_device EXIT
@@ -63,18 +65,29 @@ if [[ "$platform" == ios ]]; then
   xcrun simctl launch "$device" "$app"
 else
   export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+  export ANDROID_AVD_HOME="$tmp/avd" ANDROID_SERIAL=emulator-5554
+  mkdir -p "$ANDROID_AVD_HOME"
   test -r /dev/kvm && test -w /dev/kvm || sudo setfacl -m "u:$(id -un):rw" /dev/kvm
   image='system-images;android-35;default;x86_64'
   sdkmanager --install 'platforms;android-36' 'build-tools;36.0.0' "$image"
   echo no | avdmanager create avd -n CinaSeekTest -k "$image" -d pixel_6
-  emulator -avd CinaSeekTest -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader -accel on > "$tmp/emulator.log" 2>&1 &
-  emulator_pid=$!
   (cd "$project/android" && ./gradlew --no-daemon --max-workers=2 assembleDebug)
-  timeout 180 adb wait-for-device
-  for i in {1..100}; do
-    if [[ "$(adb shell getprop sys.boot_completed | tr -d '\r')" == 1 ]]; then break; fi
+  adb start-server
+  if adb devices | grep -q "^$ANDROID_SERIAL[[:space:]]"; then echo "Emulator port already in use"; exit 1; fi
+  emulator -accel-check
+  emulator -avd CinaSeekTest -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics \
+    -gpu swiftshader -accel on -cores 2 -memory 2048 -partition-size 2048 -feature -Vulkan > "$tmp/emulator.log" 2>&1 &
+  emulator_pid=$!
+  for i in {1..120}; do
+    kill -0 "$emulator_pid" 2>/dev/null || break
+    if [[ "$(timeout 5 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then break; fi
     sleep 2
   done
+  if [[ "$(timeout 5 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" != 1 ]]; then
+    tail -60 "$tmp/emulator.log"
+    adb devices
+    exit 1
+  fi
   adb shell input keyevent 82
   adb reverse tcp:9443 tcp:9443
   adb install "$project/android/app/build/outputs/apk/debug/app-debug.apk"

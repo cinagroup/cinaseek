@@ -4,7 +4,7 @@ import { randomBytes, randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { createServer } from "node:https";
 import { stripTypeScriptTypes } from "node:module";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 
 const read = (file) => readFileSync(file, "utf8");
 const dir = realpathSync(process.argv[2]);
