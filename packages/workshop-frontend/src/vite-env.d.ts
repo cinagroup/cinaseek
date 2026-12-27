@@ -1,6 +1,9 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
+  readonly VITE_CINATOKEN_ENABLED?: string;
+  readonly VITE_CINATOKEN_STAGING_ORIGIN?: string;
+  readonly VITE_CINATOKEN_ACCOUNT_ENABLED?: string;
   // Override the local backend host used by Vite dev, e.g. "localhost:9000".
   readonly VITE_BACKEND_HOST?: string;
 

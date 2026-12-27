@@ -21,6 +21,7 @@ import { Route as ProvidersRouteImport } from './routes/providers'
 import { Route as SecurityRouteImport } from './routes/security'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as SupportRouteImport } from './routes/support'
+import { Route as TokenRouteImport } from './routes/token'
 import { Route as WorkspacesRouteImport } from './routes/workspaces'
 import { Route as AuthCompleteRouteImport } from './routes/auth.complete'
 import { Route as BlueprintIdRouteImport } from './routes/blueprint.$id'
@@ -28,7 +29,14 @@ import { Route as GadgetIdRouteImport } from './routes/gadget.$id'
 import { Route as GatekeepersAppIdRouteImport } from './routes/gatekeepers_.$appId'
 import { Route as LegalPrivacyRouteImport } from './routes/legal.privacy'
 import { Route as LegalTermsRouteImport } from './routes/legal.terms'
+import { Route as TokenIndexRouteImport } from './routes/token.index'
+import { Route as TokenAccountRouteImport } from './routes/token.account'
+import { Route as TokenModelsRouteImport } from './routes/token.models'
+import { Route as TokenProvidersRouteImport } from './routes/token.providers'
+import { Route as TokenUsageRouteImport } from './routes/token.usage'
 import { Route as WorkspaceIdRouteImport } from './routes/workspace.$id'
+import { Route as TokenModelsIndexRouteImport } from './routes/token.models.index'
+import { Route as TokenModelsVendorSlugRouteImport } from './routes/token.models.$vendor.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -90,6 +98,11 @@ const SupportRoute = SupportRouteImport.update({
   path: '/support',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TokenRoute = TokenRouteImport.update({
+  id: '/token',
+  path: '/token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WorkspacesRoute = WorkspacesRouteImport.update({
   id: '/workspaces',
   path: '/workspaces',
@@ -125,10 +138,45 @@ const LegalTermsRoute = LegalTermsRouteImport.update({
   path: '/legal/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TokenIndexRoute = TokenIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => TokenRoute,
+} as any)
+const TokenAccountRoute = TokenAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => TokenRoute,
+} as any)
+const TokenModelsRoute = TokenModelsRouteImport.update({
+  id: '/models',
+  path: '/models',
+  getParentRoute: () => TokenRoute,
+} as any)
+const TokenProvidersRoute = TokenProvidersRouteImport.update({
+  id: '/providers',
+  path: '/providers',
+  getParentRoute: () => TokenRoute,
+} as any)
+const TokenUsageRoute = TokenUsageRouteImport.update({
+  id: '/usage',
+  path: '/usage',
+  getParentRoute: () => TokenRoute,
+} as any)
 const WorkspaceIdRoute = WorkspaceIdRouteImport.update({
   id: '/workspace/$id',
   path: '/workspace/$id',
   getParentRoute: () => rootRouteImport,
+} as any)
+const TokenModelsIndexRoute = TokenModelsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => TokenModelsRoute,
+} as any)
+const TokenModelsVendorSlugRoute = TokenModelsVendorSlugRouteImport.update({
+  id: '/$vendor/$slug',
+  path: '/$vendor/$slug',
+  getParentRoute: () => TokenModelsRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -144,6 +192,7 @@ export interface FileRoutesByFullPath {
   '/security': typeof SecurityRoute
   '/signup': typeof SignupRoute
   '/support': typeof SupportRoute
+  '/token': typeof TokenRouteWithChildren
   '/workspaces': typeof WorkspacesRoute
   '/auth/complete': typeof AuthCompleteRoute
   '/blueprint/$id': typeof BlueprintIdRoute
@@ -151,7 +200,14 @@ export interface FileRoutesByFullPath {
   '/gatekeepers/$appId': typeof GatekeepersAppIdRoute
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/terms': typeof LegalTermsRoute
+  '/token/account': typeof TokenAccountRoute
+  '/token/models': typeof TokenModelsRouteWithChildren
+  '/token/providers': typeof TokenProvidersRoute
+  '/token/usage': typeof TokenUsageRoute
   '/workspace/$id': typeof WorkspaceIdRoute
+  '/token/': typeof TokenIndexRoute
+  '/token/models/': typeof TokenModelsIndexRoute
+  '/token/models/$vendor/$slug': typeof TokenModelsVendorSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -173,7 +229,13 @@ export interface FileRoutesByTo {
   '/gatekeepers/$appId': typeof GatekeepersAppIdRoute
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/terms': typeof LegalTermsRoute
+  '/token/account': typeof TokenAccountRoute
+  '/token/providers': typeof TokenProvidersRoute
+  '/token/usage': typeof TokenUsageRoute
   '/workspace/$id': typeof WorkspaceIdRoute
+  '/token': typeof TokenIndexRoute
+  '/token/models': typeof TokenModelsIndexRoute
+  '/token/models/$vendor/$slug': typeof TokenModelsVendorSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -189,6 +251,7 @@ export interface FileRoutesById {
   '/security': typeof SecurityRoute
   '/signup': typeof SignupRoute
   '/support': typeof SupportRoute
+  '/token': typeof TokenRouteWithChildren
   '/workspaces': typeof WorkspacesRoute
   '/auth/complete': typeof AuthCompleteRoute
   '/blueprint/$id': typeof BlueprintIdRoute
@@ -196,7 +259,14 @@ export interface FileRoutesById {
   '/gatekeepers_/$appId': typeof GatekeepersAppIdRoute
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/terms': typeof LegalTermsRoute
+  '/token/account': typeof TokenAccountRoute
+  '/token/models': typeof TokenModelsRouteWithChildren
+  '/token/providers': typeof TokenProvidersRoute
+  '/token/usage': typeof TokenUsageRoute
   '/workspace/$id': typeof WorkspaceIdRoute
+  '/token/': typeof TokenIndexRoute
+  '/token/models/': typeof TokenModelsIndexRoute
+  '/token/models/$vendor/$slug': typeof TokenModelsVendorSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -213,6 +283,7 @@ export interface FileRouteTypes {
     | '/security'
     | '/signup'
     | '/support'
+    | '/token'
     | '/workspaces'
     | '/auth/complete'
     | '/blueprint/$id'
@@ -220,7 +291,14 @@ export interface FileRouteTypes {
     | '/gatekeepers/$appId'
     | '/legal/privacy'
     | '/legal/terms'
+    | '/token/account'
+    | '/token/models'
+    | '/token/providers'
+    | '/token/usage'
     | '/workspace/$id'
+    | '/token/'
+    | '/token/models/'
+    | '/token/models/$vendor/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -242,7 +320,13 @@ export interface FileRouteTypes {
     | '/gatekeepers/$appId'
     | '/legal/privacy'
     | '/legal/terms'
+    | '/token/account'
+    | '/token/providers'
+    | '/token/usage'
     | '/workspace/$id'
+    | '/token'
+    | '/token/models'
+    | '/token/models/$vendor/$slug'
   id:
     | '__root__'
     | '/'
@@ -257,6 +341,7 @@ export interface FileRouteTypes {
     | '/security'
     | '/signup'
     | '/support'
+    | '/token'
     | '/workspaces'
     | '/auth/complete'
     | '/blueprint/$id'
@@ -264,7 +349,14 @@ export interface FileRouteTypes {
     | '/gatekeepers_/$appId'
     | '/legal/privacy'
     | '/legal/terms'
+    | '/token/account'
+    | '/token/models'
+    | '/token/providers'
+    | '/token/usage'
     | '/workspace/$id'
+    | '/token/'
+    | '/token/models/'
+    | '/token/models/$vendor/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -280,6 +372,7 @@ export interface RootRouteChildren {
   SecurityRoute: typeof SecurityRoute
   SignupRoute: typeof SignupRoute
   SupportRoute: typeof SupportRoute
+  TokenRoute: typeof TokenRouteWithChildren
   WorkspacesRoute: typeof WorkspacesRoute
   AuthCompleteRoute: typeof AuthCompleteRoute
   BlueprintIdRoute: typeof BlueprintIdRoute
@@ -376,6 +469,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SupportRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/token': {
+      id: '/token'
+      path: '/token'
+      fullPath: '/token'
+      preLoaderRoute: typeof TokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/workspaces': {
       id: '/workspaces'
       path: '/workspaces'
@@ -425,6 +525,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LegalTermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/token/': {
+      id: '/token/'
+      path: '/'
+      fullPath: '/token/'
+      preLoaderRoute: typeof TokenIndexRouteImport
+      parentRoute: typeof TokenRoute
+    }
+    '/token/account': {
+      id: '/token/account'
+      path: '/account'
+      fullPath: '/token/account'
+      preLoaderRoute: typeof TokenAccountRouteImport
+      parentRoute: typeof TokenRoute
+    }
+    '/token/models': {
+      id: '/token/models'
+      path: '/models'
+      fullPath: '/token/models'
+      preLoaderRoute: typeof TokenModelsRouteImport
+      parentRoute: typeof TokenRoute
+    }
+    '/token/providers': {
+      id: '/token/providers'
+      path: '/providers'
+      fullPath: '/token/providers'
+      preLoaderRoute: typeof TokenProvidersRouteImport
+      parentRoute: typeof TokenRoute
+    }
+    '/token/usage': {
+      id: '/token/usage'
+      path: '/usage'
+      fullPath: '/token/usage'
+      preLoaderRoute: typeof TokenUsageRouteImport
+      parentRoute: typeof TokenRoute
+    }
     '/workspace/$id': {
       id: '/workspace/$id'
       path: '/workspace/$id'
@@ -432,8 +567,54 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkspaceIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/token/models/': {
+      id: '/token/models/'
+      path: '/'
+      fullPath: '/token/models/'
+      preLoaderRoute: typeof TokenModelsIndexRouteImport
+      parentRoute: typeof TokenModelsRoute
+    }
+    '/token/models/$vendor/$slug': {
+      id: '/token/models/$vendor/$slug'
+      path: '/$vendor/$slug'
+      fullPath: '/token/models/$vendor/$slug'
+      preLoaderRoute: typeof TokenModelsVendorSlugRouteImport
+      parentRoute: typeof TokenModelsRoute
+    }
   }
 }
+
+interface TokenModelsRouteChildren {
+  TokenModelsIndexRoute: typeof TokenModelsIndexRoute
+  TokenModelsVendorSlugRoute: typeof TokenModelsVendorSlugRoute
+}
+
+const TokenModelsRouteChildren: TokenModelsRouteChildren = {
+  TokenModelsIndexRoute: TokenModelsIndexRoute,
+  TokenModelsVendorSlugRoute: TokenModelsVendorSlugRoute,
+}
+
+const TokenModelsRouteWithChildren = TokenModelsRoute._addFileChildren(
+  TokenModelsRouteChildren,
+)
+
+interface TokenRouteChildren {
+  TokenAccountRoute: typeof TokenAccountRoute
+  TokenModelsRoute: typeof TokenModelsRouteWithChildren
+  TokenProvidersRoute: typeof TokenProvidersRoute
+  TokenUsageRoute: typeof TokenUsageRoute
+  TokenIndexRoute: typeof TokenIndexRoute
+}
+
+const TokenRouteChildren: TokenRouteChildren = {
+  TokenAccountRoute: TokenAccountRoute,
+  TokenModelsRoute: TokenModelsRouteWithChildren,
+  TokenProvidersRoute: TokenProvidersRoute,
+  TokenUsageRoute: TokenUsageRoute,
+  TokenIndexRoute: TokenIndexRoute,
+}
+
+const TokenRouteWithChildren = TokenRoute._addFileChildren(TokenRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -448,6 +629,7 @@ const rootRouteChildren: RootRouteChildren = {
   SecurityRoute: SecurityRoute,
   SignupRoute: SignupRoute,
   SupportRoute: SupportRoute,
+  TokenRoute: TokenRouteWithChildren,
   WorkspacesRoute: WorkspacesRoute,
   AuthCompleteRoute: AuthCompleteRoute,
   BlueprintIdRoute: BlueprintIdRoute,

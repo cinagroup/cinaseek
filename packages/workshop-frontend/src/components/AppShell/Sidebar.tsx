@@ -16,6 +16,8 @@ import SiteLogo from '../SiteLogo'
 import { useGatekeeperApps } from '../../useGatekeeperApps'
 import { openCommandPalette } from './commandPaletteBus'
 import SidebarItem from './SidebarItem'
+import { TokenNav } from '../../features/cinatoken/TokenNav'
+import { tokenEnabled } from '../../features/cinatoken/navigation'
 import {
   SidebarWorkspacesProvider,
   SidebarWorkspacesTools,
@@ -140,7 +142,7 @@ export default function Sidebar({
         {/* Pinned top stack. shrink-0 keeps it from squishing when the lists below grow. */}
         <div className="flex shrink-0 flex-col gap-3 pt-3">
           {/* Primary nav */}
-          <nav className="flex flex-col gap-0.5 px-2">
+          <nav className="sidebar-scroll flex max-h-[calc(100dvh-13rem)] flex-col gap-0.5 overflow-y-auto px-2">
             <SidebarItem
               to="/"
               label={t('nav.home')}
@@ -169,6 +171,7 @@ export default function Sidebar({
               collapsed={collapsed}
               requiresAuth
             />
+            {tokenEnabled && <TokenNav collapsed={collapsed} />}
             {/* Gatekeeper management apps (e.g. the Context Library), listed dynamically. */}
             {gatekeeperApps.map((app) => {
               // Escape the icon URL for safe interpolation into a CSS url("…") string.
@@ -230,7 +233,7 @@ export default function Sidebar({
       ) : (
         <>
           <div className="flex shrink-0 flex-col gap-3 pt-3">
-            <nav className="flex flex-col gap-0.5 px-2">
+            <nav className="sidebar-scroll flex max-h-[calc(100dvh-13rem)] flex-col gap-0.5 overflow-y-auto px-2">
               <SidebarItem
                 to="/"
                 label={t('nav.home')}
@@ -258,6 +261,7 @@ export default function Sidebar({
                 collapsed={collapsed}
                 requiresAuth
               />
+              {tokenEnabled && <TokenNav collapsed={collapsed} />}
               <SidebarItem
                 to="/explore"
                 label={t('nav.explore')}

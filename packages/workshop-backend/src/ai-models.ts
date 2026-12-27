@@ -23,6 +23,7 @@ import {
   isShareableWorkersAiModelId,
   type AiGatewayLogRoute,
 } from "./ai-gateway.js";
+import { tokenFetch, type TokenModel } from "./token-models.js";
 import { completeText } from "./ai-invoke.js";
 import { bridgePdfAttachments } from "./chat-attachment-pdf.js";
 import { WorkersAiCredentialPool } from "./workers-ai-credential-pool.js";
@@ -56,6 +57,7 @@ type GatewayMetadataContext = {
 };
 
 type ModelRoutingOptions = {
+  token?: TokenModel;
   sessionAffinity?: string;
   userGateway?: UserGatewayRouting;
   workersAiPools?: DurableObjectNamespace<WorkersAiCredentialPool>;
@@ -107,7 +109,7 @@ export type ModelHandle = {
    * right after the request they care about completes. Turns run requests sequentially, so this
    * is safe.
    */
-  lastResponse?: { status: number; aiGatewayLogId?: string };
+  lastResponse?: { status: number; aiGatewayLogId?: string; tokenGenerationId?: string };
 };
 
 function buildMetadata(initiator: AiChatAuthorInfo, context?: GatewayMetadataContext): GatewayMetadata {
@@ -307,6 +309,7 @@ type HandleArgs = {
   aiGatewayLogRoute?: AiGatewayLogRoute;
   // Optional transport used by the AI Gateway binding or the shared Workers AI pool.
   fetch?: typeof fetch;
+  tokenTransport?: () => typeof fetch;
 };
 
 function makeHandle(args: HandleArgs): ModelHandle {
@@ -356,6 +359,7 @@ function makeHandle(args: HandleArgs): ModelHandle {
             : args.model.api === "anthropic-messages" ? { thinkingEnabled: false } : {}),
         ...(args.fetch !== undefined ? { fetch: args.fetch } : {}),
         ...options,
+        ...(args.tokenTransport ? {fetch: args.tokenTransport(), maxRetries: 0} : {}),
         ...(args.apiKey !== undefined ? { apiKey: args.apiKey } : {}),
         ...(Object.keys(headers).length > 0 ? { headers } : {}),
         // Session affinity: pi only sends it when caching isn't "none" (fine for us).
@@ -364,6 +368,7 @@ function makeHandle(args: HandleArgs): ModelHandle {
           handle.lastResponse = {
             status: response.status,
             aiGatewayLogId: getHeader(response.headers, "cf-aig-log-id"),
+            ...(args.tokenTransport && {tokenGenerationId: getHeader(response.headers, "x-generation-id")}),
           };
           await options.onResponse?.(response, responseModel);
         },
@@ -389,6 +394,22 @@ function makeHandle(args: HandleArgs): ModelHandle {
 export function getModel(env: Cloudflare.Env, config: AiModelConfig,
                          initiator: AiChatAuthorInfo,
                          options: ModelRoutingOptions = {}): ModelHandle {
+  if (options.token) {
+    const route = options.token;
+    if (config.model !== route.model || options.userGateway || options.metadata?.source !== "chat") {
+      throw new Error("Invalid CinaToken chat route.");
+    }
+    return makeHandle({
+      model: {
+        id: route.model, name: route.model, api: "openai-completions", provider: "cinatoken",
+        baseUrl: "https://cinatoken.invalid/v1", reasoning: false, input: ["text"], cost: ZERO_COST,
+        contextWindow: route.contextWindow, maxTokens: route.maxTokens,
+        compat: {supportsStore: false, supportsDeveloperRole: false, maxTokensField: "max_tokens"},
+      },
+      apiKey: "cinatoken", tokenTransport: () => tokenFetch(env, route),
+    });
+  }
+  if (config.apiUrl === "https://cinatoken.invalid/v1") throw new Error("Missing CinaToken authorization.");
   // Workers AI never uses the deployment account or the optional connected-account billing flow.
   // A private model goes directly to the credentials the user entered; an explicitly shared model
   // delegates authentication and least-recently-used routing to the model-sharded pool.

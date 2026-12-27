@@ -1,3 +1,5 @@
+import { publicTokenCatalog } from './token-catalog';
+
 // The public origin of a gadgets instance. Routes by path prefix to the workshop backend and
 // whichever gatekeepers are bound, and serves the workshop frontend for everything else.
 //
@@ -14,6 +16,8 @@ type EmailEntrypoint = CloudflareWorkersModule.WorkerEntrypoint &
 
 export interface Env {
   WORKSHOP_BACKEND: Fetcher;
+  CINATOKEN_CATALOG?: Fetcher;
+  CINATOKEN_STAGING?: string;
   /** Present in production (wrangler.jsonc assets stanza); absent in dev. */
   ASSETS?: Fetcher;
   /** Dormant until custom domains + Email Routing exist; the handler ships anyway. */
@@ -24,6 +28,18 @@ export interface Env {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+
+    if (url.pathname === '/token-catalog/v1/models') {
+      if (env.CINATOKEN_STAGING !== undefined || env.CINATOKEN_CATALOG) {
+        // Never use public fetch to compensate for a partial staging deployment.
+        return publicTokenCatalog(req, env.CINATOKEN_CATALOG_ORIGIN, async (_url, init) => {
+          if (env.CINATOKEN_STAGING !== "true" || !env.CINATOKEN_CATALOG)
+            throw new Error("Staging catalog binding unavailable");
+          return env.CINATOKEN_CATALOG.fetch("https://cinatoken-proxy.invalid/catalog/models", init);
+        });
+      }
+      return publicTokenCatalog(req, env.CINATOKEN_CATALOG_ORIGIN);
+    }
 
     for (const key of Object.keys(env)) {
       if (!key.startsWith("GATEKEEPER_")) continue;

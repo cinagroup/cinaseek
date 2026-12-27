@@ -1,3 +1,5 @@
+import { isTokenModel } from "@gadgets/workshop-shared/cinatoken";
+import { useTranslation } from "../../../i18n";
 import { DropdownMenu } from "@cloudflare/kumo";
 import { CaretDown, Check } from "@phosphor-icons/react";
 import type { AiChatAuthorInfo } from "@gadgets/workshop-shared/api";
@@ -13,6 +15,7 @@ export const ComposerModelSelector = ({
   selectedModel,
   onModelChange,
 }: ComposerModelSelectorProps) => {
+  const { t } = useTranslation("token");
   const selectedModelLabel = selectedModel == null
     ? "No agent"
     : models.find((model) => model.id === selectedModel)?.name ?? selectedModel;
@@ -26,6 +29,7 @@ export const ComposerModelSelector = ({
             className="group inline-flex h-10 min-w-0 max-w-[110px] cursor-pointer items-center gap-1.5 rounded-lg px-2 text-[14px] leading-5 text-kumo-subtle transition-[background-color,color,transform] duration-150 ease-out hover:bg-kumo-tint hover:text-kumo-default focus-visible:bg-kumo-tint focus-visible:text-kumo-default focus-visible:outline-none active:scale-[0.97] data-[popup-open]:bg-kumo-tint data-[popup-open]:text-kumo-default sm:h-8 sm:max-w-[180px] sm:text-[13px]"
             aria-label="Select model"
           >
+            {isTokenModel(selectedModel) && <span className="shrink-0 text-xs text-kumo-brand">{t('metered')}</span>}
             <span className="min-w-0 truncate">{selectedModelLabel}</span>
             <CaretDown
               size={12}
@@ -35,7 +39,7 @@ export const ComposerModelSelector = ({
           </button>
         }
       />
-      <DropdownMenu.Content className="themed-floating-shadow-lg !z-[1100] !min-w-[190px] rounded-2xl border border-kumo-line/70 bg-kumo-base p-1">
+      <DropdownMenu.Content className="themed-floating-shadow-lg !z-[1100] !min-w-[190px] max-h-[55dvh] max-w-[85vw] overflow-y-auto rounded-2xl border border-kumo-line/70 bg-kumo-base p-1">
         {models.map((model) => {
           const active = selectedModel === model.id;
           return (
@@ -45,6 +49,7 @@ export const ComposerModelSelector = ({
               className="!h-auto rounded-xl !px-2 !py-1.5 text-[12px] leading-4 font-normal tracking-[-0.15px] text-kumo-subtle transition-colors data-highlighted:bg-kumo-tint/70 data-highlighted:text-kumo-default"
             >
               <span className="min-w-0 flex-1 truncate">{model.name}</span>
+              {isTokenModel(model.id) && <span className="ml-2 shrink-0 text-kumo-brand">{t('metered')}</span>}
               {active && (
                 <Check
                   size={12}

@@ -431,6 +431,12 @@ export function createInstanceConfigs({
   workspaceAttachmentLimitCount,
   accessIssuer,
   accessAudience,
+  tokenDomain,
+  tokenStagingProxy,
+  tokenAdminService,
+  tokenAdminHttps,
+  tokenProxyService,
+  tokenProxyHttps,
   flagshipAppId,
   productAnalyticsStreamId,
   aiGateway,
@@ -469,6 +475,45 @@ export function createInstanceConfigs({
     workersAiGateway,
     workersAiDirect,
   });
+  const tokenEnabled = Boolean(tokenDomain?.trim()) && normalizeDomain(tokenDomain) === domain;
+  if ((tokenAdminService || tokenAdminHttps) && !tokenDomain?.trim()) {
+    throw new Error("Private CinaToken access requires CINASEEK_TOKEN_DOMAIN");
+  }
+  const tokenAccountEnabled = tokenEnabled && Boolean(tokenAdminService || tokenAdminHttps);
+  if (tokenAccountEnabled && (!access || (tokenAdminService && tokenAdminHttps) ||
+      (tokenAdminService && (!/^cinatoken-admin(?:-[a-z0-9]+)*$/.test(tokenAdminService) || tokenAdminService.length > 63)) ||
+      (tokenAdminHttps && tokenAdminHttps !== "https://token.cinaseek.si"))) {
+    throw new Error("CinaToken accounts require Access and one trusted Admin transport");
+  }
+  if ((tokenProxyService || tokenProxyHttps) && !(tokenAdminService || tokenAdminHttps)) {
+    throw new Error("CinaToken inference requires account linking");
+  }
+  const tokenChatEnabled = tokenAccountEnabled && Boolean(tokenProxyService || tokenProxyHttps);
+  if (tokenChatEnabled && ((tokenProxyService && tokenProxyHttps) ||
+      (tokenProxyService && (!/^cinatoken-proxy(?:-[a-z0-9]+)*$/.test(tokenProxyService) || tokenProxyService.length > 63)) ||
+      (tokenProxyHttps && tokenProxyHttps !== "https://api.token.cinaseek.si"))) {
+    throw new Error("CinaToken inference requires one trusted Proxy transport");
+  }
+  // Staging can expose its catalog without granting chat access. Explicitly
+  // selecting the same proxy for inference remains a separate opt-in.
+  if (tokenStagingProxy && !tokenDomain?.trim()) {
+    throw new Error("CINASEEK_TOKEN_STAGING_PROXY requires CINASEEK_TOKEN_DOMAIN");
+  }
+  const tokenStaging = tokenEnabled && Boolean(tokenStagingProxy);
+  if (tokenStaging) {
+    const expectedAdmin = tokenStagingProxy.replace(/^cinatoken-proxy-/, "cinatoken-admin-");
+    if (!/^cinatoken-proxy(?:-[a-z0-9]+)*-staging$/.test(tokenStagingProxy) ||
+        tokenStagingProxy.length > 63 || tokenAdminHttps || tokenProxyHttps ||
+        (tokenAdminService && tokenAdminService !== expectedAdmin) ||
+        (tokenProxyService && tokenProxyService !== tokenStagingProxy) ||
+        ["cinaseek.ai", "cinaseek.si"].includes(domain) || domain.length > 247 ||
+        (tokenStagingProxy === "cinatoken-proxy-seek-staging" && domain !== "seek.example")) {
+      throw new Error("CinaToken staging requires an isolated instance and matching staging services");
+    }
+    normalizeDomain(`token.${domain}`);
+  } else if (tokenEnabled && [tokenAdminService, tokenProxyService].some(name => name?.endsWith("-staging"))) {
+    throw new Error("Staging services require CINASEEK_TOKEN_STAGING_PROXY");
+  }
   const slug = instanceSlug(domain);
   const publicBaseUrl = `https://${domain}`;
   const stateDir = stateDirInput ?? join(root, ".wrangler", "production", slug);
@@ -658,6 +703,9 @@ export function createInstanceConfigs({
   backend.vars = {
     ...backend.vars,
     PUBLIC_BASE_URL: publicBaseUrl,
+    ...(tokenStaging && tokenAccountEnabled ? { CINATOKEN_STAGING: "true" } : {}),
+    ...(tokenChatEnabled && tokenProxyHttps ? { CINATOKEN_PROXY_HTTPS: tokenProxyHttps } : {}),
+    ...(tokenAccountEnabled && tokenAdminHttps ? { CINATOKEN_ADMIN_HTTPS: tokenAdminHttps } : {}),
     ...(admin
       ? { ADMINS: [admin] }
       : clearAdmins || previousBackend.vars?.ADMINS === undefined
@@ -725,6 +773,8 @@ export function createInstanceConfigs({
   };
   backend.ai = { binding: "WORKERS_AI" };
   backend.services = [
+    ...(tokenChatEnabled && tokenProxyService ? [{ binding: "CINATOKEN_PROXY", service: tokenProxyService }] : []),
+    ...(tokenAccountEnabled && tokenAdminService ? [{ binding: "CINATOKEN_ADMIN", service: tokenAdminService }] : []),
     {
       binding: "GATEKEEPER_CONTEXT",
       service: names.context,
@@ -804,7 +854,12 @@ export function createInstanceConfigs({
       names.router,
       previousConfig(configPaths.router),
   );
+  if (tokenEnabled) {
+    router.vars = { ...router.vars, CINATOKEN_CATALOG_ORIGIN: publicBaseUrl,
+      ...(tokenStaging ? { CINATOKEN_STAGING: "true" } : {}) };
+  }
   router.services = [
+    ...(tokenStaging ? [{ binding: "CINATOKEN_CATALOG", service: tokenStagingProxy }] : []),
     { binding: "WORKSHOP_BACKEND", service: names.backend },
     { binding: "GATEKEEPER_CONTEXT", service: names.context },
     { binding: "GATEKEEPER_SCHEDULER", service: names.scheduler },
@@ -833,6 +888,10 @@ export function createInstanceConfigs({
     domain,
     publicBaseUrl,
     accessEnabled: Boolean(access),
+    tokenEnabled,
+    tokenStaging,
+    tokenAccountEnabled,
+    tokenChatEnabled,
     aiGatewayEnabled: Boolean(gateway),
     slug,
     stateDir,
@@ -1155,6 +1214,12 @@ async function main() {
     workspaceAttachmentLimitCount: args.workspaceAttachmentLimitCount,
     accessIssuer: args.accessIssuer,
     accessAudience: args.accessAudience,
+    tokenDomain: process.env.CINASEEK_TOKEN_DOMAIN,
+    tokenStagingProxy: process.env.CINASEEK_TOKEN_STAGING_PROXY,
+    tokenAdminService: process.env.CINASEEK_TOKEN_ADMIN_SERVICE,
+    tokenProxyService: process.env.CINASEEK_TOKEN_PROXY_SERVICE,
+    tokenProxyHttps: process.env.CINASEEK_TOKEN_PROXY_HTTPS,
+    tokenAdminHttps: process.env.CINASEEK_TOKEN_ADMIN_HTTPS,
     flagshipAppId: args.flagshipAppId,
     productAnalyticsStreamId: args.productAnalyticsStreamId,
     aiGateway: args.aiGateway,
@@ -1220,7 +1285,13 @@ async function main() {
   run(process.execPath, [TYPESCRIPT_CLI], { cwd: frontendDir });
   run(process.execPath, [VITE_CLI, "build"], {
     cwd: frontendDir,
-    env: { ...process.env, VITE_CF_ACCESS_MODE: String(instance.accessEnabled) },
+    env: {
+      ...process.env,
+      VITE_CF_ACCESS_MODE: String(instance.accessEnabled),
+      VITE_CINATOKEN_ENABLED: String(instance.tokenEnabled),
+      VITE_CINATOKEN_STAGING_ORIGIN: instance.tokenStaging ? instance.publicBaseUrl : "",
+      VITE_CINATOKEN_ACCOUNT_ENABLED: String(instance.tokenAccountEnabled),
+    },
   });
 
   if (!args.dryRun) {
@@ -1235,6 +1306,12 @@ async function main() {
   }
 
   const backendConfigPath = instance.configPaths["workshop-backend"];
+  if (!args.dryRun && instance.tokenAccountEnabled) {
+    // The frontend build and generated configs never receive either value.
+    planRequiredWorkerSecrets(readRemoteSecretNames(backendConfigPath), [
+      "CINASEEK_SERVICE_SECRET", ...(instance.tokenChatEnabled ? ["CINASEEK_INFERENCE_SECRET"] : []),
+    ], new Set());
+  }
   if (!args.dryRun && instance.aiGatewayEnabled) {
     const remoteSecrets = readRemoteSecretNames(backendConfigPath);
     const secretAction = planAiGatewaySecret(remoteSecrets, Boolean(aiGatewayToken));

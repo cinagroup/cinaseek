@@ -1,5 +1,7 @@
+import { tokenAccountEnabled } from "../features/cinatoken/navigation";
+import { useCurrentModels } from "../features/cinatoken/useCurrentModels";
 import { classifyRpcError, logRpcFailure } from "../rpcErrors";
-import { useState, useEffect, useRef, useCallback, type FormEvent } from "react";
+import { useState, useEffect, useEffectEvent, useRef, useCallback, type FormEvent } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useKumoToastManager } from "@cloudflare/kumo";
 import { CaretDown, Plug, Plus } from "@phosphor-icons/react";
@@ -194,8 +196,9 @@ export function HomePageContent({ prompt }: HomeSearch) {
   const navigate = useNavigate();
   const { add: addToast } = useKumoToastManager();
 
-  const [models, setModels] = useState<AiChatAuthorInfo[]>([]);
-  const [selectedModel, setSelectedModel] = useState<string | null>(null);
+  const [initialModels, setModels] = useState<AiChatAuthorInfo[]>([]);
+  const [selection, setSelectedModel] = useState<string | null>(null);
+  const { models, selectedModel } = useCurrentModels(authenticatedApi, initialModels, selection, () => setSelectedModel(null));
   // Bumped each time a task suggestion is picked; the composer re-seeds its text off the nonce.
   const [seed, setSeed] = useState<{ text: string; nonce: number } | null>(null);
 
@@ -205,26 +208,30 @@ export function HomePageContent({ prompt }: HomeSearch) {
     navigate({ to: "/", search: {}, replace: true });
   }, [navigate, prompt]);
 
+  // Kumo creates a new toast wrapper on every render. A notification change must
+  // not reload the catalog and overwrite the user's explicit model selection.
+  const reportModelError = useEffectEvent((err: unknown) => {
+    logRpcFailure("Failed to fetch models:", err);
+    if (classifyRpcError(err) !== "connection") {
+      addToast({ title: t('errors.models'), variant: "error" });
+    }
+  });
+
   useEffect(() => {
     let cancelled = false;
-    authenticatedApi.listModels()
+    authenticatedApi.listModels(tokenAccountEnabled)
       .then((list) => {
         if (cancelled) return;
         setModels(list);
         setSelectedModel(getStoredSelectedModel(list));
       })
       .catch((err) => {
-        logRpcFailure("Failed to fetch models:", err);
-        // Toast unless it's a connection error (reconnect refetches); a do-reset here already
-        // survived the Worker's same-colo retry, so the user should hear about it.
-        if (classifyRpcError(err) !== "connection") {
-          addToast({ title: t('errors.models'), variant: "error" });
-        }
+        if (!cancelled) reportModelError(err);
       });
     return () => {
       cancelled = true;
     };
-  }, [authenticatedApi, addToast, t]);
+  }, [authenticatedApi]);
 
   const handleModelChange = useCallback((value: string | null) => {
     setSelectedModel(value);

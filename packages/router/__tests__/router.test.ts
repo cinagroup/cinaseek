@@ -135,3 +135,61 @@ describe('wrangler.jsonc contract', () => {
     });
   });
 });
+
+describe('CinaToken public catalog', () => {
+  it('remains off by default and outside the SPA fallback', async () => {
+    const path = '/token-catalog/v1/models';
+    const env = makeEnv({ASSETS: stubFetcher('assets')});
+    expect(await route(env, path)).toBe('');
+    expect(configCatalogPaths()).toContain(path);
+    function configCatalogPaths() { return parse(wranglerConfigText).assets.run_worker_first; }
+  });
+
+  it('only sends an anonymous GET and strips upstream cookies', async () => {
+    const {publicTokenCatalog} = await import('../src/token-catalog');
+    const origin = 'https://seek.example';
+    const target = origin + '/token-catalog/v1/models';
+    const req = new Request(target, {headers: {Cookie: 'private', Authorization: 'private'}});
+    const send: typeof fetch = async (url, options) => {
+      expect(String(url)).toEqual('https://api.token.cinaseek.si/catalog/models');
+      expect(options?.headers).toEqual({Accept: 'application/json'});
+      expect(options?.redirect).toBe('manual');
+      return Response.json({data: []}, {headers: {'Set-Cookie': 'forbidden'}});
+    };
+    const response = await publicTokenCatalog(req, origin, send);
+    expect(response.status).toBe(200);
+    expect(response.headers.get('Set-Cookie')).toBeNull();
+    expect((await publicTokenCatalog(req, undefined, send)).status).toBe(404);
+    expect((await publicTokenCatalog(req, 'https://other.example', send)).status).toBe(404);
+    expect((await publicTokenCatalog(new Request(target + '?key=x'), origin, send)).status).toBe(404);
+    expect((await publicTokenCatalog(new Request(target, {method: 'POST'}), origin, send)).status).toBe(405);
+    expect((await publicTokenCatalog(req, origin, async () => new Response('<html>'))).status).toBe(503);
+  });
+});
+
+describe("isolated CinaToken catalog", () => {
+  const origin = "https://seek.example";
+  const request = () => new Request(origin + "/token-catalog/v1/models", {
+    headers: {"cf-access-jwt-assertion":"private", authorization:"private", cookie:"private"},
+  });
+  it("uses the bound proxy exclusively and sends only anonymous requests", async () => {
+    const calls: Request[] = [];
+    const binding = {fetch: async (url: string, init: RequestInit) => {
+      calls.push(new Request(url, init));
+      return Response.json({models:[]}, {headers:{"set-cookie":"forbidden"}});
+    }};
+    const base = {CINATOKEN_CATALOG_ORIGIN:origin,CINATOKEN_STAGING:"true",CINATOKEN_CATALOG:binding};
+    const response = await router.fetch(request(),makeEnv(base),{} as ExecutionContext);
+    expect(response.status).toBe(200);
+    expect(response.headers.has("set-cookie")).toBe(false);
+    expect(calls).toHaveLength(1);
+    expect(calls[0].url).toBe("https://cinatoken-proxy.invalid/catalog/models");
+    expect(Array.from(calls[0].headers.entries())).toEqual([["accept","application/json"]]);
+    expect(calls[0].redirect).toBe("manual");
+    for(const change of [{CINATOKEN_CATALOG:undefined},{CINATOKEN_STAGING:undefined},
+        {CINATOKEN_STAGING:"false"},{CINATOKEN_CATALOG:{fetch:async()=>{throw new Error()}}}]){
+      expect((await router.fetch(request(),makeEnv({...base,...change}),{} as ExecutionContext)).status).toBe(503);
+    }
+    expect(calls).toHaveLength(1);
+  });
+});

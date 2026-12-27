@@ -39,6 +39,10 @@
       "types": "./src/code-change.ts",
       "import": "./src/code-change.ts"
     },
+    "./cinatoken": {
+      "types": "./src/cinatoken.ts",
+      "import": "./src/cinatoken.ts"
+    },
     "./theme": {
       "types": "./src/theme.ts",
       "import": "./src/theme.ts"
