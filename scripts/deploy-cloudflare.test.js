@@ -11,6 +11,7 @@ import {
   normalizeAccessIssuer,
   normalizeAiGatewayOptions,
   normalizeDomain,
+  shopEnabledForDomain,
   normalizeFlagshipAppId,
   normalizePipelineStreamId,
   parseArgs,
@@ -21,6 +22,13 @@ import {
 } from "./deploy-cloudflare.mjs";
 
 const ROOT = resolve(import.meta.dirname, "..");
+
+test("Shop content requires an exact, explicit deployment target", () => {
+  assert.equal(shopEnabledForDomain("cinaseek.ai"), false);
+  assert.equal(shopEnabledForDomain("cinaseek.ai", "CinaSeek.AI."), true);
+  assert.equal(shopEnabledForDomain("other.cinaseek.ai", "cinaseek.ai"), false);
+  assert.throws(() => shopEnabledForDomain("cinaseek.ai", "*.cinaseek.ai"));
+});
 
 const accessChallenge = () => new Response(null, {
   status: 302,
@@ -301,6 +309,40 @@ test("requires complete OAuth Worker credentials and reuses remote secrets", () 
       () => planRequiredWorkerSecrets(new Set(["CLIENT_ID"]), required, new Set()),
       /Missing required Worker secrets: CLIENT_SECRET/,
   );
+});
+
+const shopBindings = instance => instance.configs["workshop-backend"].services.filter(s => s.binding === "SHOP_BUYER");
+
+test("only the selected Access instance can have the named Shop binding", () => {
+  const base = {
+    root: ROOT, stateDir: join(ROOT, ".wrangler", "test-config-does-not-exist"),
+    domain: "seek.example", shopDomain: "seek.example", shopService: "cinashop-api-stage",
+  };
+  const access = { accessIssuer: "https://team.cloudflareaccess.com", accessAudience: "test" };
+  const selected = createInstanceConfigs({ ...base, ...access });
+  assert.equal(selected.shopProductsEnabled, true);
+  assert.equal(selected.shopBuyerEnabled, false);
+  const buyer = createInstanceConfigs({ ...base, ...access, shopStoreOrigin: "https://store.example" });
+  assert.equal(buyer.shopBuyerEnabled, true);
+  assert.equal(buyer.configs["workshop-backend"].vars.SHOP_STORE_ORIGIN, "https://store.example");
+  for (const shopStoreOrigin of ["https://seek.example", "http://wrong.test", "https://shop.example/path"]) {
+    assert.throws(() => createInstanceConfigs({ ...base, ...access, shopStoreOrigin }), /store origin/);
+  }
+  assert.equal(selected.shopStoreLinks, false);
+  assert.equal(createInstanceConfigs({ ...base, ...access, shopService: "cinashop-api" }).shopStoreLinks, true);
+  assert.equal(createInstanceConfigs({ ...base, domain: "other.example", shopService: "cinashop-api" }).shopStoreLinks, false);
+  assert.deepEqual(shopBindings(selected), [{
+    binding: "SHOP_BUYER", service: "cinashop-api-stage", entrypoint: "SeekBuyer",
+    props: { sharingDomain: "https://seek.example" },
+  }]);
+  assert.deepEqual(shopBindings(createInstanceConfigs({ ...base, domain: "other.example" })), []);
+  const contentOnly = createInstanceConfigs({ ...base, shopService: undefined });
+  assert.equal(contentOnly.shopEnabled, true);
+  assert.equal(contentOnly.shopProductsEnabled, false);
+  assert.deepEqual(shopBindings(contentOnly), []);
+  assert.throws(() => createInstanceConfigs(base), /Access/);
+  assert.throws(() => createInstanceConfigs({ ...base, ...access, shopService: "https://api.example" }), /Worker/);
+  assert.throws(() => createInstanceConfigs({ ...base, ...access, shopDomain: "" }), /SHOP_DOMAIN/);
 });
 
 test("creates an internal core topology with one public custom domain", () => {
@@ -737,6 +779,29 @@ test("CinaToken public catalog is opt-in and scoped to the exact target", () => 
     assert.equal(other.configs.router.vars?.CINATOKEN_CATALOG_ORIGIN, undefined);
   }
   assert.throws(() => createInstanceConfigs({...base, tokenDomain: "*.example"}));
+});
+
+test("both public sidebar entries work without buyer, account or inference bindings", () => {
+  const target = "seek.example";
+  const settings = {
+    root: ROOT, stateDir: join(ROOT, ".wrangler", "test-config-does-not-exist"),
+    shopDomain: target, tokenDomain: target,
+    accessIssuer: "https://team.cloudflareaccess.com", accessAudience: "aud",
+  };
+  for (const domain of [target, "other.example"]) {
+    const instance = createInstanceConfigs({ ...settings, domain });
+    assert.equal(instance.shopEnabled, domain === target);
+    assert.equal(instance.tokenEnabled, domain === target);
+    assert.equal(instance.shopProductsEnabled, false);
+    assert.equal(instance.shopBuyerEnabled, false);
+    assert.equal(instance.tokenAccountEnabled, false);
+    assert.equal(instance.tokenChatEnabled, false);
+    const backend = instance.configs["workshop-backend"];
+    assert.equal(backend.services.some(({ binding }) =>
+      ["SHOP_BUYER", "CINATOKEN_ADMIN", "CINATOKEN_PROXY"].includes(binding)), false);
+    assert.equal(instance.configs.router.vars?.CINATOKEN_CATALOG_ORIGIN,
+      domain === target ? "https://" + target : undefined);
+  }
 });
 
 test("CinaToken accounts require an exact instance, Access and one server-only transport", () => {

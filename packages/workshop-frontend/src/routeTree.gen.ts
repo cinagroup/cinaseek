@@ -15,10 +15,12 @@ import { Route as BlueprintsRouteImport } from './routes/blueprints'
 import { Route as ContextRouteImport } from './routes/context'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as GatekeepersRouteImport } from './routes/gatekeepers'
+import { Route as HaineiRouteImport } from './routes/hainei'
 import { Route as OutputsRouteImport } from './routes/outputs'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ProvidersRouteImport } from './routes/providers'
 import { Route as SecurityRouteImport } from './routes/security'
+import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as TokenRouteImport } from './routes/token'
@@ -29,13 +31,29 @@ import { Route as GadgetIdRouteImport } from './routes/gadget.$id'
 import { Route as GatekeepersAppIdRouteImport } from './routes/gatekeepers_.$appId'
 import { Route as LegalPrivacyRouteImport } from './routes/legal.privacy'
 import { Route as LegalTermsRouteImport } from './routes/legal.terms'
+import { Route as ShopIndexRouteImport } from './routes/shop.index'
+import { Route as ShopAccountRouteImport } from './routes/shop.account'
+import { Route as ShopCartRouteImport } from './routes/shop.cart'
+import { Route as ShopCheckoutRouteImport } from './routes/shop.checkout'
+import { Route as ShopProductsRouteImport } from './routes/shop.products'
 import { Route as TokenIndexRouteImport } from './routes/token.index'
 import { Route as TokenAccountRouteImport } from './routes/token.account'
 import { Route as TokenModelsRouteImport } from './routes/token.models'
 import { Route as TokenProvidersRouteImport } from './routes/token.providers'
 import { Route as TokenUsageRouteImport } from './routes/token.usage'
 import { Route as WorkspaceIdRouteImport } from './routes/workspace.$id'
+import { Route as ShopGuidesIndexRouteImport } from './routes/shop.guides.index'
+import { Route as ShopGuidesSlugRouteImport } from './routes/shop.guides.$slug'
+import { Route as ShopOrdersIndexRouteImport } from './routes/shop.orders.index'
+import { Route as ShopOrdersOrderIdRouteImport } from './routes/shop.orders.$orderId'
+import { Route as ShopProductsIndexRouteImport } from './routes/shop.products.index'
+import { Route as ShopProductsIdRouteImport } from './routes/shop.products.$id'
+import { Route as ShopServicesIndexRouteImport } from './routes/shop.services.index'
 import { Route as TokenModelsIndexRouteImport } from './routes/token.models.index'
+import { Route as ShopServicesGuidesSlugRouteImport } from './routes/shop.services.guides.$slug'
+import { Route as ShopServicesProjectsIdRouteImport } from './routes/shop.services.projects.$id'
+import { Route as ShopSupportRefundsIndexRouteImport } from './routes/shop.support.refunds.index'
+import { Route as ShopSupportRefundsRefRouteImport } from './routes/shop.support.refunds.$ref'
 import { Route as TokenModelsVendorSlugRouteImport } from './routes/token.models.$vendor.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -68,6 +86,11 @@ const GatekeepersRoute = GatekeepersRouteImport.update({
   path: '/gatekeepers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HaineiRoute = HaineiRouteImport.update({
+  id: '/hainei',
+  path: '/hainei',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OutputsRoute = OutputsRouteImport.update({
   id: '/outputs',
   path: '/outputs',
@@ -86,6 +109,11 @@ const ProvidersRoute = ProvidersRouteImport.update({
 const SecurityRoute = SecurityRouteImport.update({
   id: '/security',
   path: '/security',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SignupRoute = SignupRouteImport.update({
@@ -138,6 +166,31 @@ const LegalTermsRoute = LegalTermsRouteImport.update({
   path: '/legal/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShopIndexRoute = ShopIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ShopRoute,
+} as any)
+const ShopAccountRoute = ShopAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => ShopRoute,
+} as any)
+const ShopCartRoute = ShopCartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => ShopRoute,
+} as any)
+const ShopCheckoutRoute = ShopCheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => ShopRoute,
+} as any)
+const ShopProductsRoute = ShopProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
+  getParentRoute: () => ShopRoute,
+} as any)
 const TokenIndexRoute = TokenIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -168,10 +221,65 @@ const WorkspaceIdRoute = WorkspaceIdRouteImport.update({
   path: '/workspace/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShopGuidesIndexRoute = ShopGuidesIndexRouteImport.update({
+  id: '/guides/',
+  path: '/guides/',
+  getParentRoute: () => ShopRoute,
+} as any)
+const ShopGuidesSlugRoute = ShopGuidesSlugRouteImport.update({
+  id: '/guides/$slug',
+  path: '/guides/$slug',
+  getParentRoute: () => ShopRoute,
+} as any)
+const ShopOrdersIndexRoute = ShopOrdersIndexRouteImport.update({
+  id: '/orders/',
+  path: '/orders/',
+  getParentRoute: () => ShopRoute,
+} as any)
+const ShopOrdersOrderIdRoute = ShopOrdersOrderIdRouteImport.update({
+  id: '/orders/$orderId',
+  path: '/orders/$orderId',
+  getParentRoute: () => ShopRoute,
+} as any)
+const ShopProductsIndexRoute = ShopProductsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ShopProductsRoute,
+} as any)
+const ShopProductsIdRoute = ShopProductsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ShopProductsRoute,
+} as any)
+const ShopServicesIndexRoute = ShopServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => ShopRoute,
+} as any)
 const TokenModelsIndexRoute = TokenModelsIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => TokenModelsRoute,
+} as any)
+const ShopServicesGuidesSlugRoute = ShopServicesGuidesSlugRouteImport.update({
+  id: '/services/guides/$slug',
+  path: '/services/guides/$slug',
+  getParentRoute: () => ShopRoute,
+} as any)
+const ShopServicesProjectsIdRoute = ShopServicesProjectsIdRouteImport.update({
+  id: '/services/projects/$id',
+  path: '/services/projects/$id',
+  getParentRoute: () => ShopRoute,
+} as any)
+const ShopSupportRefundsIndexRoute = ShopSupportRefundsIndexRouteImport.update({
+  id: '/support/refunds/',
+  path: '/support/refunds/',
+  getParentRoute: () => ShopRoute,
+} as any)
+const ShopSupportRefundsRefRoute = ShopSupportRefundsRefRouteImport.update({
+  id: '/support/refunds/$ref',
+  path: '/support/refunds/$ref',
+  getParentRoute: () => ShopRoute,
 } as any)
 const TokenModelsVendorSlugRoute = TokenModelsVendorSlugRouteImport.update({
   id: '/$vendor/$slug',
@@ -186,10 +294,12 @@ export interface FileRoutesByFullPath {
   '/context': typeof ContextRoute
   '/explore': typeof ExploreRoute
   '/gatekeepers': typeof GatekeepersRoute
+  '/hainei': typeof HaineiRoute
   '/outputs': typeof OutputsRoute
   '/profile': typeof ProfileRoute
   '/providers': typeof ProvidersRoute
   '/security': typeof SecurityRoute
+  '/shop': typeof ShopRouteWithChildren
   '/signup': typeof SignupRoute
   '/support': typeof SupportRoute
   '/token': typeof TokenRouteWithChildren
@@ -200,14 +310,30 @@ export interface FileRoutesByFullPath {
   '/gatekeepers/$appId': typeof GatekeepersAppIdRoute
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/terms': typeof LegalTermsRoute
+  '/shop/account': typeof ShopAccountRoute
+  '/shop/cart': typeof ShopCartRoute
+  '/shop/checkout': typeof ShopCheckoutRoute
+  '/shop/products': typeof ShopProductsRouteWithChildren
   '/token/account': typeof TokenAccountRoute
   '/token/models': typeof TokenModelsRouteWithChildren
   '/token/providers': typeof TokenProvidersRoute
   '/token/usage': typeof TokenUsageRoute
   '/workspace/$id': typeof WorkspaceIdRoute
+  '/shop/': typeof ShopIndexRoute
   '/token/': typeof TokenIndexRoute
+  '/shop/guides/$slug': typeof ShopGuidesSlugRoute
+  '/shop/orders/$orderId': typeof ShopOrdersOrderIdRoute
+  '/shop/products/$id': typeof ShopProductsIdRoute
+  '/shop/guides/': typeof ShopGuidesIndexRoute
+  '/shop/orders/': typeof ShopOrdersIndexRoute
+  '/shop/products/': typeof ShopProductsIndexRoute
+  '/shop/services/': typeof ShopServicesIndexRoute
   '/token/models/': typeof TokenModelsIndexRoute
+  '/shop/services/guides/$slug': typeof ShopServicesGuidesSlugRoute
+  '/shop/services/projects/$id': typeof ShopServicesProjectsIdRoute
+  '/shop/support/refunds/$ref': typeof ShopSupportRefundsRefRoute
   '/token/models/$vendor/$slug': typeof TokenModelsVendorSlugRoute
+  '/shop/support/refunds/': typeof ShopSupportRefundsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -216,6 +342,7 @@ export interface FileRoutesByTo {
   '/context': typeof ContextRoute
   '/explore': typeof ExploreRoute
   '/gatekeepers': typeof GatekeepersRoute
+  '/hainei': typeof HaineiRoute
   '/outputs': typeof OutputsRoute
   '/profile': typeof ProfileRoute
   '/providers': typeof ProvidersRoute
@@ -229,13 +356,28 @@ export interface FileRoutesByTo {
   '/gatekeepers/$appId': typeof GatekeepersAppIdRoute
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/terms': typeof LegalTermsRoute
+  '/shop/account': typeof ShopAccountRoute
+  '/shop/cart': typeof ShopCartRoute
+  '/shop/checkout': typeof ShopCheckoutRoute
   '/token/account': typeof TokenAccountRoute
   '/token/providers': typeof TokenProvidersRoute
   '/token/usage': typeof TokenUsageRoute
   '/workspace/$id': typeof WorkspaceIdRoute
+  '/shop': typeof ShopIndexRoute
   '/token': typeof TokenIndexRoute
+  '/shop/guides/$slug': typeof ShopGuidesSlugRoute
+  '/shop/orders/$orderId': typeof ShopOrdersOrderIdRoute
+  '/shop/products/$id': typeof ShopProductsIdRoute
+  '/shop/guides': typeof ShopGuidesIndexRoute
+  '/shop/orders': typeof ShopOrdersIndexRoute
+  '/shop/products': typeof ShopProductsIndexRoute
+  '/shop/services': typeof ShopServicesIndexRoute
   '/token/models': typeof TokenModelsIndexRoute
+  '/shop/services/guides/$slug': typeof ShopServicesGuidesSlugRoute
+  '/shop/services/projects/$id': typeof ShopServicesProjectsIdRoute
+  '/shop/support/refunds/$ref': typeof ShopSupportRefundsRefRoute
   '/token/models/$vendor/$slug': typeof TokenModelsVendorSlugRoute
+  '/shop/support/refunds': typeof ShopSupportRefundsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -245,10 +387,12 @@ export interface FileRoutesById {
   '/context': typeof ContextRoute
   '/explore': typeof ExploreRoute
   '/gatekeepers': typeof GatekeepersRoute
+  '/hainei': typeof HaineiRoute
   '/outputs': typeof OutputsRoute
   '/profile': typeof ProfileRoute
   '/providers': typeof ProvidersRoute
   '/security': typeof SecurityRoute
+  '/shop': typeof ShopRouteWithChildren
   '/signup': typeof SignupRoute
   '/support': typeof SupportRoute
   '/token': typeof TokenRouteWithChildren
@@ -259,14 +403,30 @@ export interface FileRoutesById {
   '/gatekeepers_/$appId': typeof GatekeepersAppIdRoute
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/terms': typeof LegalTermsRoute
+  '/shop/account': typeof ShopAccountRoute
+  '/shop/cart': typeof ShopCartRoute
+  '/shop/checkout': typeof ShopCheckoutRoute
+  '/shop/products': typeof ShopProductsRouteWithChildren
   '/token/account': typeof TokenAccountRoute
   '/token/models': typeof TokenModelsRouteWithChildren
   '/token/providers': typeof TokenProvidersRoute
   '/token/usage': typeof TokenUsageRoute
   '/workspace/$id': typeof WorkspaceIdRoute
+  '/shop/': typeof ShopIndexRoute
   '/token/': typeof TokenIndexRoute
+  '/shop/guides/$slug': typeof ShopGuidesSlugRoute
+  '/shop/orders/$orderId': typeof ShopOrdersOrderIdRoute
+  '/shop/products/$id': typeof ShopProductsIdRoute
+  '/shop/guides/': typeof ShopGuidesIndexRoute
+  '/shop/orders/': typeof ShopOrdersIndexRoute
+  '/shop/products/': typeof ShopProductsIndexRoute
+  '/shop/services/': typeof ShopServicesIndexRoute
   '/token/models/': typeof TokenModelsIndexRoute
+  '/shop/services/guides/$slug': typeof ShopServicesGuidesSlugRoute
+  '/shop/services/projects/$id': typeof ShopServicesProjectsIdRoute
+  '/shop/support/refunds/$ref': typeof ShopSupportRefundsRefRoute
   '/token/models/$vendor/$slug': typeof TokenModelsVendorSlugRoute
+  '/shop/support/refunds/': typeof ShopSupportRefundsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -277,10 +437,12 @@ export interface FileRouteTypes {
     | '/context'
     | '/explore'
     | '/gatekeepers'
+    | '/hainei'
     | '/outputs'
     | '/profile'
     | '/providers'
     | '/security'
+    | '/shop'
     | '/signup'
     | '/support'
     | '/token'
@@ -291,14 +453,30 @@ export interface FileRouteTypes {
     | '/gatekeepers/$appId'
     | '/legal/privacy'
     | '/legal/terms'
+    | '/shop/account'
+    | '/shop/cart'
+    | '/shop/checkout'
+    | '/shop/products'
     | '/token/account'
     | '/token/models'
     | '/token/providers'
     | '/token/usage'
     | '/workspace/$id'
+    | '/shop/'
     | '/token/'
+    | '/shop/guides/$slug'
+    | '/shop/orders/$orderId'
+    | '/shop/products/$id'
+    | '/shop/guides/'
+    | '/shop/orders/'
+    | '/shop/products/'
+    | '/shop/services/'
     | '/token/models/'
+    | '/shop/services/guides/$slug'
+    | '/shop/services/projects/$id'
+    | '/shop/support/refunds/$ref'
     | '/token/models/$vendor/$slug'
+    | '/shop/support/refunds/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -307,6 +485,7 @@ export interface FileRouteTypes {
     | '/context'
     | '/explore'
     | '/gatekeepers'
+    | '/hainei'
     | '/outputs'
     | '/profile'
     | '/providers'
@@ -320,13 +499,28 @@ export interface FileRouteTypes {
     | '/gatekeepers/$appId'
     | '/legal/privacy'
     | '/legal/terms'
+    | '/shop/account'
+    | '/shop/cart'
+    | '/shop/checkout'
     | '/token/account'
     | '/token/providers'
     | '/token/usage'
     | '/workspace/$id'
+    | '/shop'
     | '/token'
+    | '/shop/guides/$slug'
+    | '/shop/orders/$orderId'
+    | '/shop/products/$id'
+    | '/shop/guides'
+    | '/shop/orders'
+    | '/shop/products'
+    | '/shop/services'
     | '/token/models'
+    | '/shop/services/guides/$slug'
+    | '/shop/services/projects/$id'
+    | '/shop/support/refunds/$ref'
     | '/token/models/$vendor/$slug'
+    | '/shop/support/refunds'
   id:
     | '__root__'
     | '/'
@@ -335,10 +529,12 @@ export interface FileRouteTypes {
     | '/context'
     | '/explore'
     | '/gatekeepers'
+    | '/hainei'
     | '/outputs'
     | '/profile'
     | '/providers'
     | '/security'
+    | '/shop'
     | '/signup'
     | '/support'
     | '/token'
@@ -349,14 +545,30 @@ export interface FileRouteTypes {
     | '/gatekeepers_/$appId'
     | '/legal/privacy'
     | '/legal/terms'
+    | '/shop/account'
+    | '/shop/cart'
+    | '/shop/checkout'
+    | '/shop/products'
     | '/token/account'
     | '/token/models'
     | '/token/providers'
     | '/token/usage'
     | '/workspace/$id'
+    | '/shop/'
     | '/token/'
+    | '/shop/guides/$slug'
+    | '/shop/orders/$orderId'
+    | '/shop/products/$id'
+    | '/shop/guides/'
+    | '/shop/orders/'
+    | '/shop/products/'
+    | '/shop/services/'
     | '/token/models/'
+    | '/shop/services/guides/$slug'
+    | '/shop/services/projects/$id'
+    | '/shop/support/refunds/$ref'
     | '/token/models/$vendor/$slug'
+    | '/shop/support/refunds/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -366,10 +578,12 @@ export interface RootRouteChildren {
   ContextRoute: typeof ContextRoute
   ExploreRoute: typeof ExploreRoute
   GatekeepersRoute: typeof GatekeepersRoute
+  HaineiRoute: typeof HaineiRoute
   OutputsRoute: typeof OutputsRoute
   ProfileRoute: typeof ProfileRoute
   ProvidersRoute: typeof ProvidersRoute
   SecurityRoute: typeof SecurityRoute
+  ShopRoute: typeof ShopRouteWithChildren
   SignupRoute: typeof SignupRoute
   SupportRoute: typeof SupportRoute
   TokenRoute: typeof TokenRouteWithChildren
@@ -427,6 +641,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GatekeepersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hainei': {
+      id: '/hainei'
+      path: '/hainei'
+      fullPath: '/hainei'
+      preLoaderRoute: typeof HaineiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/outputs': {
       id: '/outputs'
       path: '/outputs'
@@ -453,6 +674,13 @@ declare module '@tanstack/react-router' {
       path: '/security'
       fullPath: '/security'
       preLoaderRoute: typeof SecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/signup': {
@@ -525,6 +753,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LegalTermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shop/': {
+      id: '/shop/'
+      path: '/'
+      fullPath: '/shop/'
+      preLoaderRoute: typeof ShopIndexRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/shop/account': {
+      id: '/shop/account'
+      path: '/account'
+      fullPath: '/shop/account'
+      preLoaderRoute: typeof ShopAccountRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/shop/cart': {
+      id: '/shop/cart'
+      path: '/cart'
+      fullPath: '/shop/cart'
+      preLoaderRoute: typeof ShopCartRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/shop/checkout': {
+      id: '/shop/checkout'
+      path: '/checkout'
+      fullPath: '/shop/checkout'
+      preLoaderRoute: typeof ShopCheckoutRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/shop/products': {
+      id: '/shop/products'
+      path: '/products'
+      fullPath: '/shop/products'
+      preLoaderRoute: typeof ShopProductsRouteImport
+      parentRoute: typeof ShopRoute
+    }
     '/token/': {
       id: '/token/'
       path: '/'
@@ -567,12 +830,89 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkspaceIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shop/guides/': {
+      id: '/shop/guides/'
+      path: '/guides'
+      fullPath: '/shop/guides/'
+      preLoaderRoute: typeof ShopGuidesIndexRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/shop/guides/$slug': {
+      id: '/shop/guides/$slug'
+      path: '/guides/$slug'
+      fullPath: '/shop/guides/$slug'
+      preLoaderRoute: typeof ShopGuidesSlugRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/shop/orders/': {
+      id: '/shop/orders/'
+      path: '/orders'
+      fullPath: '/shop/orders/'
+      preLoaderRoute: typeof ShopOrdersIndexRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/shop/orders/$orderId': {
+      id: '/shop/orders/$orderId'
+      path: '/orders/$orderId'
+      fullPath: '/shop/orders/$orderId'
+      preLoaderRoute: typeof ShopOrdersOrderIdRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/shop/products/': {
+      id: '/shop/products/'
+      path: '/'
+      fullPath: '/shop/products/'
+      preLoaderRoute: typeof ShopProductsIndexRouteImport
+      parentRoute: typeof ShopProductsRoute
+    }
+    '/shop/products/$id': {
+      id: '/shop/products/$id'
+      path: '/$id'
+      fullPath: '/shop/products/$id'
+      preLoaderRoute: typeof ShopProductsIdRouteImport
+      parentRoute: typeof ShopProductsRoute
+    }
+    '/shop/services/': {
+      id: '/shop/services/'
+      path: '/services'
+      fullPath: '/shop/services/'
+      preLoaderRoute: typeof ShopServicesIndexRouteImport
+      parentRoute: typeof ShopRoute
+    }
     '/token/models/': {
       id: '/token/models/'
       path: '/'
       fullPath: '/token/models/'
       preLoaderRoute: typeof TokenModelsIndexRouteImport
       parentRoute: typeof TokenModelsRoute
+    }
+    '/shop/services/guides/$slug': {
+      id: '/shop/services/guides/$slug'
+      path: '/services/guides/$slug'
+      fullPath: '/shop/services/guides/$slug'
+      preLoaderRoute: typeof ShopServicesGuidesSlugRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/shop/services/projects/$id': {
+      id: '/shop/services/projects/$id'
+      path: '/services/projects/$id'
+      fullPath: '/shop/services/projects/$id'
+      preLoaderRoute: typeof ShopServicesProjectsIdRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/shop/support/refunds/': {
+      id: '/shop/support/refunds/'
+      path: '/support/refunds'
+      fullPath: '/shop/support/refunds/'
+      preLoaderRoute: typeof ShopSupportRefundsIndexRouteImport
+      parentRoute: typeof ShopRoute
+    }
+    '/shop/support/refunds/$ref': {
+      id: '/shop/support/refunds/$ref'
+      path: '/support/refunds/$ref'
+      fullPath: '/shop/support/refunds/$ref'
+      preLoaderRoute: typeof ShopSupportRefundsRefRouteImport
+      parentRoute: typeof ShopRoute
     }
     '/token/models/$vendor/$slug': {
       id: '/token/models/$vendor/$slug'
@@ -583,6 +923,56 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface ShopProductsRouteChildren {
+  ShopProductsIdRoute: typeof ShopProductsIdRoute
+  ShopProductsIndexRoute: typeof ShopProductsIndexRoute
+}
+
+const ShopProductsRouteChildren: ShopProductsRouteChildren = {
+  ShopProductsIdRoute: ShopProductsIdRoute,
+  ShopProductsIndexRoute: ShopProductsIndexRoute,
+}
+
+const ShopProductsRouteWithChildren = ShopProductsRoute._addFileChildren(
+  ShopProductsRouteChildren,
+)
+
+interface ShopRouteChildren {
+  ShopAccountRoute: typeof ShopAccountRoute
+  ShopCartRoute: typeof ShopCartRoute
+  ShopCheckoutRoute: typeof ShopCheckoutRoute
+  ShopProductsRoute: typeof ShopProductsRouteWithChildren
+  ShopIndexRoute: typeof ShopIndexRoute
+  ShopGuidesSlugRoute: typeof ShopGuidesSlugRoute
+  ShopOrdersOrderIdRoute: typeof ShopOrdersOrderIdRoute
+  ShopGuidesIndexRoute: typeof ShopGuidesIndexRoute
+  ShopOrdersIndexRoute: typeof ShopOrdersIndexRoute
+  ShopServicesIndexRoute: typeof ShopServicesIndexRoute
+  ShopServicesGuidesSlugRoute: typeof ShopServicesGuidesSlugRoute
+  ShopServicesProjectsIdRoute: typeof ShopServicesProjectsIdRoute
+  ShopSupportRefundsRefRoute: typeof ShopSupportRefundsRefRoute
+  ShopSupportRefundsIndexRoute: typeof ShopSupportRefundsIndexRoute
+}
+
+const ShopRouteChildren: ShopRouteChildren = {
+  ShopAccountRoute: ShopAccountRoute,
+  ShopCartRoute: ShopCartRoute,
+  ShopCheckoutRoute: ShopCheckoutRoute,
+  ShopProductsRoute: ShopProductsRouteWithChildren,
+  ShopIndexRoute: ShopIndexRoute,
+  ShopGuidesSlugRoute: ShopGuidesSlugRoute,
+  ShopOrdersOrderIdRoute: ShopOrdersOrderIdRoute,
+  ShopGuidesIndexRoute: ShopGuidesIndexRoute,
+  ShopOrdersIndexRoute: ShopOrdersIndexRoute,
+  ShopServicesIndexRoute: ShopServicesIndexRoute,
+  ShopServicesGuidesSlugRoute: ShopServicesGuidesSlugRoute,
+  ShopServicesProjectsIdRoute: ShopServicesProjectsIdRoute,
+  ShopSupportRefundsRefRoute: ShopSupportRefundsRefRoute,
+  ShopSupportRefundsIndexRoute: ShopSupportRefundsIndexRoute,
+}
+
+const ShopRouteWithChildren = ShopRoute._addFileChildren(ShopRouteChildren)
 
 interface TokenModelsRouteChildren {
   TokenModelsIndexRoute: typeof TokenModelsIndexRoute
@@ -623,10 +1013,12 @@ const rootRouteChildren: RootRouteChildren = {
   ContextRoute: ContextRoute,
   ExploreRoute: ExploreRoute,
   GatekeepersRoute: GatekeepersRoute,
+  HaineiRoute: HaineiRoute,
   OutputsRoute: OutputsRoute,
   ProfileRoute: ProfileRoute,
   ProvidersRoute: ProvidersRoute,
   SecurityRoute: SecurityRoute,
+  ShopRoute: ShopRouteWithChildren,
   SignupRoute: SignupRoute,
   SupportRoute: SupportRoute,
   TokenRoute: TokenRouteWithChildren,

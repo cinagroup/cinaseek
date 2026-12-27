@@ -1,4 +1,6 @@
+import { join } from 'node:path'
 import { defineConfig, loadEnv } from 'vite'
+import { shopContent } from './shopContent'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import tsconfigPaths from 'vite-tsconfig-paths'
@@ -71,6 +73,8 @@ export default defineConfig(({ mode }) => {
     // no such property, but the excess-property check doesn't reach spreads.
     ...runConfig,
     plugins: [
+      shopContent(env.VITE_SHOP_ENABLED === 'true' ||
+        (mode === 'development' && env.VITE_SHOP_ENABLED === undefined), join(import.meta.dirname, 'shop-content')),
       TanStackRouterVite({ target: 'react', autoCodeSplitting: true }),
       react(),
       tailwindcss(),
@@ -84,6 +88,7 @@ export default defineConfig(({ mode }) => {
         '/api/session': `http://${backendHost}`,
         '/token-catalog/': `http://${backendHost}`,
         '/api/token/': `http://${backendHost}`,
+        '/api/shop/': `http://${backendHost}`,
         '/api/client-errors': `http://${backendHost}`,
         '/blueprint-screenshot': `http://${backendHost}`,
         '/api/site-logo': `http://${backendHost}`,

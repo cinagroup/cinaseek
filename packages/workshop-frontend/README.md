@@ -4,6 +4,8 @@ Single-page app for the CinaSeek UI. Built with React, Kumo, and Vite.
 
 See [CinaToken](../../docs/cinatoken.md) for the model catalog, account linking, paid chat and rollout checks.
 
+See [Shop](SHOP.md) for the optional sidebar, guide releases and retail service binding.
+
 ## Development
 
 ```sh

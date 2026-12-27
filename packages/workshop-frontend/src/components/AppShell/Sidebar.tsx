@@ -18,6 +18,8 @@ import { openCommandPalette } from './commandPaletteBus'
 import SidebarItem from './SidebarItem'
 import { TokenNav } from '../../features/cinatoken/TokenNav'
 import { tokenEnabled } from '../../features/cinatoken/navigation'
+import { ShopNav } from '../../features/shop/ShopNav'
+import { shopEnabled } from '../../features/shop/navigation'
 import {
   SidebarWorkspacesProvider,
   SidebarWorkspacesTools,
@@ -172,6 +174,7 @@ export default function Sidebar({
               requiresAuth
             />
             {tokenEnabled && <TokenNav collapsed={collapsed} />}
+            {shopEnabled && <ShopNav collapsed={collapsed} />}
             {/* Gatekeeper management apps (e.g. the Context Library), listed dynamically. */}
             {gatekeeperApps.map((app) => {
               // Escape the icon URL for safe interpolation into a CSS url("…") string.
@@ -262,6 +265,7 @@ export default function Sidebar({
                 requiresAuth
               />
               {tokenEnabled && <TokenNav collapsed={collapsed} />}
+              {shopEnabled && <ShopNav collapsed={collapsed} />}
               <SidebarItem
                 to="/explore"
                 label={t('nav.explore')}

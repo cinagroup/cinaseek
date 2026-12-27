@@ -6,6 +6,7 @@ import {
   MagnifyingGlass,
   Plus,
   SquaresFour,
+  Storefront,
 } from '@phosphor-icons/react'
 import { useKumoToastManager } from '@cloudflare/kumo'
 import { useAuthenticatedApi } from '../../AuthContext'
@@ -15,6 +16,7 @@ import { createFromFormat } from '../format/useOutputFormats'
 import { isImeComposing } from '../../keyboardEvent'
 import { useTranslation } from '../../i18n'
 import { tokenEnabled, tokenLinks } from '../../features/cinatoken/navigation'
+import { shopEnabled, shopLinks } from '../../features/shop/navigation'
 
 // A ⌘K command palette: jump to a workspace or a primary destination. Because it's keyboard-driven
 // and opened many times a day, it deliberately has *no* open/close animation (instant feels faster
@@ -263,6 +265,12 @@ export default function CommandPalette({
         id: `nav-${to}`,
         label: t(label),
         icon: <Cpu size={15} />,
+        run: () => navigate({ to }),
+      })) : []),
+      ...(shopEnabled ? shopLinks.map(({ to, label }) => ({
+        id: `nav-${to}`,
+        label: t(label),
+        icon: <Storefront size={15} />,
         run: () => navigate({ to }),
       })) : []),
     ]
