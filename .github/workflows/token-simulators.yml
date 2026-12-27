@@ -1,0 +1,42 @@
+name: Isolated mobile account
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/token-simulators.yml'
+      - 'scripts/preview/native-account.*'
+      - 'scripts/preview/cinatoken-mobile.ts'
+      - 'packages/app-mobile/**'
+      - 'packages/workshop-frontend/src/features/cinatoken/**'
+      - 'packages/workshop-shared/src/cinatoken.ts'
+
+permissions:
+  contents: read
+
+jobs:
+  simulator:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: android
+            runner: ubuntu-24.04
+          - platform: ios
+            runner: macos-26
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v6
+      - if: matrix.platform == 'android'
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: pnpm install --frozen-lockfile --filter . --filter @cinaseek/app-mobile
+      - run: bash scripts/preview/native-account.sh "${{ matrix.platform }}"
