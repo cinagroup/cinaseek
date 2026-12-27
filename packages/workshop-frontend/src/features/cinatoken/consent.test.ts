@@ -13,7 +13,7 @@ it('accepts only an exact, tab-bound handoff', () => {
 })
 afterEach(() => vi.unstubAllGlobals())
 it('allows no confirmation without a local receipt and loads no usage before consent', async () => {
-  const mock = vi.fn(async () =>
+  const mock = vi.fn<typeof fetch>(async () =>
     Response.json({ status: 'approved', id, expiresAt: Date.now() + 1000, csrf: 'a'.repeat(64) }),
   )
   vi.stubGlobal('fetch', mock)

@@ -37,14 +37,16 @@ describe('public catalog', () => {
       { data: [model, model] },
       { data: null },
     ])
-      expect(() => readCatalog({ ...catalog, ...extra })).toThrow()
+      expect(() => readCatalog({ ...catalog, ...extra })).toThrow('Invalid public model catalog')
     for (const extra of [
       { slug: '..' },
       { vendor: '../private' },
+      { vendor: 'a\u001fb' },
+      { vendor: 'a\\b' },
       { context_window: -1 },
       { protocols: [1] },
     ])
-      expect(() => project(extra)).toThrow()
+      expect(() => project(extra)).toThrow('Invalid public model catalog')
   })
   it('keeps the catalog unit, true zero, unknown and fractional prices distinct', () => {
     const tiers = [{ upto: null, input_price: -1, output_price: 0 }]

@@ -1,5 +1,7 @@
-// Never forward cookies, Access assertions, query parameters, or the caller's origin.
-// The anonymous catalog lives outside Access. All private operations stay under /api.
+/**
+ * Never forward cookies, Access assertions, query parameters, or the caller's origin.
+ * The anonymous catalog lives outside Access. All private operations stay under /api.
+ */
 export async function publicTokenCatalog(request: Request, origin: unknown, send = fetch) {
   const url = new URL(request.url)
   if (!origin || url.origin !== origin || url.search) return new Response(null, { status: 404 })

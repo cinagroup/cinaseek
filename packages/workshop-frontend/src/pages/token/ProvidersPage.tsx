@@ -25,7 +25,7 @@ export const ProvidersPage = () => {
             )}
             <div className="grid gap-3 @xl:grid-cols-2 @4xl:grid-cols-3">
               {[...counts]
-                .sort(([a], [b]) => a.localeCompare(b))
+                .toSorted(([a], [b]) => a.localeCompare(b))
                 .map(([vendor, total]) => (
                   <Link
                     key={vendor}

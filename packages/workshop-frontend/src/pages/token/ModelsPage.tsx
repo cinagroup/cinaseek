@@ -13,7 +13,7 @@ const ModelList = ({ catalog, refresh }: { catalog: Catalog; refresh: ReactNode 
   const { t } = useTranslation('token')
   const navigate = useNavigate()
   const filters = useSearch({ from: to })
-  const vendors = [...new Set(catalog.models.map((item) => item.vendor))].sort()
+  const vendors = [...new Set(catalog.models.map((item) => item.vendor))].toSorted()
   const models = matchingModels(catalog.models, filters)
   const [visible, setVisible] = useState(24)
   const change = (next: typeof filters) => {

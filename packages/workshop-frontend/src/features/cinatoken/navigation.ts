@@ -1,7 +1,9 @@
 import { TOKEN_SITE } from '@gadgets/workshop-shared/cinatoken'
 
-// The deployment supplies the Seek origin, never a user-selected redirect target.
-// A staged bundle served on another host cannot send pairing IDs to either portal.
+/**
+ * The deployment supplies the Seek origin, never a user-selected redirect target.
+ * A staged bundle served on another host cannot send pairing IDs to either portal.
+ */
 export function resolveTokenSite(stagingOrigin: string | undefined, origin?: string) {
   if (!stagingOrigin) return TOKEN_SITE
   if (origin !== stagingOrigin || !/^https:\/\/[a-z0-9.-]+$/.test(stagingOrigin)) return null

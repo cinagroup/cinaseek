@@ -1,4 +1,6 @@
-// Anonymous /catalog/models only. Never mix account-specific price or route overrides into this cache.
+/**
+ * Anonymous /catalog/models only. Never mix account-specific price or route overrides into this cache.
+ */
 export const kinds = ['all', 'text', 'image', 'audio', 'embedding'] as const
 type Kind = (typeof kinds)[number]
 
@@ -99,7 +101,11 @@ function readModel(value: unknown) {
   if (
     !/^[\w.:~-]+$/.test(slug) ||
     [slug, vendor].some(
-      (segment) => segment === '.' || segment === '..' || /[\/\\?#\u0000-\u001f]/.test(segment),
+      (segment) =>
+        segment === '.' ||
+        segment === '..' ||
+        /[/\\?#]/.test(segment) ||
+        [...segment].some((char) => char.charCodeAt(0) < 32),
     )
   )
     return invalid()
