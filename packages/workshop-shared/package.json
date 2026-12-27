@@ -39,9 +39,17 @@
       "types": "./src/code-change.ts",
       "import": "./src/code-change.ts"
     },
+    "./shop-buyer": {
+      "types": "./src/shop-buyer.ts",
+      "import": "./src/shop-buyer.ts"
+    },
     "./cinatoken": {
       "types": "./src/cinatoken.ts",
       "import": "./src/cinatoken.ts"
+    },
+    "./shop": {
+      "types": "./src/shop.ts",
+      "import": "./src/shop.ts"
     },
     "./theme": {
       "types": "./src/theme.ts",

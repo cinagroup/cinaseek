@@ -1173,6 +1173,17 @@ export class UserDurableObject extends DurableObject<Cloudflare.Env> {
     return ++this.#tokenRequests.count <= 60 ? 200 : 429;
   }
 
+  #shopReads = { until: 0, data: 0, images: 0 };
+
+  /** Only existing, onboarded users can browse the private ordinary catalog. */
+  async admitShopRead(image: boolean): Promise<200 | 403 | 429> {
+    if (!this.storage.created.get() || !this.storage.onboardingCompleted.get()) return 403;
+    const now = Date.now();
+    if (now >= this.#shopReads.until) this.#shopReads = { until: now + 60_000, data: 0, images: 0 };
+    const allowed = image ? ++this.#shopReads.images <= 240 : ++this.#shopReads.data <= 60;
+    return allowed ? 200 : 429;
+  }
+
   async isOnboardingCompleted(): Promise<boolean> {
     return this.storage.onboardingCompleted.get();
   }
